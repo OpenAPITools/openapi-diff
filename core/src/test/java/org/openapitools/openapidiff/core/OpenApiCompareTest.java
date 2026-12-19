@@ -33,7 +33,7 @@ public class OpenApiCompareTest {
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessageContaining("new OpenAPI spec")
         .hasMessageContaining(MISSING_REF)
-        .hasMessageContaining("relative to the spec location")
+        .hasMessageContaining("relative to the file that references it")
         .hasMessageContaining("Unable to load RELATIVE ref");
   }
 

@@ -18,7 +18,8 @@ public class OpenApiCompare {
   private static final ParseOptions OPTIONS = new ParseOptions();
 
   private static final String HINT_LOCATION =
-      "Check that the referenced file exists relative to the spec location.";
+      "Check that the referenced file exists relative to the file that references it. "
+          + "If it does, swagger-parser failed to inline the ref.";
   private static final String HINT_CONTENT =
       "Relative refs cannot be resolved when the spec is passed as text; "
           + "pass the spec's file location instead.";
