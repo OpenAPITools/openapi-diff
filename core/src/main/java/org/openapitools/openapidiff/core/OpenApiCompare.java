@@ -4,6 +4,7 @@ import io.swagger.parser.OpenAPIParser;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.parser.core.models.AuthorizationValue;
 import io.swagger.v3.parser.core.models.ParseOptions;
+import io.swagger.v3.parser.core.models.SwaggerParseResult;
 import java.io.File;
 import java.util.List;
 import org.openapitools.openapidiff.core.compare.OpenApiDiff;
@@ -58,8 +59,11 @@ public class OpenApiCompare {
       String newContent,
       List<AuthorizationValue> auths,
       OpenApiDiffOptions options) {
-    return fromSpecifications(
-        readContent(oldContent, auths), readContent(newContent, auths), options);
+    return compare(
+        PARSER.readContents(oldContent, auths, OPTIONS),
+        PARSER.readContents(newContent, auths, OPTIONS),
+        ExternalRefCheck.HINT_CONTENT,
+        options);
   }
 
   /**
@@ -138,8 +142,11 @@ public class OpenApiCompare {
       String newLocation,
       List<AuthorizationValue> auths,
       OpenApiDiffOptions options) {
-    return fromSpecifications(
-        readLocation(oldLocation, auths), readLocation(newLocation, auths), options);
+    return compare(
+        PARSER.readLocation(oldLocation, auths, OPTIONS),
+        PARSER.readLocation(newLocation, auths, OPTIONS),
+        ExternalRefCheck.HINT_LOCATION,
+        options);
   }
 
   /**
@@ -163,7 +170,33 @@ public class OpenApiCompare {
    */
   public static ChangedOpenApi fromSpecifications(
       OpenAPI oldSpec, OpenAPI newSpec, OpenApiDiffOptions options) {
-    return OpenApiDiff.compare(notNull(oldSpec, "old"), notNull(newSpec, "new"), options);
+    return compare(oldSpec, null, newSpec, null, ExternalRefCheck.HINT_PARSED, options);
+  }
+
+  private static ChangedOpenApi compare(
+      SwaggerParseResult oldResult,
+      SwaggerParseResult newResult,
+      String hint,
+      OpenApiDiffOptions options) {
+    return compare(
+        oldResult.getOpenAPI(),
+        oldResult.getMessages(),
+        newResult.getOpenAPI(),
+        newResult.getMessages(),
+        hint,
+        options);
+  }
+
+  private static ChangedOpenApi compare(
+      OpenAPI oldSpec,
+      List<String> oldMessages,
+      OpenAPI newSpec,
+      List<String> newMessages,
+      String hint,
+      OpenApiDiffOptions options) {
+    ExternalRefCheck.check(notNull(oldSpec, "old"), "old", hint, oldMessages);
+    ExternalRefCheck.check(notNull(newSpec, "new"), "new", hint, newMessages);
+    return OpenApiDiff.compare(oldSpec, newSpec, options);
   }
 
   private static OpenAPI notNull(OpenAPI spec, String type) {
@@ -171,13 +204,5 @@ public class OpenApiCompare {
       throw new RuntimeException(String.format("Cannot read %s OpenAPI spec", type));
     }
     return spec;
-  }
-
-  private static OpenAPI readContent(String content, List<AuthorizationValue> auths) {
-    return PARSER.readContents(content, auths, OPTIONS).getOpenAPI();
-  }
-
-  private static OpenAPI readLocation(String location, List<AuthorizationValue> auths) {
-    return PARSER.readLocation(location, auths, OPTIONS).getOpenAPI();
   }
 }
