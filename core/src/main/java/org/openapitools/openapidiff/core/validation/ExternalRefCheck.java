@@ -1,4 +1,4 @@
-package org.openapitools.openapidiff.core;
+package org.openapitools.openapidiff.core.validation;
 
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
@@ -27,8 +27,10 @@ import java.util.function.Consumer;
  * normally copies refs from other files into the components; when it cannot (file not found, or a
  * relative ref in a spec passed as text), the external ref survives and would otherwise fail deep
  * inside the comparison with an unhelpful error.
+ *
+ * <p>Internal: used by {@code OpenApiCompare}; not part of the supported API.
  */
-final class ExternalRefCheck {
+public final class ExternalRefCheck {
   private final Set<String> externalRefs = new TreeSet<>();
   // Parsed specs may hold cycles (e.g. fully resolved recursive schemas): visit each object once.
   private final Set<Object> visited = Collections.newSetFromMap(new IdentityHashMap<>());
@@ -42,7 +44,7 @@ final class ExternalRefCheck {
    * @param parserMessages swagger-parser's messages, which often explain the failure
    * @throws IllegalArgumentException if the spec holds a ref outside the document
    */
-  static void check(OpenAPI spec, String name, String hint, List<String> parserMessages) {
+  public static void check(OpenAPI spec, String name, String hint, List<String> parserMessages) {
     ExternalRefCheck check = new ExternalRefCheck();
     check.components(spec.getComponents());
     if (spec.getPaths() != null) {

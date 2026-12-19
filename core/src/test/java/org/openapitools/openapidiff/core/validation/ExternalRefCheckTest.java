@@ -1,4 +1,4 @@
-package org.openapitools.openapidiff.core;
+package org.openapitools.openapidiff.core.validation;
 
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;

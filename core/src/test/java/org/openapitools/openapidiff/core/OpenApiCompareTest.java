@@ -5,8 +5,6 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
-import io.swagger.v3.oas.models.media.ArraySchema;
-import io.swagger.v3.oas.models.media.ObjectSchema;
 import io.swagger.v3.oas.models.media.Schema;
 import java.io.IOException;
 import java.io.InputStream;
@@ -15,40 +13,41 @@ import java.util.Scanner;
 import org.junit.jupiter.api.Test;
 import org.openapitools.openapidiff.core.model.ChangedOpenApi;
 
-/** External $refs that swagger-parser could not inline must fail early with a clear message. */
-public class Issue810Test {
+/** Entry points of {@link OpenApiCompare}: each spec is validated before comparing. */
+public class OpenApiCompareTest {
 
-  private static final String VALID = "issue-810/valid.yaml";
-  private static final String MISSING_FILE = "issue-810/missing-file.yaml";
+  private static final String EXTERNAL_REF = "openApiCompare/external-ref.yaml";
+  private static final String MISSING_FILE = "openApiCompare/external-ref-missing-file.yaml";
   private static final String MISSING_REF = "./missing/common.yaml#/components/schemas/Err";
 
   @Test
-  public void resolvableExternalRefsStillCompare() {
-    ChangedOpenApi result = OpenApiCompare.fromLocations(VALID, VALID);
+  public void externalRefsThatResolveStillCompare() {
+    ChangedOpenApi result = OpenApiCompare.fromLocations(EXTERNAL_REF, EXTERNAL_REF);
 
     assertThat(result.isUnchanged()).isTrue();
   }
 
   @Test
-  public void missingReferencedFileNamesRefAndNewSpec() {
-    assertThatThrownBy(() -> OpenApiCompare.fromLocations(VALID, MISSING_FILE))
+  public void unresolvedExternalRefInNewSpecFailsBeforeComparing() {
+    assertThatThrownBy(() -> OpenApiCompare.fromLocations(EXTERNAL_REF, MISSING_FILE))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessageContaining("new OpenAPI spec")
         .hasMessageContaining(MISSING_REF)
-        .hasMessageContaining("relative to the spec location");
+        .hasMessageContaining("relative to the spec location")
+        .hasMessageContaining("Unable to load RELATIVE ref");
   }
 
   @Test
-  public void missingReferencedFileNamesOldSpec() {
-    assertThatThrownBy(() -> OpenApiCompare.fromLocations(MISSING_FILE, VALID))
+  public void unresolvedExternalRefInOldSpecNamesOldSpec() {
+    assertThatThrownBy(() -> OpenApiCompare.fromLocations(MISSING_FILE, EXTERNAL_REF))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessageContaining("old OpenAPI spec")
         .hasMessageContaining(MISSING_REF);
   }
 
   @Test
-  public void relativeRefInSpecPassedAsTextIsReported() throws IOException {
-    String content = readResource(VALID);
+  public void relativeRefInSpecPassedAsTextFails() throws IOException {
+    String content = readResource(EXTERNAL_REF);
 
     assertThatThrownBy(() -> OpenApiCompare.fromContents(content, content))
         .isInstanceOf(IllegalArgumentException.class)
@@ -58,23 +57,35 @@ public class Issue810Test {
   }
 
   @Test
-  public void nestedExternalRefInParsedSpecIsReported() {
-    Schema<?> list =
-        new ArraySchema().items(new Schema<>().$ref("other.yaml#/components/schemas/Item"));
+  public void parsedSpecWithExternalRefFails() {
     OpenAPI spec =
         new OpenAPI()
             .components(
                 new Components()
-                    .addSchemas("Wrapper", new ObjectSchema().addProperty("list", list)));
+                    .addSchemas("S", new Schema<>().$ref("other.yaml#/components/schemas/X")));
 
     assertThatThrownBy(() -> OpenApiCompare.fromSpecifications(new OpenAPI(), spec))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessageContaining("new OpenAPI spec")
-        .hasMessageContaining("other.yaml#/components/schemas/Item");
+        .hasMessageContaining("other.yaml#/components/schemas/X")
+        .hasMessageContaining("setResolve(true)");
+  }
+
+  @Test
+  public void unreadableSpecFails() {
+    assertThatThrownBy(
+            () -> OpenApiCompare.fromLocations("openApiCompare/does-not-exist.yaml", EXTERNAL_REF))
+        .hasMessage("Cannot read old OpenAPI spec");
+  }
+
+  @Test
+  public void missingSpecFails() {
+    assertThatThrownBy(() -> OpenApiCompare.fromSpecifications(new OpenAPI(), null))
+        .hasMessage("Cannot read new OpenAPI spec");
   }
 
   private static String readResource(String name) throws IOException {
-    try (InputStream in = Issue810Test.class.getClassLoader().getResourceAsStream(name);
+    try (InputStream in = OpenApiCompareTest.class.getClassLoader().getResourceAsStream(name);
         Scanner scanner = new Scanner(in, StandardCharsets.UTF_8.name())) {
       return scanner.useDelimiter("\\A").next();
     }

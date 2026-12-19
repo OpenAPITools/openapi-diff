@@ -11,6 +11,7 @@ import java.util.List;
 import org.openapitools.openapidiff.core.compare.OpenApiDiff;
 import org.openapitools.openapidiff.core.compare.OpenApiDiffOptions;
 import org.openapitools.openapidiff.core.model.ChangedOpenApi;
+import org.openapitools.openapidiff.core.validation.ExternalRefCheck;
 
 public class OpenApiCompare {
   private static final OpenAPIParser PARSER = new OpenAPIParser();
