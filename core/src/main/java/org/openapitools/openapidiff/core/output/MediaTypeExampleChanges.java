@@ -1,4 +1,4 @@
-package org.openapitools.openapidiff.core.output.utils;
+package org.openapitools.openapidiff.core.output;
 
 import static org.openapitools.openapidiff.core.model.Changed.result;
 
@@ -13,12 +13,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /** Example details shared by the text and HTML reports; markup is handled by each renderer. */
-public final class MediaTypeExampleChanges {
+final class MediaTypeExampleChanges {
   private static final Logger LOGGER = LoggerFactory.getLogger(MediaTypeExampleChanges.class);
 
   private MediaTypeExampleChanges() {}
 
-  public static Map<String, String> render(ChangedMediaType mediaType) {
+  static Map<String, String> render(ChangedMediaType mediaType) {
     Map<String, String> details = new LinkedHashMap<>();
     ChangedExample example = mediaType.getExample();
     if (result(example).isDifferent()) {

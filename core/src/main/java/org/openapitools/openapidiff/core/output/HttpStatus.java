@@ -27,7 +27,7 @@
  * <http://www.apache.org/>.
  *
  */
-package org.openapitools.openapidiff.core.output.utils;
+package org.openapitools.openapidiff.core.output;
 
 import java.util.HashMap;
 import java.util.Map;
