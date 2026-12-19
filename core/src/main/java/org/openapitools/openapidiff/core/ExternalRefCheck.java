@@ -29,14 +29,6 @@ import java.util.function.Consumer;
  * inside the comparison with an unhelpful error.
  */
 final class ExternalRefCheck {
-  static final String HINT_LOCATION =
-      "Check that the referenced file exists relative to the spec location.";
-  static final String HINT_CONTENT =
-      "Relative refs cannot be resolved when the spec is passed as text; "
-          + "pass the spec's file location instead.";
-  static final String HINT_PARSED =
-      "Parse the spec with ParseOptions.setResolve(true) so swagger-parser inlines them.";
-
   private final Set<String> externalRefs = new TreeSet<>();
   // Parsed specs may hold cycles (e.g. fully resolved recursive schemas): visit each object once.
   private final Set<Object> visited = Collections.newSetFromMap(new IdentityHashMap<>());

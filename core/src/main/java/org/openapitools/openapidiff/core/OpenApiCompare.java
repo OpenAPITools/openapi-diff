@@ -6,6 +6,7 @@ import io.swagger.v3.parser.core.models.AuthorizationValue;
 import io.swagger.v3.parser.core.models.ParseOptions;
 import io.swagger.v3.parser.core.models.SwaggerParseResult;
 import java.io.File;
+import java.util.Collections;
 import java.util.List;
 import org.openapitools.openapidiff.core.compare.OpenApiDiff;
 import org.openapitools.openapidiff.core.compare.OpenApiDiffOptions;
@@ -14,6 +15,14 @@ import org.openapitools.openapidiff.core.model.ChangedOpenApi;
 public class OpenApiCompare {
   private static final OpenAPIParser PARSER = new OpenAPIParser();
   private static final ParseOptions OPTIONS = new ParseOptions();
+
+  private static final String HINT_LOCATION =
+      "Check that the referenced file exists relative to the spec location.";
+  private static final String HINT_CONTENT =
+      "Relative refs cannot be resolved when the spec is passed as text; "
+          + "pass the spec's file location instead.";
+  private static final String HINT_PARSED =
+      "Parse the spec with ParseOptions.setResolve(true) so swagger-parser inlines them.";
 
   static {
     OPTIONS.setResolve(true);
@@ -59,11 +68,11 @@ public class OpenApiCompare {
       String newContent,
       List<AuthorizationValue> auths,
       OpenApiDiffOptions options) {
-    return compare(
-        PARSER.readContents(oldContent, auths, OPTIONS),
-        PARSER.readContents(newContent, auths, OPTIONS),
-        ExternalRefCheck.HINT_CONTENT,
-        options);
+    OpenAPI oldSpec =
+        validate(PARSER.readContents(oldContent, auths, OPTIONS), "old", HINT_CONTENT);
+    OpenAPI newSpec =
+        validate(PARSER.readContents(newContent, auths, OPTIONS), "new", HINT_CONTENT);
+    return OpenApiDiff.compare(oldSpec, newSpec, options);
   }
 
   /**
@@ -142,11 +151,11 @@ public class OpenApiCompare {
       String newLocation,
       List<AuthorizationValue> auths,
       OpenApiDiffOptions options) {
-    return compare(
-        PARSER.readLocation(oldLocation, auths, OPTIONS),
-        PARSER.readLocation(newLocation, auths, OPTIONS),
-        ExternalRefCheck.HINT_LOCATION,
-        options);
+    OpenAPI oldSpec =
+        validate(PARSER.readLocation(oldLocation, auths, OPTIONS), "old", HINT_LOCATION);
+    OpenAPI newSpec =
+        validate(PARSER.readLocation(newLocation, auths, OPTIONS), "new", HINT_LOCATION);
+    return OpenApiDiff.compare(oldSpec, newSpec, options);
   }
 
   /**
@@ -170,33 +179,28 @@ public class OpenApiCompare {
    */
   public static ChangedOpenApi fromSpecifications(
       OpenAPI oldSpec, OpenAPI newSpec, OpenApiDiffOptions options) {
-    return compare(oldSpec, null, newSpec, null, ExternalRefCheck.HINT_PARSED, options);
-  }
-
-  private static ChangedOpenApi compare(
-      SwaggerParseResult oldResult,
-      SwaggerParseResult newResult,
-      String hint,
-      OpenApiDiffOptions options) {
-    return compare(
-        oldResult.getOpenAPI(),
-        oldResult.getMessages(),
-        newResult.getOpenAPI(),
-        newResult.getMessages(),
-        hint,
-        options);
-  }
-
-  private static ChangedOpenApi compare(
-      OpenAPI oldSpec,
-      List<String> oldMessages,
-      OpenAPI newSpec,
-      List<String> newMessages,
-      String hint,
-      OpenApiDiffOptions options) {
-    ExternalRefCheck.check(notNull(oldSpec, "old"), "old", hint, oldMessages);
-    ExternalRefCheck.check(notNull(newSpec, "new"), "new", hint, newMessages);
+    validate(oldSpec, "old", HINT_PARSED, Collections.emptyList());
+    validate(newSpec, "new", HINT_PARSED, Collections.emptyList());
     return OpenApiDiff.compare(oldSpec, newSpec, options);
+  }
+
+  private static OpenAPI validate(SwaggerParseResult result, String name, String hint) {
+    return validate(result.getOpenAPI(), name, hint, result.getMessages());
+  }
+
+  /**
+   * Fails fast on a spec the comparison cannot handle, before comparing starts. Add new checks
+   * here.
+   *
+   * @param name "old" or "new", used in error messages
+   * @param hint likely cause of unresolved refs for how the spec was read
+   * @param parserMessages swagger-parser's messages, which often explain a failure
+   */
+  private static OpenAPI validate(
+      OpenAPI spec, String name, String hint, List<String> parserMessages) {
+    notNull(spec, name);
+    ExternalRefCheck.check(spec, name, hint, parserMessages);
+    return spec;
   }
 
   private static OpenAPI notNull(OpenAPI spec, String type) {
