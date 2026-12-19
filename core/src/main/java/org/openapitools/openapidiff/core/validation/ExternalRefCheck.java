@@ -31,11 +31,14 @@ import java.util.function.Consumer;
  * <p>Internal: used by {@code OpenApiCompare}; not part of the supported API.
  */
 public final class ExternalRefCheck {
+  private final Set<String> schemaNames;
   private final Set<String> externalRefs = new TreeSet<>();
   // Parsed specs may hold cycles (e.g. fully resolved recursive schemas): visit each object once.
   private final Set<Object> visited = Collections.newSetFromMap(new IdentityHashMap<>());
 
-  private ExternalRefCheck() {}
+  private ExternalRefCheck(Set<String> schemaNames) {
+    this.schemaNames = schemaNames;
+  }
 
   /**
    * @param spec the parsed spec
@@ -45,7 +48,12 @@ public final class ExternalRefCheck {
    * @throws IllegalArgumentException if the spec holds a ref outside the document
    */
   public static void check(OpenAPI spec, String name, String hint, List<String> parserMessages) {
-    ExternalRefCheck check = new ExternalRefCheck();
+    Components components = spec.getComponents();
+    ExternalRefCheck check =
+        new ExternalRefCheck(
+            components != null && components.getSchemas() != null
+                ? components.getSchemas().keySet()
+                : Collections.emptySet());
     check.components(spec.getComponents());
     if (spec.getPaths() != null) {
       spec.getPaths().values().forEach(check::pathItem);
@@ -146,9 +154,9 @@ public final class ExternalRefCheck {
       schema((Schema) schema.getAdditionalProperties());
     }
     if (schema.getDiscriminator() != null && schema.getDiscriminator().getMapping() != null) {
-      // Mapping values are refs or bare schema names; a schema name holds no '/' or '#'.
+      // Mapping values are refs or names of schemas in the spec.
       for (String value : schema.getDiscriminator().getMapping().values()) {
-        if (value != null && (value.contains("/") || value.contains("#"))) {
+        if (!schemaNames.contains(value)) {
           ref(value);
         }
       }

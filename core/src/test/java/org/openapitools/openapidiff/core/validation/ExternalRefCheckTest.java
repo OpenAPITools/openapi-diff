@@ -50,6 +50,7 @@ public class ExternalRefCheckTest {
             withSchema(
                 new ComposedSchema()
                     .discriminator(new Discriminator().propertyName("k").mapping("a", EXTERNAL)))),
+        Arguments.of("path item", withPathItem(new PathItem().$ref(EXTERNAL))),
         Arguments.of(
             "path item parameter", withPathItem(new PathItem().addParametersItem(param()))),
         Arguments.of(
@@ -128,8 +129,19 @@ public class ExternalRefCheckTest {
         withSchema(
             new ComposedSchema()
                 .discriminator(new Discriminator().propertyName("k").mapping("dog", "Dog")));
+    spec.getComponents().addSchemas("Dog", new ObjectSchema());
 
     assertThatCode(() -> check(spec)).doesNotThrowAnyException();
+  }
+
+  @Test
+  public void reportsFileNameInDiscriminatorMapping() {
+    OpenAPI spec =
+        withSchema(
+            new ComposedSchema()
+                .discriminator(new Discriminator().propertyName("k").mapping("dog", "dog.yaml")));
+
+    assertThatThrownBy(() -> check(spec)).hasMessageContaining("dog.yaml");
   }
 
   @Test

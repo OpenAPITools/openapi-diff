@@ -24,7 +24,8 @@ public class OpenApiCompare {
       "Relative refs cannot be resolved when the spec is passed as text; "
           + "pass the spec's file location instead.";
   private static final String HINT_PARSED =
-      "Parse the spec with ParseOptions.setResolve(true) so swagger-parser inlines them.";
+      "Parse the spec with ParseOptions.setResolve(true) so swagger-parser inlines the refs, "
+          + "and check that the referenced files exist.";
 
   static {
     OPTIONS.setResolve(true);
