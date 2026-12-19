@@ -22,6 +22,8 @@ import org.openapitools.openapidiff.core.exception.RendererException;
 import org.openapitools.openapidiff.core.model.*;
 import org.openapitools.openapidiff.core.model.schema.ChangedOneOfSchema;
 import org.openapitools.openapidiff.core.model.schema.ChangedOperationId;
+import org.openapitools.openapidiff.core.output.utils.HttpStatus;
+import org.openapitools.openapidiff.core.output.utils.MediaTypeExampleChanges;
 import org.openapitools.openapidiff.core.utils.RefPointer;
 import org.openapitools.openapidiff.core.utils.RefType;
 import org.slf4j.Logger;
