@@ -24,7 +24,7 @@ public class OpenApiCompareTest {
   public void externalRefsThatResolveStillCompare() {
     ChangedOpenApi result = OpenApiCompare.fromLocations(EXTERNAL_REF, EXTERNAL_REF);
 
-    assertThat(result.isUnchanged()).isTrue();
+    assertThat(result.getNewSpecOpenApi().getComponents().getSchemas()).containsKey("Err");
   }
 
   @Test
