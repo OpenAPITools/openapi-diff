@@ -105,6 +105,10 @@ public class SecuritySchemeDiff extends ReferenceDiffCache<SecurityScheme, Chang
                 leftSecurityScheme.getOpenIdConnectUrl(),
                 rightSecurityScheme.getOpenIdConnectUrl()));
         break;
+
+      case MUTUALTLS:
+        // mutualTLS has no fields besides the shared ones compared above and below.
+        break;
     }
     openApiDiff
         .getExtensionsDiff()

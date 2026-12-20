@@ -101,4 +101,12 @@ public class SecurityDiffTest {
         IllegalArgumentException.class,
         () -> OpenApiCompare.fromLocations(OPENAPI_DOC5, OPENAPI_DOC5));
   }
+
+  @Test
+  public void testMutualTlsRequirementUnchanged() {
+    String doc = "security_diff_mutual_tls.yaml";
+    ChangedOpenApi changedOpenApi = OpenApiCompare.fromLocations(doc, doc);
+
+    assertThat(changedOpenApi.isUnchanged()).isTrue();
+  }
 }
