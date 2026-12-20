@@ -53,7 +53,6 @@ public class SecurityRequirementDiff {
           case HTTP:
           case OPENIDCONNECT:
           case MUTUALTLS:
-          default:
             found.put(entry.getKey(), entry.getValue());
             return found;
         }

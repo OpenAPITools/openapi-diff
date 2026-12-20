@@ -107,7 +107,6 @@ public class SecuritySchemeDiff extends ReferenceDiffCache<SecurityScheme, Chang
         break;
 
       case MUTUALTLS:
-      default:
         // mutualTLS has no fields besides the shared ones compared above and below.
         break;
     }
