@@ -1,0 +1,20 @@
+openapi: 3.0.0
+info:
+  title: Security scheme extension diff
+  version: 1.0.0
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      security:
+        - api_key: []
+      responses:
+        '200':
+          description: OK
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: X-API-Key
+      in: header
+      x-test-security-scheme: old

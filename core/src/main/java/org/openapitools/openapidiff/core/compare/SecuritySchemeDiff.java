@@ -128,6 +128,7 @@ public class SecuritySchemeDiff extends ReferenceDiffCache<SecurityScheme, Chang
         .setChangedBearerFormat(original.isChangedBearerFormat())
         .setDescription(original.getDescription())
         .setOAuthFlows(original.getOAuthFlows())
-        .setChangedOpenIdConnectUrl(original.isChangedOpenIdConnectUrl());
+        .setChangedOpenIdConnectUrl(original.isChangedOpenIdConnectUrl())
+        .setExtensions(original.getExtensions());
   }
 }
