@@ -381,14 +381,14 @@ public class HtmlRender implements Render {
     properties(
         output, prefix, "Added property", schema.getIncreasedProperties(), schema.getContext());
 
-    propertiesChanged(
-        output, prefix, "Changed property", schema.getChangedProperties(), schema.getContext());
+    Map<String, ChangedSchema> changedProperties = schema.getChangedProperties();
+    propertiesChanged(output, prefix, "Changed property", changedProperties, schema.getContext());
     if (schema.getItems() != null) {
       itemsAllChanges(output, propName, schema.getItems());
     }
-    schema
-        .getChangedProperties()
-        .forEach((name, property) -> allChanges(output, prefix + name, property));
+    if (changedProperties != null) {
+      changedProperties.forEach((name, property) -> allChanges(output, prefix + name, property));
+    }
   }
 
   private void incompatibilities(final LiTag output, final ChangedSchema schema) {

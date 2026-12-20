@@ -52,6 +52,8 @@ public class SecurityRequirementDiff {
           case OAUTH2:
           case HTTP:
           case OPENIDCONNECT:
+          case MUTUALTLS:
+          default:
             found.put(entry.getKey(), entry.getValue());
             return found;
         }

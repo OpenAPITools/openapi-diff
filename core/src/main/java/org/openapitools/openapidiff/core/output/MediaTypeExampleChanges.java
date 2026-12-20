@@ -1,7 +1,5 @@
 package org.openapitools.openapidiff.core.output;
 
-import static org.openapitools.openapidiff.core.model.Changed.result;
-
 import com.fasterxml.jackson.core.JsonProcessingException;
 import io.swagger.v3.core.util.Json;
 import java.util.LinkedHashMap;
@@ -21,11 +19,11 @@ final class MediaTypeExampleChanges {
   static Map<String, String> render(ChangedMediaType mediaType) {
     Map<String, String> details = new LinkedHashMap<>();
     ChangedExample example = mediaType.getExample();
-    if (result(example).isDifferent()) {
+    if (example != null && example.isChanged().isDifferent()) {
       add(details, "example", example.getLeftExample(), example.getRightExample());
     }
     ChangedExamples examples = mediaType.getExamples();
-    if (result(examples).isDifferent()) {
+    if (examples != null && examples.isChanged().isDifferent()) {
       add(details, "examples", examples.getLeftExamples(), examples.getRightExamples());
     }
     return details;
