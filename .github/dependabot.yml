@@ -8,6 +8,18 @@ updates:
       - dependency-name: "org.apache.maven:maven-core"
       - dependency-name: "org.apache.maven:maven-plugin-api"
       - dependency-name: "org.apache.maven.plugin-tools:maven-plugin-annotations"
+  # Maintenance line: weekly, no major version bumps.
+  - package-ecosystem: "maven"
+    directory: "/"
+    target-branch: "2.x"
+    schedule:
+      interval: "weekly"
+    ignore:
+      - dependency-name: "org.apache.maven:maven-core"
+      - dependency-name: "org.apache.maven:maven-plugin-api"
+      - dependency-name: "org.apache.maven.plugin-tools:maven-plugin-annotations"
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
