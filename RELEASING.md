@@ -28,3 +28,7 @@ Fix the cause, then **Re-run failed jobs** on the same run. Jobs that succeeded 
 To finish a release in a **new** run (the old run is over 30 days old, or a step needs doing by hand first), run Release with **resume from** `deploy` or `after-deploy` and the **version** of the release tag. `after-deploy` runs the GitHub release, Docker image and next snapshot jobs. Resuming needs the tag to exist.
 
 If Maven Central published the release but the deploy job still failed (e.g. a timeout after upload), don't re-run the deploy: a version can't be published twice. Resume from `after-deploy`.
+
+## Rebuilding a release locally
+
+A release tag keeps `-SNAPSHOT` in `pom.xml`; the workflow passes the version at build time. To rebuild a tag with its real version, do the same: `./mvnw package -Drevision=2.1.8` (or `docker build --build-arg REVISION=2.1.8 .`).
