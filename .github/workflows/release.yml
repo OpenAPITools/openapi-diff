@@ -1,22 +1,29 @@
 name: Release
-# Run from the Actions tab on the branch to release (master or 2.x).
-# Order: tag, deploy to Maven Central (tag removed if this fails), GitHub release, Docker image.
-# If only the Docker job fails, use "Re-run failed jobs" on the run.
-# The version line comes from <revision> in pom.xml (e.g. 2.1-SNAPSHOT -> 2.1.x);
-# by default the next patch after the line's latest tag is released.
+# Run from the Actions tab on master or 2.x. See RELEASING.md.
+# Jobs: version -> tag -> deploy -> (github-release, docker).
+# If a job fails, fix the cause and use "Re-run failed jobs" on the same run.
+# To finish a release in a new run, give the version and the step to resume from.
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version to release (e.g. 2.1.8). Leave empty for the next patch of this branch.'
+        description: 'Version (e.g. 2.1.8). Empty: next patch of this branch. Required when resuming.'
         required: false
+      resume_from:
+        description: 'Step to start from. Anything but "start" finishes an existing release tag.'
+        type: choice
+        options: [start, deploy, github-release, docker]
+        default: start
 
 concurrency:
   group: release
 
+env:
+  RESUME_FROM: ${{ inputs.resume_from }}
+
 jobs:
-  prepare:
-    name: Work out the version
+  version:
+    name: Version
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -33,48 +40,79 @@ jobs:
             master|2.x) ;;
             *) echo "::error::Releases run only from master or 2.x, not '$GITHUB_REF_NAME'"; exit 1 ;;
           esac
-          revision=$(sed -n 's:.*<revision>\(.*\)</revision>.*:\1:p' pom.xml | head -1)
-          line=${revision%-SNAPSHOT}
-          if [[ ! "$line" =~ ^[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::<revision> in pom.xml must look like 2.1-SNAPSHOT, found '$revision'"; exit 1
-          fi
           releases() { git tag -l | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' || true; }
-          if [ -n "$REQUESTED" ]; then
+          if [ "$RESUME_FROM" != start ]; then
             version=$REQUESTED
+            if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "::error::Resuming needs the version of an existing release tag, e.g. 2.1.8"; exit 1
+            fi
+            if ! git rev-parse -q --verify "refs/tags/$version" >/dev/null; then
+              echo "::error::Tag $version does not exist, so there is nothing to resume"; exit 1
+            fi
           else
-            last=$(releases | grep -E "^${line//./\\.}\.[0-9]+$" | sort -V | tail -1)
-            version=${last:+$line.$(( ${last##*.} + 1 ))}
-            version=${version:-$line.0}
-          fi
-          if [[ ! "$version" =~ ^${line//./\\.}\.[0-9]+$ ]]; then
-            echo "::error::$version is not on this branch's $line.x line; change <revision> in pom.xml to start a new line"; exit 1
-          fi
-          if git rev-parse -q --verify "refs/tags/$version" >/dev/null; then
-            echo "::error::Tag $version already exists"; exit 1
+            revision=$(sed -n 's:.*<revision>\(.*\)</revision>.*:\1:p' pom.xml | head -1)
+            line=${revision%-SNAPSHOT}
+            if [[ ! "$line" =~ ^[0-9]+\.[0-9]+$ ]]; then
+              echo "::error::<revision> in pom.xml must look like 2.1-SNAPSHOT, found '$revision'"; exit 1
+            fi
+            if [ -n "$REQUESTED" ]; then
+              version=$REQUESTED
+            else
+              last=$(releases | grep -E "^${line//./\\.}\.[0-9]+$" | sort -V | tail -1)
+              version=${last:+$line.$(( ${last##*.} + 1 ))}
+              version=${version:-$line.0}
+            fi
+            if [[ ! "$version" =~ ^${line//./\\.}\.[0-9]+$ ]]; then
+              echo "::error::$version is not on this branch's $line.x line; change <revision> in pom.xml to start a new line"; exit 1
+            fi
+            if git rev-parse -q --verify "refs/tags/$version" >/dev/null; then
+              echo "::error::Tag $version already exists; to finish that release, resume it instead"; exit 1
+            fi
           fi
           newest=$( { releases; echo "$version"; } | sort -V | tail -1)
+          latest=$([ "$newest" = "$version" ] && echo true || echo false)
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "latest=$([ "$newest" = "$version" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
-          echo "Releasing $version (latest Docker tag: $([ "$newest" = "$version" ] && echo yes || echo no))" >> "$GITHUB_STEP_SUMMARY"
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          echo "Release $version, from step: $RESUME_FROM, Docker latest: $latest" >> "$GITHUB_STEP_SUMMARY"
 
-  publish:
-    name: Publish ${{ needs.prepare.outputs.version }}
-    needs: prepare
+  tag:
+    name: Tag
+    needs: version
+    if: ${{ inputs.resume_from == 'start' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
     env:
-      VERSION: ${{ needs.prepare.outputs.version }}
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tag the commit
+        run: |
+          remote=$(git ls-remote origin "refs/tags/$VERSION" | cut -f1)
+          if [ "$remote" = "$GITHUB_SHA" ]; then
+            echo "Tag $VERSION is already on $GITHUB_SHA"
+          elif [ -n "$remote" ]; then
+            echo "::error::Tag $VERSION exists on another commit ($remote)"; exit 1
+          else
+            git tag "$VERSION" "$GITHUB_SHA"
+            git push origin "refs/tags/$VERSION"
+          fi
+
+  deploy:
+    name: Deploy to Maven Central
+    needs: [version, tag]
+    if: ${{ !failure() && !cancelled() && (inputs.resume_from == 'start' || inputs.resume_from == 'deploy') }}
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          ref: refs/tags/${{ needs.version.outputs.version }}
       - name: Install gpg secret key
         env:
           GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
-        run: |
-          echo -e "$GPG_PRIVATE_KEY" | gpg --batch --import
-          gpg --list-secret-keys --keyid-format LONG
+        run: echo -e "$GPG_PRIVATE_KEY" | gpg --batch --import
       - name: Set up Maven Central Repository
         uses: actions/setup-java@v6
         with:
@@ -83,12 +121,7 @@ jobs:
           server-id: central
           server-username: MAVEN_USERNAME
           server-password: MAVEN_PASSWORD
-      - name: Tag the commit
-        id: tag
-        run: |
-          git tag "$VERSION" "$GITHUB_SHA"
-          git push origin "refs/tags/$VERSION"
-      - name: Build, test and deploy to Maven Central
+      - name: Build, test and deploy
         run: >-
           ./mvnw -B -ntp -P release deploy
           -Drevision="$VERSION"
@@ -98,26 +131,36 @@ jobs:
           MAVEN_USERNAME: ${{ secrets.OSS_USERNAME }}
           MAVEN_PASSWORD: ${{ secrets.OSS_PASSWORD }}
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
-      - name: Remove the tag if the deploy failed
-        if: ${{ failure() && steps.tag.outcome == 'success' }}
-        run: git push origin --delete "refs/tags/$VERSION" || true
-      - name: Create the GitHub release
-        env:
-          GH_TOKEN: ${{ github.token }}
+
+  github-release:
+    name: GitHub release
+    needs: [version, deploy]
+    if: ${{ !failure() && !cancelled() && inputs.resume_from != 'docker' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Create the release with generated notes
         run: |
-          gh release create "$VERSION" --verify-tag --generate-notes --title "$VERSION" \
-            --latest="${{ needs.prepare.outputs.latest }}"
+          if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $VERSION already exists"
+          else
+            gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" --verify-tag \
+              --generate-notes --title "$VERSION" --latest="${{ needs.version.outputs.latest }}"
+          fi
 
   docker:
     name: Docker image
-    needs: [prepare, publish]
+    needs: [version, deploy]
+    if: ${{ !failure() && !cancelled() }}
     runs-on: ubuntu-latest
-    env:
-      VERSION: ${{ needs.prepare.outputs.version }}
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: refs/tags/${{ needs.prepare.outputs.version }}
+          ref: refs/tags/${{ needs.version.outputs.version }}
       - name: Set up QEMU
         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
       - name: Set up Docker Buildx
@@ -134,7 +177,7 @@ jobs:
           push: true
           platforms: linux/amd64,linux/arm64
           build-args: |
-            REVISION=${{ needs.prepare.outputs.version }}
+            REVISION=${{ needs.version.outputs.version }}
           tags: |
-            openapitools/openapi-diff:${{ needs.prepare.outputs.version }}
-            ${{ needs.prepare.outputs.latest == 'true' && 'openapitools/openapi-diff:latest' || '' }}
+            openapitools/openapi-diff:${{ needs.version.outputs.version }}
+            ${{ needs.version.outputs.latest == 'true' && 'openapitools/openapi-diff:latest' || '' }}

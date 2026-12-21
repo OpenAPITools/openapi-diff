@@ -78,7 +78,7 @@
     </repositories>
 
     <properties>
-        <!-- Version line of this branch. Releases set the exact version (-Drevision=2.1.8); see CONTRIBUTING.md. -->
+        <!-- Version line of this branch. Releases set the exact version (-Drevision=2.1.8); see RELEASING.md. -->
         <revision>2.1-SNAPSHOT</revision>
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
