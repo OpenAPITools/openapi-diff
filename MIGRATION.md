@@ -1,7 +1,8 @@
 # Migration guide
 
-What you have to do when you upgrade to a new major version. Only changes that need action are
-listed here; the full list of changes is in the
+What can change for you when you upgrade to a new major version: every change that can give you
+a different result, a failing build or a compile error. Each entry says what to do about it,
+even when the answer is "nothing". The full list of changes is in the
 [release notes](https://github.com/OpenAPITools/openapi-diff/releases).
 
 ## From 2.x to 3.0
@@ -10,20 +11,48 @@ listed here; the full list of changes is in the
 
 | Area | Change | Action |
 |---|---|---|
-| Comparison results | [Raised request `minLength` and widened response range are incompatible by default](#raised-request-minlength-and-widened-response-range-are-incompatible-by-default) | none, or switch two properties off |
-| Comparison results | [Numeric bounds are compared by value](#numeric-bounds-are-compared-by-value) | none |
+| Comparison results | [A raised request `minLength` is incompatible by default](#a-raised-request-minlength-is-incompatible-by-default) | none, or switch a property off |
+| Comparison results | [A widened response range is incompatible by default](#a-widened-response-range-is-incompatible-by-default) | none, or switch a property off |
+| Comparison results | [Numeric bounds are compared by value](#numeric-bounds-are-compared-by-value) | review results that changed |
 
 ### Comparison results
 
 Changes to what is reported for the same two documents.
 
-#### Raised request `minLength` and widened response range are incompatible by default
+#### A raised request `minLength` is incompatible by default
 
 **What changed**
 
 | Change in the API | 2.x | 3.0 |
 |---|---|---|
 | Request: `minLength` raised or added | compatible | incompatible |
+
+**Who is affected**
+
+Anyone who fails a build on incompatible changes. A comparison that passed with 2.x can fail
+with 3.0.
+
+**What to do**
+
+Nothing, if you want this reported. To keep the 2.x behaviour, set
+`incompatible.request.min.length.increased` to `false`:
+
+```bash
+openapi-diff old.yaml new.yaml --config-prop incompatible.request.min.length.increased:false
+```
+
+```xml
+<configProps>
+  <incompatible.request.min.length.increased>false</incompatible.request.min.length.increased>
+</configProps>
+```
+
+#### A widened response range is incompatible by default
+
+**What changed**
+
+| Change in the API | 2.x | 3.0 |
+|---|---|---|
 | Response: `maximum` raised or removed, `minimum` lowered or removed | compatible | incompatible |
 | Response: `exclusiveMaximum` or `exclusiveMinimum` changed from `true` to `false`, or removed | compatible | incompatible |
 
@@ -34,12 +63,11 @@ with 3.0.
 
 **What to do**
 
-Nothing, if you want these reported. To keep the 2.x behaviour, set
-`incompatible.request.min.length.increased` or `incompatible.response.numeric.range.increased`
-to `false`:
+Nothing, if you want this reported. To keep the 2.x behaviour, set
+`incompatible.response.numeric.range.increased` to `false`:
 
 ```bash
-openapi-diff old.yaml new.yaml --config-prop incompatible.request.min.length.increased:false
+openapi-diff old.yaml new.yaml --config-prop incompatible.response.numeric.range.increased:false
 ```
 
 ```xml
@@ -62,4 +90,8 @@ that were reported as incompatible are now compatible or unchanged, and some the
 
 **What to do**
 
-Nothing. The 3.0 result is the correct one; there is no property to restore the old comparison.
+If a comparison that passed with 2.x now fails on a `minimum` or `maximum`, the change it reports
+is real: 2.x missed it. Treat it like any other incompatible change in your API. There is no
+property that restores the old comparison. To accept the change without failing the build,
+switch off the check that reports it: `incompatible.request.numeric.range.decreased` for
+requests, `incompatible.response.numeric.range.increased` for responses.
