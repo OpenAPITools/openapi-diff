@@ -29,11 +29,37 @@ class ChangedNumericRangeTest {
         .isChanged();
   }
 
+  private static DiffResult minimumChanged(String oldMinimum, String newMinimum, DiffContext ctx) {
+    return new ChangedNumericRange(
+            new BigDecimal(oldMinimum),
+            new BigDecimal(newMinimum),
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            ctx)
+        .isChanged();
+  }
+
   @Test
   void sameBoundWrittenWithAnotherScaleIsNoChange() {
     assertThat(maximumChanged("10", "10.0", RESPONSE)).isEqualTo(DiffResult.NO_CHANGES);
     assertThat(maximumChanged("10", "10.0", REQUEST)).isEqualTo(DiffResult.NO_CHANGES);
     assertThat(maximumChanged("100", "1E+2", RESPONSE)).isEqualTo(DiffResult.NO_CHANGES);
+    assertThat(minimumChanged("10", "10.0", RESPONSE)).isEqualTo(DiffResult.NO_CHANGES);
+    assertThat(minimumChanged("10", "10.0", REQUEST)).isEqualTo(DiffResult.NO_CHANGES);
+  }
+
+  @Test
+  void minimumsOfDifferentScaleAreComparedByValue() {
+    // 1.5 -> 2 raises the minimum
+    assertThat(minimumChanged("1.5", "2", RESPONSE)).isEqualTo(DiffResult.COMPATIBLE);
+    assertThat(minimumChanged("1.5", "2", REQUEST)).isEqualTo(DiffResult.INCOMPATIBLE);
+    // 2 -> 1.5 lowers it
+    assertThat(minimumChanged("2", "1.5", RESPONSE)).isEqualTo(DiffResult.INCOMPATIBLE);
+    assertThat(minimumChanged("2", "1.5", REQUEST)).isEqualTo(DiffResult.COMPATIBLE);
   }
 
   @Test
