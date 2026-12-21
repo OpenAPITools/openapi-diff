@@ -155,13 +155,16 @@ of it. When unsure, say so in the pull request description and let the maintaine
 
 If it is breaking:
 
-- title the pull request `fix!: ...` or `feat!: ...` (a `!` before the colon); the
-  `breaking-change` label and the release-notes heading follow from the title;
+- create the pull request with the `breaking-change` label
+  (`gh pr create --label breaking-change ...`, or `gh pr edit <number> --add-label breaking-change`
+  on an existing one); the release notes list labelled pull requests under "Breaking changes";
+- say in the first line of the description that the change is breaking;
 - add an entry to `MIGRATION.md` under the current major version: what changed, who is affected,
   what to do (name the configuration property that restores the old behaviour if there is one);
 - target `master`; never put a breaking change on a maintenance branch such as `2.x`.
 
-Do not add the `!` to changes that are not breaking: it puts them at the top of the release notes.
+Do not add the label to changes that are not breaking: it puts them at the top of the release
+notes.
 
 ## Repository hygiene
 - Line endings: contributors recommend `git config core.autocrlf input`

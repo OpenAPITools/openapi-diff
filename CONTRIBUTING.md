@@ -21,13 +21,11 @@ others parse.
 
 If your pull request is breaking:
 
-- Put `!` before the colon in the title: `fix!: ...` or `feat!: ...`. The `breaking-change` label
-  is added from that, and the pull request is listed under "Breaking changes" in the release notes.
+- Add the `breaking-change` label. If you cannot set labels, say in the description that the
+  change is breaking and a maintainer adds it. Labelled pull requests are listed under "Breaking
+  changes" in the release notes.
 - Add an entry to [MIGRATION.md](MIGRATION.md): what changed, who is affected, what to do.
 - Breaking changes go to `master` (the next major version), not to a maintenance branch.
-
-Titles follow the conventional form `type: summary`; `feat:` and `fix:` are labelled
-`enhancement` and `bug` the same way.
 
 ## Generated code notice
 
