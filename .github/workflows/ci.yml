@@ -1,0 +1,82 @@
+name: CI
+# Builds and tests every pull request and every push to master or 2.x.
+# On a push, the branch's -SNAPSHOT build is also published once the tests pass.
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+      - 2.x
+    paths-ignore:
+      - 'docs/**'
+      - 'README.md'
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build on JDK ${{ matrix.java_version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        java_version: ['8', '11', '17', '21']
+    env:
+      JAVA_OPTS: "-XX:+TieredCompilation -XX:TieredStopAtLevel=1"
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # full history gives Sonar better blame data
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'zulu'
+          java-version: ${{ matrix.java_version }}
+          cache: 'maven'
+      - name: Cache SonarCloud packages
+        if: ${{ env.SONAR_TOKEN != '' && matrix.java_version == '17' }}
+        uses: actions/cache@v6
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar
+          restore-keys: ${{ runner.os }}-sonar
+      - name: Run tests
+        run: ./mvnw -V -B -ntp -ff verify jacoco:report
+      - name: Static analysis (Sonar)
+        # Fork PRs get no secrets, so they skip this step.
+        if: ${{ env.SONAR_TOKEN != '' && matrix.java_version == '17' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./mvnw -B -ntp -ff org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+
+  snapshot:
+    name: Publish snapshot
+    needs: build
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install gpg secret key
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+        run: echo -e "$GPG_PRIVATE_KEY" | gpg --batch --import
+      - name: Set up Maven Central Repository
+        uses: actions/setup-java@v6
+        with:
+          java-version: 11
+          distribution: 'zulu'
+          cache: 'maven'
+          server-id: central
+          server-username: MAVEN_USERNAME
+          server-password: MAVEN_PASSWORD
+      - name: Deploy the -SNAPSHOT build
+        run: ./mvnw -B -ntp -DskipTests -P release deploy -Dgpg.passphrase="$GPG_PASSPHRASE"
+        env:
+          MAVEN_USERNAME: ${{ secrets.OSS_USERNAME }}
+          MAVEN_PASSWORD: ${{ secrets.OSS_PASSWORD }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
