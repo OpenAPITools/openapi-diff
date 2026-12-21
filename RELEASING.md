@@ -4,7 +4,7 @@ For maintainers. Releases are made by the **Release** workflow; versions are nev
 
 ## Versions
 
-`pom.xml` holds the branch's next version in `<revision>`, e.g. `2.1.8-SNAPSHOT`. Every push to `master` or `2.x` publishes that snapshot (CI workflow). To make the next release a new minor or major version, change `<revision>` in a normal PR, e.g. to `2.2.0-SNAPSHOT` or `3.0.0-SNAPSHOT`.
+`pom.xml` holds the branch's next version in `<revision>`, e.g. `2.1.8-SNAPSHOT`. Every push to `master` or `2.x` publishes that snapshot (CI workflow), except pushes that only change `docs/` or `README.md`. To make the next release a new minor or major version, change `<revision>` in a normal PR, e.g. to `2.2.0-SNAPSHOT` or `3.0.0-SNAPSHOT`.
 
 ## Make a release
 
