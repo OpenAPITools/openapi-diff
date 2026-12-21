@@ -138,6 +138,50 @@ java -jar cli/target/openapi-diff-cli-*-all.jar --help
 - When adding behavior, add a focused test in `core/` unless the change is truly
   CLI-only or Maven-plugin-only.
 
+## Breaking changes
+
+Before you open or update a pull request, decide whether the change is breaking: can someone who
+upgrades get a different result, a failing build or a compile error without changing anything on
+their side? Typical cases in this project:
+
+- the same two documents now get a different verdict or a different list of changes, including
+  through a changed default in `BackwardIncompatibleProp`;
+- a CLI option, a Maven plugin parameter or public Java API is removed, renamed or changes meaning;
+- the output of a renderer changes in a way a parser of that output would notice;
+- the minimum Java version or a required dependency changes.
+
+A fix that makes a wrong verdict right is still breaking if a user's build can turn red because
+of it. When unsure, say so in the pull request description and let the maintainer decide.
+
+If it is breaking:
+
+- create the pull request with the `breaking-change` label
+  (`gh pr create --label breaking-change ...`, or `gh pr edit <number> --add-label breaking-change`
+  on an existing one); the release notes list labelled pull requests under "Breaking changes";
+- say in the first line of the description that the change is breaking; if you are not allowed
+  to set labels, that line is what tells the maintainer to add the label;
+- add an entry to `MIGRATION.md` under the current major version: what changed, who is affected,
+  what to do (name the configuration property that restores the old behaviour if there is one);
+- target `master`; never put a breaking change on a maintenance branch such as `2.x`.
+
+Do not add the label to changes that are not breaking: it puts them at the top of the release
+notes.
+
+## Pull request labels
+
+The release notes are grouped by label, so set one when you create a pull request:
+
+- `enhancement` for a new feature or an improvement (title `feat: ...`);
+- `bug` for a fix (title `fix: ...`);
+- `dependencies` for a dependency update made by hand (Dependabot sets it on its own);
+- no label for build, CI, documentation or test changes.
+
+A breaking change gets `breaking-change` in addition, as described above. Example:
+`gh pr create --label bug --label breaking-change ...`.
+
+If you are not allowed to set labels (a pull request from a fork, for example), say in the
+description which label applies and the maintainer sets it.
+
 ## Repository hygiene
 - Line endings: contributors recommend `git config core.autocrlf input`
   (see `CONTRIBUTING.md`).
