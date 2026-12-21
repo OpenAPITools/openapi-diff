@@ -34,6 +34,7 @@ the description which applies if you cannot set labels:
 
 - `enhancement` for a new feature or an improvement (listed under "Features");
 - `bug` for a fix (listed under "Fixes");
+- `dependencies` for a dependency update made by hand (Dependabot sets it on its own);
 - `breaking-change` as described above, in addition to one of the two.
 
 Anything else (build, CI, documentation, tests) needs no label and is listed under "Other changes".

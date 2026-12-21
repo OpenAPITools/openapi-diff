@@ -173,6 +173,7 @@ The release notes are grouped by label, so set one when you create a pull reques
 
 - `enhancement` for a new feature or an improvement (title `feat: ...`);
 - `bug` for a fix (title `fix: ...`);
+- `dependencies` for a dependency update made by hand (Dependabot sets it on its own);
 - no label for build, CI, documentation or test changes.
 
 A breaking change gets `breaking-change` in addition, as described above. Example:
