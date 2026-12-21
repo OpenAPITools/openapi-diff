@@ -15,7 +15,7 @@ Actions → **Release** → Run workflow, on `master` or `2.x`, with the inputs 
 | Version | Reads the version from `pom.xml`; refuses one whose tag already exists |
 | Tag | Tags the commit |
 | Deploy to Maven Central | Builds the tag, runs the tests, deploys with `-Drevision=<version>` |
-| GitHub release | Creates the release with notes generated from merged PRs |
+| GitHub release | Creates the release with notes generated from merged PRs, and its announcement in Discussions |
 | Docker image | Pushes `openapitools/openapi-diff:<version>`, and `:latest` if it is the newest release |
 | Next snapshot version | Commits the next patch to the branch, e.g. `2.1.9-SNAPSHOT` |
 

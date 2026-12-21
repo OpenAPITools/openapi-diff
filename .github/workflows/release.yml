@@ -144,18 +144,19 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      discussions: write
     env:
       VERSION: ${{ needs.version.outputs.version }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Create the release with generated notes
+      - name: Create the release with generated notes and an announcement
         run: |
           if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Release $VERSION already exists"
           else
             gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" --verify-tag \
               --generate-notes --title "$VERSION" --latest="${{ needs.version.outputs.latest }}" \
-              --prerelease="${{ needs.version.outputs.prerelease }}"
+              --prerelease="${{ needs.version.outputs.prerelease }}" --discussion-category Announcements
           fi
 
   docker:
