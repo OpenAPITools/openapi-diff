@@ -1,0 +1,19 @@
+# How GitHub groups the generated release notes: by pull request label, first match wins.
+# Labels come from the pull request title, see .github/workflows/pr-labels.yml.
+changelog:
+  categories:
+    - title: Breaking changes
+      labels:
+        - breaking-change
+    - title: Features
+      labels:
+        - enhancement
+    - title: Fixes
+      labels:
+        - bug
+    - title: Dependencies
+      labels:
+        - dependencies
+    - title: Other changes
+      labels:
+        - "*"
