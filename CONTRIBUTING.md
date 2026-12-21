@@ -27,6 +27,17 @@ If your pull request is breaking:
 - Add an entry to [MIGRATION.md](MIGRATION.md): what changed, who is affected, what to do.
 - Breaking changes go to `master` (the next major version), not to a maintenance branch.
 
+## Labels
+
+The release notes are grouped by pull request label. Give a pull request one of these, or say in
+the description which applies if you cannot set labels:
+
+- `enhancement` for a new feature or an improvement (listed under "Features");
+- `bug` for a fix (listed under "Fixes");
+- `breaking-change` as described above, in addition to one of the two.
+
+Anything else (build, CI, documentation, tests) needs no label and is listed under "Other changes".
+
 ## Generated code notice
 
 Using AI tools is fine, as long as you own the result: you understand what the change does, why it's right, and you've checked that it works. We follow the [Slop Manifesto](https://www.slopmanifesto.com/): don't ask reviewers to spend more effort understanding a PR than went into making it. PRs that look generated and unreviewed, or that arrive in bulk, are closed without review.

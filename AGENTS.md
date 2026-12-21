@@ -166,6 +166,17 @@ If it is breaking:
 Do not add the label to changes that are not breaking: it puts them at the top of the release
 notes.
 
+## Pull request labels
+
+The release notes are grouped by label, so set one when you create a pull request:
+
+- `enhancement` for a new feature or an improvement (title `feat: ...`);
+- `bug` for a fix (title `fix: ...`);
+- no label for build, CI, documentation or test changes.
+
+A breaking change gets `breaking-change` in addition, as described above. Example:
+`gh pr create --label bug --label breaking-change ...`.
+
 ## Repository hygiene
 - Line endings: contributors recommend `git config core.autocrlf input`
   (see `CONTRIBUTING.md`).
