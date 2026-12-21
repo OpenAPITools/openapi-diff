@@ -1,5 +1,7 @@
 name: Release
 # Run from the Actions tab on the branch to release (master or 2.x).
+# Order: tag, deploy to Maven Central (tag removed if this fails), GitHub release, Docker image.
+# If only the Docker job fails, use "Re-run failed jobs" on the run.
 # The version line comes from <revision> in pom.xml (e.g. 2.1-SNAPSHOT -> 2.1.x);
 # by default the next patch after the line's latest tag is released.
 on:
@@ -27,6 +29,10 @@ jobs:
         env:
           REQUESTED: ${{ inputs.version }}
         run: |
+          case "$GITHUB_REF_NAME" in
+            master|2.x) ;;
+            *) echo "::error::Releases run only from master or 2.x, not '$GITHUB_REF_NAME'"; exit 1 ;;
+          esac
           revision=$(sed -n 's:.*<revision>\(.*\)</revision>.*:\1:p' pom.xml | head -1)
           line=${revision%-SNAPSHOT}
           if [[ ! "$line" =~ ^[0-9]+\.[0-9]+$ ]]; then
@@ -77,6 +83,11 @@ jobs:
           server-id: central
           server-username: MAVEN_USERNAME
           server-password: MAVEN_PASSWORD
+      - name: Tag the commit
+        id: tag
+        run: |
+          git tag "$VERSION" "$GITHUB_SHA"
+          git push origin "refs/tags/$VERSION"
       - name: Build, test and deploy to Maven Central
         run: >-
           ./mvnw -B -ntp -P release deploy
@@ -87,20 +98,43 @@ jobs:
           MAVEN_USERNAME: ${{ secrets.OSS_USERNAME }}
           MAVEN_PASSWORD: ${{ secrets.OSS_PASSWORD }}
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
-      - name: Tag and create the GitHub release
+      - name: Remove the tag if the deploy failed
+        if: ${{ failure() && steps.tag.outcome == 'success' }}
+        run: git push origin --delete "refs/tags/$VERSION" || true
+      - name: Create the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git tag "$VERSION" "$GITHUB_SHA"
-          git push origin "refs/tags/$VERSION"
           gh release create "$VERSION" --verify-tag --generate-notes --title "$VERSION" \
             --latest="${{ needs.prepare.outputs.latest }}"
 
   docker:
     name: Docker image
     needs: [prepare, publish]
-    uses: ./.github/workflows/docker-release.yml
-    with:
-      releaseVersion: ${{ needs.prepare.outputs.version }}
-      pushLatest: ${{ needs.prepare.outputs.latest == 'true' }}
-    secrets: inherit
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ needs.prepare.outputs.version }}
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Login to DockerHub
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          username: ${{ secrets.DOCKER_HUB_USERNAME }}
+          password: ${{ secrets.DOCKER_HUB_PASSWORD }}
+      - name: Build and push the image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          push: true
+          platforms: linux/amd64,linux/arm64
+          build-args: |
+            REVISION=${{ needs.prepare.outputs.version }}
+          tags: |
+            openapitools/openapi-diff:${{ needs.prepare.outputs.version }}
+            ${{ needs.prepare.outputs.latest == 'true' && 'openapitools/openapi-diff:latest' || '' }}

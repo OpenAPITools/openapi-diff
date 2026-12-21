@@ -23,7 +23,7 @@
             <plugin>
                 <groupId>org.openapitools.openapidiff</groupId>
                 <artifactId>openapi-diff-maven</artifactId>
-                <version>${project.version}</version>
+                <version>${revision}</version>
                 <executions>
                     <execution>
                         <goals>
