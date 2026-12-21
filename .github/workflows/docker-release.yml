@@ -8,6 +8,10 @@ on:
       developmentVersion:
         description: 'Next development version (e.g., 2.2.0-SNAPSHOT). Will be used for continuing development after release.'
         required: true
+      pushLatest:
+        description: 'Also tag the image as latest. Untick for 2.x releases once 3.x is released.'
+        type: boolean
+        default: true
 env:
   OSS_USERNAME: ${{ secrets.OSS_USERNAME }}
   OSS_PASSWORD: ${{ secrets.OSS_PASSWORD }}
@@ -35,5 +39,5 @@ jobs:
           push: true
           platforms: linux/amd64,linux/arm64
           tags: |
-            openapitools/openapi-diff:${{ github.event.inputs.releaseVersion }}
-            openapitools/openapi-diff:latest
+            openapitools/openapi-diff:${{ inputs.releaseVersion }}
+            ${{ inputs.pushLatest && 'openapitools/openapi-diff:latest' || '' }}

@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - master
+      - 2.x
     paths-ignore:
       - 'docs/**'
       - '.circleci/**'
