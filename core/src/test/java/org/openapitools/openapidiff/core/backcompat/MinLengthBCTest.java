@@ -1,5 +1,6 @@
 package org.openapitools.openapidiff.core.backcompat;
 
+import static org.openapitools.openapidiff.core.TestUtils.assertOpenApiBackwardIncompatible;
 import static org.openapitools.openapidiff.core.TestUtils.assertSpecChangedButCompatible;
 import static org.openapitools.openapidiff.core.TestUtils.assertSpecIncompatible;
 import static org.openapitools.openapidiff.core.TestUtils.assertSpecUnchanged;
@@ -21,6 +22,11 @@ public class MinLengthBCTest {
   public void requestMinLengthIncreased() {
     BackwardIncompatibleProp prop = REQUEST_MIN_LENGTH_INCREASED;
     assertSpecIncompatible(BASE, "bc_request_minlength_increased.yaml", prop);
+  }
+
+  @Test
+  public void requestMinLengthIncreasedIsIncompatibleByDefault() {
+    assertOpenApiBackwardIncompatible(BASE, "bc_request_minlength_increased.yaml");
   }
 
   @Test
