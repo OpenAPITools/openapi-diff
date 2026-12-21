@@ -4,6 +4,7 @@ name: Release
 # Jobs: version -> tag -> deploy -> (github-release, docker, next-snapshot).
 # If a job fails, fix the cause and use "Re-run failed jobs" on the same run.
 # To finish a release in a new run, give the version and the step to resume from.
+# Pre-release: type e.g. 3.0.0-beta.1 as version; it is marked pre-release, gets no Docker latest and no version bump.
 on:
   workflow_dispatch:
     inputs:
@@ -13,7 +14,7 @@ on:
         options: [start, deploy, after-deploy]
         default: start
       version:
-        description: 'Only when resuming: the version of the release tag (e.g. 2.1.8).'
+        description: 'Empty: the pom.xml version. Pre-release: e.g. 3.0.0-beta.1. Resuming: the release tag.'
         required: false
 
 concurrency:
@@ -29,6 +30,7 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
       latest: ${{ steps.version.outputs.latest }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -42,9 +44,10 @@ jobs:
             *) echo "::error::Releases run only from master or 2.x, not '$GITHUB_REF_NAME'"; exit 1 ;;
           esac
           releases() { git tag -l | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' || true; }
+          pre='-(alpha|beta|rc)\.[0-9]+'
           if [ "$RESUME_FROM" != start ]; then
             version=$REQUESTED
-            if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+($pre)?$ ]]; then
               echo "::error::Resuming needs the version of an existing release tag, e.g. 2.1.8"; exit 1
             fi
             if ! git rev-parse -q --verify "refs/tags/$version" >/dev/null; then
@@ -56,18 +59,26 @@ jobs:
             if [[ ! "$revision" =~ ^[0-9]+\.[0-9]+\.[0-9]+-SNAPSHOT$ ]]; then
               echo "::error::<revision> in pom.xml must look like 2.1.8-SNAPSHOT, found '$revision'"; exit 1
             fi
-            if [ -n "$REQUESTED" ] && [ "$REQUESTED" != "$version" ]; then
-              echo "::error::pom.xml says $revision, so this run releases $version. To release $REQUESTED, change <revision> in a PR first"; exit 1
+            if [[ "$REQUESTED" =~ ^${version//./\\.}($pre)$ ]]; then
+              version=$REQUESTED
+            elif [ -n "$REQUESTED" ] && [ "$REQUESTED" != "$version" ]; then
+              echo "::error::pom.xml says $revision, so this run releases $version or a pre-release such as $version-beta.1. To release $REQUESTED, change <revision> in a PR first"; exit 1
             fi
             if git rev-parse -q --verify "refs/tags/$version" >/dev/null; then
               echo "::error::Tag $version already exists; to finish that release, resume it instead"; exit 1
             fi
           fi
-          newest=$( { releases; echo "$version"; } | sort -V | tail -1)
-          latest=$([ "$newest" = "$version" ] && echo true || echo false)
+          if [[ "$version" == *-* ]]; then
+            prerelease=true; latest=false
+          else
+            prerelease=false
+            newest=$( { releases; echo "$version"; } | sort -V | tail -1)
+            latest=$([ "$newest" = "$version" ] && echo true || echo false)
+          fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "latest=$latest" >> "$GITHUB_OUTPUT"
-          echo "Release $version, from step: $RESUME_FROM, Docker latest: $latest" >> "$GITHUB_STEP_SUMMARY"
+          echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
+          echo "Release $version, from step: $RESUME_FROM, pre-release: $prerelease, Docker latest: $latest" >> "$GITHUB_STEP_SUMMARY"
 
   tag:
     name: Tag
@@ -143,7 +154,8 @@ jobs:
             echo "Release $VERSION already exists"
           else
             gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" --verify-tag \
-              --generate-notes --title "$VERSION" --latest="${{ needs.version.outputs.latest }}"
+              --generate-notes --title "$VERSION" --latest="${{ needs.version.outputs.latest }}" \
+              --prerelease="${{ needs.version.outputs.prerelease }}"
           fi
 
   docker:
@@ -179,7 +191,7 @@ jobs:
   next-snapshot:
     name: Next snapshot version
     needs: [version, deploy]
-    if: ${{ !failure() && !cancelled() }}
+    if: ${{ !failure() && !cancelled() && needs.version.outputs.prerelease != 'true' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

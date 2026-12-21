@@ -21,6 +21,10 @@ Actions → **Release** → Run workflow, on `master` or `2.x`, with the inputs 
 
 The last three run in parallel after the deploy.
 
+## Pre-releases
+
+To publish an alpha, beta or release candidate, type its version in **version** when running Release, e.g. `3.0.0-alpha.1`, `3.0.0-beta.1` or `3.0.0-rc.1` (the `pom.xml` version plus `-alpha.N`, `-beta.N` or `-rc.N`). It is deployed to Maven Central like any release, but the GitHub release is marked as a pre-release, the Docker image gets only its own tag (never `latest`), and `pom.xml` is not bumped. Pre-releases never count as the newest release.
+
 ## When a job fails
 
 Fix the cause, then **Re-run failed jobs** on the same run. Jobs that succeeded are kept, the version stays the same, and every job is safe to repeat.
