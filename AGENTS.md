@@ -9,8 +9,8 @@ expect.
   `maven-example/` (example usage; install/deploy skipped).
 - CI runs `./mvnw ... verify` on JDK 8/11/17/21 (see `.github/workflows/*.yml`).
 - Formatting: `com.coveo:fmt-maven-plugin` (see `pom.xml`).
-- Versions: POMs use `${revision}` (the branch's line, e.g. `2.1-SNAPSHOT`); releases are made by the
-  Release workflow, never by editing versions (see RELEASING.md).
+- Versions: POMs use `${revision}`, set once in `pom.xml` (the next version, e.g. `2.1.8-SNAPSHOT`);
+  the Release workflow releases it and commits the next snapshot (see RELEASING.md).
 
 ## Cursor / Copilot rules
 - Cursor rules: none found (no `.cursor/rules/` and no `.cursorrules`).

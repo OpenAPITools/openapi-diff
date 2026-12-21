@@ -78,8 +78,8 @@
     </repositories>
 
     <properties>
-        <!-- Version line of this branch. Releases set the exact version (-Drevision=2.1.8); see RELEASING.md. -->
-        <revision>2.1-SNAPSHOT</revision>
+        <!-- Next version of this branch. The Release workflow releases it and commits the next one; see RELEASING.md. -->
+        <revision>2.1.8-SNAPSHOT</revision>
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -307,6 +307,12 @@
                     <groupId>org.codehaus.mojo</groupId>
                     <artifactId>flatten-maven-plugin</artifactId>
                     <version>1.10.1</version>
+                </plugin>
+                <plugin>
+                    <!-- Used by the Release workflow to set the next <revision>. -->
+                    <groupId>org.codehaus.mojo</groupId>
+                    <artifactId>versions-maven-plugin</artifactId>
+                    <version>2.26.0</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>

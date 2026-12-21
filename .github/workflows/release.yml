@@ -1,19 +1,20 @@
 name: Release
 # Run from the Actions tab on master or 2.x. See RELEASING.md.
-# Jobs: version -> tag -> deploy -> (github-release, docker).
+# Releases the version in pom.xml (<revision>2.1.8-SNAPSHOT</revision> -> 2.1.8), then commits 2.1.9-SNAPSHOT.
+# Jobs: version -> tag -> deploy -> (github-release, docker, next-snapshot).
 # If a job fails, fix the cause and use "Re-run failed jobs" on the same run.
 # To finish a release in a new run, give the version and the step to resume from.
 on:
   workflow_dispatch:
     inputs:
-      version:
-        description: 'Version (e.g. 2.1.8). Empty: next patch of this branch. Required when resuming.'
-        required: false
       resume_from:
         description: 'Step to start from. Anything but "start" finishes an existing release tag.'
         type: choice
-        options: [start, deploy, github-release, docker]
+        options: [start, deploy, after-deploy]
         default: start
+      version:
+        description: 'Only when resuming: the version of the release tag (e.g. 2.1.8).'
+        required: false
 
 concurrency:
   group: release
@@ -51,19 +52,12 @@ jobs:
             fi
           else
             revision=$(sed -n 's:.*<revision>\(.*\)</revision>.*:\1:p' pom.xml | head -1)
-            line=${revision%-SNAPSHOT}
-            if [[ ! "$line" =~ ^[0-9]+\.[0-9]+$ ]]; then
-              echo "::error::<revision> in pom.xml must look like 2.1-SNAPSHOT, found '$revision'"; exit 1
+            version=${revision%-SNAPSHOT}
+            if [[ ! "$revision" =~ ^[0-9]+\.[0-9]+\.[0-9]+-SNAPSHOT$ ]]; then
+              echo "::error::<revision> in pom.xml must look like 2.1.8-SNAPSHOT, found '$revision'"; exit 1
             fi
-            if [ -n "$REQUESTED" ]; then
-              version=$REQUESTED
-            else
-              last=$(releases | grep -E "^${line//./\\.}\.[0-9]+$" | sort -V | tail -1)
-              version=${last:+$line.$(( ${last##*.} + 1 ))}
-              version=${version:-$line.0}
-            fi
-            if [[ ! "$version" =~ ^${line//./\\.}\.[0-9]+$ ]]; then
-              echo "::error::$version is not on this branch's $line.x line; change <revision> in pom.xml to start a new line"; exit 1
+            if [ -n "$REQUESTED" ] && [ "$REQUESTED" != "$version" ]; then
+              echo "::error::pom.xml says $revision, so this run releases $version. To release $REQUESTED, change <revision> in a PR first"; exit 1
             fi
             if git rev-parse -q --verify "refs/tags/$version" >/dev/null; then
               echo "::error::Tag $version already exists; to finish that release, resume it instead"; exit 1
@@ -135,7 +129,7 @@ jobs:
   github-release:
     name: GitHub release
     needs: [version, deploy]
-    if: ${{ !failure() && !cancelled() && inputs.resume_from != 'docker' }}
+    if: ${{ !failure() && !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -181,3 +175,35 @@ jobs:
           tags: |
             openapitools/openapi-diff:${{ needs.version.outputs.version }}
             ${{ needs.version.outputs.latest == 'true' && 'openapitools/openapi-diff:latest' || '' }}
+
+  next-snapshot:
+    name: Next snapshot version
+    needs: [version, deploy]
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-java@v6
+        with:
+          java-version: 17
+          distribution: 'zulu'
+          cache: 'maven'
+      - name: Commit the next -SNAPSHOT version
+        run: |
+          revision=$(sed -n 's:.*<revision>\(.*\)</revision>.*:\1:p' pom.xml | head -1)
+          if [ "$revision" != "$VERSION-SNAPSHOT" ]; then
+            echo "pom.xml is at $revision, not $VERSION-SNAPSHOT: nothing to do"; exit 0
+          fi
+          next="${VERSION%.*}.$(( ${VERSION##*.} + 1 ))-SNAPSHOT"
+          ./mvnw -B -ntp -N versions:set-property -Dproperty=revision -DnewVersion="$next" -DgenerateBackupPoms=false
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Prepare next development version $next"
+          git push origin "HEAD:$GITHUB_REF_NAME" || { git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; }
+          echo "Next version: $next" >> "$GITHUB_STEP_SUMMARY"
