@@ -1,0 +1,106 @@
+name: Release
+# Run from the Actions tab on the branch to release (master or 2.x).
+# The version line comes from <revision> in pom.xml (e.g. 2.1-SNAPSHOT -> 2.1.x);
+# by default the next patch after the line's latest tag is released.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release (e.g. 2.1.8). Leave empty for the next patch of this branch.'
+        required: false
+
+concurrency:
+  group: release
+
+jobs:
+  prepare:
+    name: Work out the version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      latest: ${{ steps.version.outputs.latest }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: version
+        env:
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          revision=$(sed -n 's:.*<revision>\(.*\)</revision>.*:\1:p' pom.xml | head -1)
+          line=${revision%-SNAPSHOT}
+          if [[ ! "$line" =~ ^[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::<revision> in pom.xml must look like 2.1-SNAPSHOT, found '$revision'"; exit 1
+          fi
+          releases() { git tag -l | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' || true; }
+          if [ -n "$REQUESTED" ]; then
+            version=$REQUESTED
+          else
+            last=$(releases | grep -E "^${line//./\\.}\.[0-9]+$" | sort -V | tail -1)
+            version=${last:+$line.$(( ${last##*.} + 1 ))}
+            version=${version:-$line.0}
+          fi
+          if [[ ! "$version" =~ ^${line//./\\.}\.[0-9]+$ ]]; then
+            echo "::error::$version is not on this branch's $line.x line; change <revision> in pom.xml to start a new line"; exit 1
+          fi
+          if git rev-parse -q --verify "refs/tags/$version" >/dev/null; then
+            echo "::error::Tag $version already exists"; exit 1
+          fi
+          newest=$( { releases; echo "$version"; } | sort -V | tail -1)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "latest=$([ "$newest" = "$version" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "Releasing $version (latest Docker tag: $([ "$newest" = "$version" ] && echo yes || echo no))" >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    name: Publish ${{ needs.prepare.outputs.version }}
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Install gpg secret key
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+        run: |
+          echo -e "$GPG_PRIVATE_KEY" | gpg --batch --import
+          gpg --list-secret-keys --keyid-format LONG
+      - name: Set up Maven Central Repository
+        uses: actions/setup-java@v6
+        with:
+          java-version: 11
+          distribution: 'zulu'
+          server-id: central
+          server-username: MAVEN_USERNAME
+          server-password: MAVEN_PASSWORD
+      - name: Build, test and deploy to Maven Central
+        run: >-
+          ./mvnw -B -ntp -P release deploy
+          -Drevision="$VERSION"
+          -Dproject.build.outputTimestamp="$(git log -1 --format=%cI)"
+          -Dgpg.passphrase="$GPG_PASSPHRASE"
+        env:
+          MAVEN_USERNAME: ${{ secrets.OSS_USERNAME }}
+          MAVEN_PASSWORD: ${{ secrets.OSS_PASSWORD }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+      - name: Tag and create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git tag "$VERSION" "$GITHUB_SHA"
+          git push origin "refs/tags/$VERSION"
+          gh release create "$VERSION" --verify-tag --generate-notes --title "$VERSION" \
+            --latest="${{ needs.prepare.outputs.latest }}"
+
+  docker:
+    name: Docker image
+    needs: [prepare, publish]
+    uses: ./.github/workflows/docker-release.yml
+    with:
+      releaseVersion: ${{ needs.prepare.outputs.version }}
+      pushLatest: ${{ needs.prepare.outputs.latest == 'true' }}
+    secrets: inherit

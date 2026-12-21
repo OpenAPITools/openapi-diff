@@ -1,4 +1,5 @@
-name: Make release
+name: Publish snapshots
+# Deploys the branch's -SNAPSHOT build on every push; releases are made by release.yml.
 
 on:
   push:

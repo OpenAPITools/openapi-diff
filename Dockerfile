@@ -1,7 +1,9 @@
 FROM eclipse-temurin:21-jdk-alpine AS build
 WORKDIR /build
 COPY ./ /build
-RUN ./mvnw -V -B -ff -P docker package -q
+# Release version; without it the build uses the snapshot version from pom.xml.
+ARG REVISION
+RUN ./mvnw -V -B -ff -P docker package -q ${REVISION:+-Drevision=$REVISION}
 
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app

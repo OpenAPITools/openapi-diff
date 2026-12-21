@@ -14,3 +14,11 @@
 ## Generated code notice
 
 Using AI tools is fine, as long as you own the result: you understand what the change does, why it's right, and you've checked that it works. We follow the [Slop Manifesto](https://www.slopmanifesto.com/): don't ask reviewers to spend more effort understanding a PR than went into making it. PRs that look generated and unreviewed, or that arrive in bulk, are closed without review.
+
+## Releasing (maintainers)
+
+Versions are never edited by hand for a release. `pom.xml` only holds the branch's version line in `<revision>`, e.g. `2.1-SNAPSHOT`; every push to the branch publishes that snapshot.
+
+To release, run the **Release** workflow from the Actions tab on the branch to release. With no input it releases the next patch of the line (after tag `2.1.7` comes `2.1.8`); you can also type the version. The workflow builds and tests, deploys to Maven Central, tags the commit, creates the GitHub release with generated notes and publishes the Docker image. The image is tagged `latest` only when it is the newest release overall.
+
+To start a new minor or major line, change `<revision>` in `pom.xml` (e.g. to `2.2-SNAPSHOT` or `3.0-SNAPSHOT`) in a normal PR.

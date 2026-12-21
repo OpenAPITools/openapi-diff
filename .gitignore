@@ -30,3 +30,6 @@ target/
 
 # Claude Code (personal/local settings; shared config is CLAUDE.md -> AGENTS.md)
 .claude/settings.local.json
+
+# flatten-maven-plugin output
+.flattened-pom.xml

@@ -1,28 +1,30 @@
 name: Docker Release
+# Called by release.yml; run it by hand only to rebuild the image of an existing release tag.
 on:
+  workflow_call:
+    inputs:
+      releaseVersion:
+        type: string
+        required: true
+      pushLatest:
+        type: boolean
+        default: true
   workflow_dispatch:
     inputs:
       releaseVersion:
-        description: 'Release version to tag (e.g., 2.1.0). Will be used for release artifacts and git tag.'
-        required: true
-      developmentVersion:
-        description: 'Next development version (e.g., 2.2.0-SNAPSHOT). Will be used for continuing development after release.'
+        description: 'Existing release tag to build (e.g. 2.1.8).'
         required: true
       pushLatest:
         description: 'Also tag the image as latest. Untick for 2.x releases once 3.x is released.'
         type: boolean
         default: true
-env:
-  OSS_USERNAME: ${{ secrets.OSS_USERNAME }}
-  OSS_PASSWORD: ${{ secrets.OSS_PASSWORD }}
-  GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
 jobs:
   docker:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.inputs.releaseVersion }}
+          ref: refs/tags/${{ inputs.releaseVersion }}
       - name: Set up QEMU
         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
       - name: Set up Docker Buildx
@@ -38,6 +40,8 @@ jobs:
           context: .
           push: true
           platforms: linux/amd64,linux/arm64
+          build-args: |
+            REVISION=${{ inputs.releaseVersion }}
           tags: |
             openapitools/openapi-diff:${{ inputs.releaseVersion }}
             ${{ inputs.pushLatest && 'openapitools/openapi-diff:latest' || '' }}
