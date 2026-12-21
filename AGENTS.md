@@ -158,7 +158,8 @@ If it is breaking:
 - create the pull request with the `breaking-change` label
   (`gh pr create --label breaking-change ...`, or `gh pr edit <number> --add-label breaking-change`
   on an existing one); the release notes list labelled pull requests under "Breaking changes";
-- say in the first line of the description that the change is breaking;
+- say in the first line of the description that the change is breaking; if you are not allowed
+  to set labels, that line is what tells the maintainer to add the label;
 - add an entry to `MIGRATION.md` under the current major version: what changed, who is affected,
   what to do (name the configuration property that restores the old behaviour if there is one);
 - target `master`; never put a breaking change on a maintenance branch such as `2.x`.
@@ -176,6 +177,9 @@ The release notes are grouped by label, so set one when you create a pull reques
 
 A breaking change gets `breaking-change` in addition, as described above. Example:
 `gh pr create --label bug --label breaking-change ...`.
+
+If you are not allowed to set labels (a pull request from a fork, for example), say in the
+description which label applies and the maintainer sets it.
 
 ## Repository hygiene
 - Line endings: contributors recommend `git config core.autocrlf input`
