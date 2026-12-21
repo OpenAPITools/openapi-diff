@@ -23,8 +23,8 @@ public final class ChangedNumericRange implements Changed {
 
   @Override
   public DiffResult isChanged() {
-    if (Objects.equals(oldMinimumValue, newMinimumValue)
-        && Objects.equals(oldMaximumValue, newMaximumValue)
+    if (sameValue(oldMinimumValue, newMinimumValue)
+        && sameValue(oldMaximumValue, newMaximumValue)
         && Objects.equals(oldMinimumExclusiveValue, newMinimumExclusiveValue)
         && Objects.equals(oldMaximumExclusiveValue, newMaximumExclusiveValue)) {
       return DiffResult.NO_CHANGES;
@@ -70,7 +70,15 @@ public final class ChangedNumericRange implements Changed {
     if (right == null) {
       return nullMeansLessThan ? 1 : -1;
     }
-    return left.unscaledValue().compareTo(right.unscaledValue());
+    return left.compareTo(right);
+  }
+
+  /** Equal as numbers: 10 and 10.0 are the same bound, which {@code equals} would deny. */
+  private static boolean sameValue(BigDecimal left, BigDecimal right) {
+    if (left == null || right == null) {
+      return left == right;
+    }
+    return left.compareTo(right) == 0;
   }
 
   public ChangedNumericRange(

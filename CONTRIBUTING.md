@@ -24,7 +24,8 @@ If your pull request is breaking:
 - Add the `breaking-change` label. If you cannot set labels, say in the description that the
   change is breaking and a maintainer adds it. Labelled pull requests are listed under "Breaking
   changes" in the release notes.
-- Add an entry to [MIGRATION.md](MIGRATION.md): what changed, who is affected, what to do.
+- Add a row to the table of its area in [MIGRATION.md](MIGRATION.md): what changed, the old and
+  the new behaviour, and how to get the old one back.
 - Breaking changes go to `master` (the next major version), not to a maintenance branch.
 
 ## Labels

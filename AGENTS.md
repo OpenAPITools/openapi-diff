@@ -160,12 +160,23 @@ If it is breaking:
   on an existing one); the release notes list labelled pull requests under "Breaking changes";
 - say in the first line of the description that the change is breaking; if you are not allowed
   to set labels, that line is what tells the maintainer to add the label;
-- add an entry to `MIGRATION.md` under the current major version: what changed, who is affected,
-  what to do (name the configuration property that restores the old behaviour if there is one);
+- add a row to `MIGRATION.md` under the current major version, in the form described at the end
+  of this section (name the configuration property that restores the old behaviour if there is
+  one);
 - target `master`; never put a breaking change on a maintenance branch such as `2.x`.
 
 Do not add the label to changes that are not breaking: it puts them at the top of the release
 notes.
+
+Form of a `MIGRATION.md` entry. Keep it short:
+
+- find the heading of its area under the current major version: Requirements, Command line,
+  Maven plugin, Java API, Comparison results or Output. Add the heading if it is not there yet,
+  in that order;
+- add one row per change to the table under that heading: what changed, the old behaviour, the
+  new one, and how to get the old behaviour back (or that it is not possible);
+- write a paragraph below the table only when a row cannot explain what the user has to do,
+  for example a code change in the Java API.
 
 ## Pull request labels
 

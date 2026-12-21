@@ -1,5 +1,6 @@
 package org.openapitools.openapidiff.core.backcompat;
 
+import static org.openapitools.openapidiff.core.TestUtils.assertOpenApiBackwardIncompatible;
 import static org.openapitools.openapidiff.core.TestUtils.assertSpecChangedButCompatible;
 import static org.openapitools.openapidiff.core.TestUtils.assertSpecIncompatible;
 import static org.openapitools.openapidiff.core.TestUtils.assertSpecUnchanged;
@@ -99,6 +100,11 @@ public class NumericRangeBCTest {
   @Test
   public void responseMinDeleted() {
     assertIncompatibleResponse("bc_response_numericrange_min_deleted.yaml");
+  }
+
+  @Test
+  public void responseMaxIncreasedIsIncompatibleByDefault() {
+    assertOpenApiBackwardIncompatible(BASE, "bc_response_numericrange_max_increased.yaml");
   }
 
   private void assertIncompatibleRequest(String newSpec) {
