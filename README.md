@@ -528,8 +528,12 @@ The JUnit tests that used to assert on diff results have been removed.
   expectation are right, and the cases have not all been reviewed by a person.
 - *Some verdicts rest on conventions that are still open,* for example whether a changed
   `operationId` is breaking.
-- *Only single edits are covered.* Combined edits are not tested. Recursive and very large
-  schemas are covered only by three remaining JUnit tests.
+- *Only single edits are covered.* Combined edits are not tested.
+- *Some behaviour is still tested by JUnit tests, not by cases:* recursive and very large schemas,
+  path matching, discriminator values that share a schema, and documents that are not valid.
+  [TESTING.md](TESTING.md) lists them.
+- *Only the default configuration is tested.* Which configuration property controls a verdict is
+  not checked.
 - *Rendering is not covered* by cases. The renderer tests only check that some output is
   produced.
 - *Nothing in the build stops a new JUnit test for diff behaviour.* That is a convention.
