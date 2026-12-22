@@ -1,0 +1,31 @@
+openapi: 3.0.3
+info:
+  title: pets
+  description: All pets.
+  termsOfService: https://example.com/terms
+  contact:
+    name: Pet team
+    url: https://example.com/support
+    email: pets@example.com
+  license:
+    name: Apache 2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0.html
+  version: "1"
+tags:
+  - name: pets
+    description: Pet operations
+    externalDocs:
+      url: https://example.com/docs/pets
+externalDocs:
+  description: More
+  url: https://example.com/docs
+x-audit: low
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      tags:
+        - pets
+      responses:
+        "200":
+          description: OK

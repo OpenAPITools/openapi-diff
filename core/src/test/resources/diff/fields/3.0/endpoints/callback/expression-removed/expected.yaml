@@ -1,0 +1,5 @@
+changed: true
+operations:
+  POST /subscriptions: incompatible
+result: incompatible
+note: the requests the API sends to the client change; no rule covers callbacks

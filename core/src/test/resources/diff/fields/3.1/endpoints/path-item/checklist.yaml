@@ -1,0 +1,29 @@
+title: Components Object pathItems (new in 3.1)
+reference: OAS 3.1.0 section 4.8.7
+
+fields:
+  pathItems:
+    standard-checks: [added, removed, entry-added, entry-removed]
+    extra-checks:
+      entry-changed-unused: an unreferenced path item component loses a parameter
+      entry-changed-used: a path item component referenced from /pets loses its limit parameter
+      entry-renamed: "a path item component renamed with its $ref updated: must report no change"
+
+checks:
+  used-operation-added: a post operation added to a path item component referenced from /pets
+  used-operation-removed: a post operation removed from a path item component referenced from /pets
+  shared-entry-changed: a path item component referenced from /pets and /animals loses its limit parameter
+  ref-retargeted: "/pets changes its $ref from AllPets to SomePets, which has no limit parameter"
+  ref-retargeted-identical: "/pets changes its $ref to another, identical component: must report no change"
+
+known-failures:
+  path-items-added: "not detected: components/pathItems is not compared"
+  path-items-entry-added: "not detected: components/pathItems is not compared"
+  path-items-entry-changed-unused: "not detected: components/pathItems is not compared"
+  path-items-entry-changed-used: "not detected: a path that is a $ref to components/pathItems is not resolved, so /pets has no operations on either side and nothing is reported"
+  path-items-entry-removed: "not detected: components/pathItems is not compared"
+  path-items-removed: "not detected: components/pathItems is not compared"
+  ref-retargeted: "not detected: a path that is a $ref to components/pathItems is not resolved, so /pets has no operations on either side and nothing is reported"
+  shared-entry-changed: "not detected: a path that is a $ref to components/pathItems is not resolved, so /pets has no operations on either side and nothing is reported (same for /animals)"
+  used-operation-added: "not detected: a path that is a $ref to components/pathItems is not resolved, so /pets has no operations on either side and nothing is reported"
+  used-operation-removed: "not detected: a path that is a $ref to components/pathItems is not resolved, so /pets has no operations on either side and nothing is reported"

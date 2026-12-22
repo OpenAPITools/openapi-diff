@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: metadata
+result: metadata
+note: operationId is not on the wire; OPERATION_ID_CHANGED is off by default

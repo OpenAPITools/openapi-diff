@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: incompatible
+result: incompatible
+note: "the required role changes from reader to admin"

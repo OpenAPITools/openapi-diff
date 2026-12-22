@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: compatible
+  POST /pets: compatible
+result: compatible
+note: "omitting the property had no documented meaning before"

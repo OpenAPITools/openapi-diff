@@ -1,0 +1,55 @@
+title: Schema Object (references and identifiers new in OAS 3.1)
+reference: OAS 3.1.0 sections 4.8.24, 4.8.24.1 / JSON Schema 2020-12 core 8.2, 8.2.4, 8.3
+
+fields:
+  "$id":
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      ref-target-changed: "a $ref to an $id points at a different schema"
+      renamed: "an $id renamed with its reference updated, must report no change"
+  "$anchor":
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      ref-target-changed: "a $ref to an anchor points at a different schema"
+      renamed: "an $anchor renamed with its reference updated, must report no change"
+  "$dynamicRef":
+    standard-checks: [added, removed, changed]
+  "$dynamicAnchor":
+    standard-checks: [added, removed, changed]
+  "$defs":
+    standard-checks: [added, removed, entry-added, entry-removed]
+    extra-checks:
+      entry-changed: "a $defs entry that a property references changes type"
+  "$comment":
+    standard-checks: [added, removed, changed]
+
+checks:
+  ref-sibling-added: "a validation keyword (required) added next to $ref; it applies in 3.1"
+  ref-sibling-removed: "a validation keyword (required) removed from next to $ref"
+  ref-sibling-redundant: "a keyword next to $ref that the target already implies, must report no change"
+  ref-anchor-form: "a JSON pointer $ref replaced by the equivalent anchor $ref, must report no change"
+
+not-applicable:
+  dynamic-ref-added: "$dynamicRef only means something with a matching $dynamicAnchor in the dynamic scope, which needs embedded resources with $id; no small case is sound and checkable"
+  dynamic-ref-removed: see dynamic-ref-added
+  dynamic-ref-changed: see dynamic-ref-added
+  dynamic-anchor-added: "see dynamic-ref-added; an unreferenced $dynamicAnchor is the same as an unreferenced $anchor (anchor-added)"
+  dynamic-anchor-removed: see dynamic-anchor-added
+  dynamic-anchor-changed: see dynamic-anchor-added
+
+known-failures:
+  anchor-ref-target-changed: "crashes with IllegalArgumentException: Invalid ref: #person; $ref to an $anchor is not supported"
+  anchor-renamed: "crashes with IllegalArgumentException: Invalid ref: #person; $ref to an $anchor is not supported"
+  comment-added: "not detected: $comment is not compared"
+  comment-changed: "not detected: $comment is not compared"
+  defs-added: "not detected: $defs is not compared (an unreferenced definition still changes the document)"
+  defs-entry-changed: "crashes with IllegalArgumentException: ref '#/components/schemas/Pet/$defs/Nickname' doesn't exist; $ref into $defs is not resolved"
+  defs-removed: "not detected: $defs is not compared (an unreferenced definition still changes the document)"
+  id-ref-target-changed: "the parser does not resolve $ref to an $id (urn:pets:...); it looks for a component named like the URN and reports both files invalid"
+  id-renamed: "the parser does not resolve $ref to an $id (urn:pets:...); it looks for a component named like the URN and reports both files invalid"
+  ref-anchor-form: "crashes with IllegalArgumentException: Invalid ref: #person; $ref to an $anchor is not supported"
+  ref-sibling-added: "not detected: the parser keeps the keyword next to $ref, but the diff follows the $ref and ignores it (3.0 behaviour); in 3.1 it applies"
+  ref-sibling-removed: "not detected: the parser keeps the keyword next to $ref, but the diff follows the $ref and ignores it (3.0 behaviour); in 3.1 it applies"
+  comment-removed: "not detected: $comment is not compared"
+  defs-entry-added: "not detected: $defs is not compared (an unreferenced definition still changes the document)"
+  defs-entry-removed: "not detected: $defs is not compared (an unreferenced definition still changes the document)"

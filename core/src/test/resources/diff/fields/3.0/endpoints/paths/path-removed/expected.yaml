@@ -1,0 +1,3 @@
+changed: true
+removed: ["GET /pets/{petId}"]
+result: incompatible

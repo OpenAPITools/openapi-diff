@@ -1,0 +1,22 @@
+title: Schema Object (string-encoded content keywords)
+reference: "OAS 3.1.0 section 4.8.24; JSON Schema Validation 2020-12 section 8"
+
+fields:
+  contentEncoding:
+    standard-checks: [added, removed, changed]
+  contentMediaType:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      case-respelling: application/json written as Application/JSON must report no change
+  contentSchema:
+    standard-checks: [added, removed]
+
+known-failures:
+  content-encoding-added: "not detected: contentEncoding is not compared"
+  content-encoding-changed: "not detected: contentEncoding is not compared"
+  content-encoding-removed: "not detected: contentEncoding is not compared"
+  content-media-type-added: "not detected: contentMediaType is not compared"
+  content-media-type-changed: "not detected: contentMediaType is not compared"
+  content-media-type-removed: "not detected: contentMediaType is not compared"
+  content-schema-added: "not detected: contentSchema is not compared"
+  content-schema-removed: "not detected: contentSchema is not compared"

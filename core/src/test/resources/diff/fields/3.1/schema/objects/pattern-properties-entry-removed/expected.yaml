@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: incompatible
+  POST /pets: compatible
+result: incompatible
+note: "properties starting with y- may now be anything"

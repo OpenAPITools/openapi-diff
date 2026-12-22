@@ -1,0 +1,33 @@
+title: Security Scheme Object type mutualTLS, and Security Requirement roles for non-oauth2 schemes
+reference: OAS 3.1.0 sections 4.8.27 and 4.8.30
+
+checks:
+  type-changed-to-mutual-tls: a used http basic scheme becomes type mutualTLS
+  type-changed-from-mutual-tls: a used mutualTLS scheme becomes http basic
+  mutual-tls-scheme-added-unused: a mutualTLS scheme that no operation uses is added
+  mutual-tls-scheme-removed-unused: a mutualTLS scheme that no operation uses is removed
+  mutual-tls-alternative-added: "requirement {mtls} added next to {key}"
+  mutual-tls-alternative-removed: "requirement {mtls} removed, {key} stays"
+  mutual-tls-required-added: "mtls added to the requirement {key}"
+  mutual-tls-required-removed: "mtls removed from the requirement {key, mtls}"
+  mutual-tls-requirements-reordered-no-change: "requirements {key} and {mtls} swapped: no change"
+  api-key-role-added: "apiKey requirement [] becomes [admin]"
+  api-key-role-removed: "apiKey requirement [admin] becomes []"
+  api-key-role-replaced: "apiKey requirement [reader] becomes [admin]"
+  api-key-second-role-added: "apiKey requirement [reader] becomes [reader, admin]"
+  http-role-added: "http bearer requirement [] becomes [admin]"
+  mutual-tls-role-added: "mutualTLS requirement [] becomes [admin]"
+  mutual-tls-role-removed: "mutualTLS requirement [admin] becomes []"
+  roles-reordered-no-change: "apiKey roles [reader, admin] written as [admin, reader]: no change"
+
+known-failures:
+  api-key-role-added: "not detected: the role list of a requirement is only compared for oauth2 schemes (SecuritySchemeDiff)"
+  api-key-role-removed: "not detected: the role list of a requirement is only compared for oauth2 schemes (SecuritySchemeDiff)"
+  api-key-role-replaced: "not detected: the role list of a requirement is only compared for oauth2 schemes (SecuritySchemeDiff)"
+  api-key-second-role-added: "not detected: the role list of a requirement is only compared for oauth2 schemes (SecuritySchemeDiff)"
+  http-role-added: "not detected: the role list of a requirement is only compared for oauth2 schemes (SecuritySchemeDiff)"
+  mutual-tls-required-removed: "old.yaml compared with itself reports a difference: a used mutualTLS scheme never matches itself (SecurityRequirementDiff.contains has no MUTUALTLS branch), so every document whose operation requires mutualTLS reports GET /pets as changed and incompatible even against itself"
+  mutual-tls-role-added: "both files compared with themselves report a difference: a used mutualTLS scheme never matches itself (SecurityRequirementDiff.contains has no MUTUALTLS branch), so every document whose operation requires mutualTLS reports GET /pets as changed and incompatible even against itself"
+  mutual-tls-role-removed: "both files compared with themselves report a difference: a used mutualTLS scheme never matches itself (SecurityRequirementDiff.contains has no MUTUALTLS branch), so every document whose operation requires mutualTLS reports GET /pets as changed and incompatible even against itself"
+  mutual-tls-scheme-added-unused: "not detected: unused security schemes are not compared"
+  mutual-tls-scheme-removed-unused: "not detected: unused security schemes are not compared"

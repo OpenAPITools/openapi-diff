@@ -1,0 +1,44 @@
+covers: [Encoding]
+title: Encoding Object
+reference: OAS 3.0.3 section 4.7.15
+
+fields:
+  contentType:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      default-explicit: contentType application/octet-stream written explicitly for a binary part (the default), no change
+      item-added: contentType image/png widened to the list image/png, image/jpeg
+  headers:
+    standard-checks: [added, removed, entry-added, entry-removed]
+  style:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      form-explicit: "style: form written explicitly (the default), no change"
+  explode:
+    standard-checks: [set, unset]
+    extra-checks:
+      false-on-form: "explode: false added for style form (default for form is true)"
+      true-explicit-on-form: "explode: true written explicitly for style form (the default), no change"
+  allowReserved:
+    standard-checks: [set, unset]
+
+checks:
+  headers-content-type-entry-added: a Content-Type entry added to headers (the spec says it SHALL be ignored), no change
+
+known-failures:
+  allow-reserved-set: "not detected: the encoding map of a media type is not compared"
+  allow-reserved-unset: "not detected: the encoding map of a media type is not compared"
+  content-type-added: "not detected: the encoding map of a media type is not compared"
+  content-type-changed: "not detected: the encoding map of a media type is not compared"
+  content-type-item-added: "not detected: the encoding map of a media type is not compared"
+  content-type-removed: "not detected: the encoding map of a media type is not compared"
+  explode-false-on-form: "not detected: the encoding map of a media type is not compared"
+  explode-set: "not detected: the encoding map of a media type is not compared"
+  explode-unset: "not detected: the encoding map of a media type is not compared"
+  headers-added: "not detected: the encoding map of a media type is not compared"
+  headers-entry-added: "not detected: the encoding map of a media type is not compared"
+  headers-entry-removed: "not detected: the encoding map of a media type is not compared"
+  headers-removed: "not detected: the encoding map of a media type is not compared"
+  style-added: "not detected: the encoding map of a media type is not compared"
+  style-changed: "not detected: the encoding map of a media type is not compared"
+  style-removed: "not detected: the encoding map of a media type is not compared"

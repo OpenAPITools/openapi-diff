@@ -1,0 +1,24 @@
+covers: [Contact]
+title: Contact Object
+reference: OAS 3.0.3 section 4.7.3
+
+fields:
+  name:
+    standard-checks: [added, removed, changed]
+  url:
+    standard-checks: [added, removed, changed]
+  email:
+    standard-checks: [added, removed, changed]
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+known-failures:
+  email-added: "not detected: the Info Object (and its contact) is not compared"
+  email-changed: "not detected: the Info Object (and its contact) is not compared"
+  email-removed: "not detected: the Info Object (and its contact) is not compared"
+  name-changed: "not detected: the Info Object (and its contact) is not compared"
+  url-added: "not detected: the Info Object (and its contact) is not compared"
+  url-changed: "not detected: the Info Object (and its contact) is not compared"
+  url-removed: "not detected: the Info Object (and its contact) is not compared"
+  name-added: "not detected: the Info Object (and its contact) is not compared"
+  name-removed: "not detected: the Info Object (and its contact) is not compared"

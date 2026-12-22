@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: incompatible
+result: incompatible
+note: "the operation goes from no authentication to apiKey. anonymous access (the implicit empty requirement) now needs apiKey"

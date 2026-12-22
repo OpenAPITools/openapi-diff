@@ -1,0 +1,50 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+servers:
+  - url: https://{env}.example.com/v1
+    variables:
+      env:
+        default: api
+        enum:
+          - api
+          - staging
+tags:
+  - name: pets
+    description: pet operations
+externalDocs:
+  url: https://example.com/docs
+paths:
+  /pets:
+    post:
+      operationId: subscribe
+      tags:
+        - pets
+      summary: subscribe to pet events
+      servers:
+        - url: https://hooks.example.com
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                callbackUrl:
+                  type: string
+                  format: uri
+      callbacks:
+        onEvent:
+          "{$request.body#/callbackUrl}":
+            post:
+              requestBody:
+                content:
+                  application/json:
+                    schema:
+                      type: object
+              responses:
+                "200":
+                  description: received
+      responses:
+        "201":
+          description: subscribed

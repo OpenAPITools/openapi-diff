@@ -1,0 +1,16 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+tags:
+  - name: pets
+    description: everything about pets
+paths:
+  /pets:
+    get:
+      tags:
+        - pets
+      operationId: listPets
+      responses:
+        "200":
+          description: OK

@@ -1,0 +1,4 @@
+changed: true
+added: [GET /pets]
+result: compatible
+note: "a document with only webhooks gains paths"

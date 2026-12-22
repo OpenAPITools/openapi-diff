@@ -1,0 +1,20 @@
+swagger: "2.0"
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    post:
+      operationId: createPet
+      consumes:
+        - application/x-www-form-urlencoded
+      parameters:
+        - name: tags
+          in: formData
+          type: array
+          collectionFormat: multi
+          items:
+            type: string
+      responses:
+        "204":
+          description: created

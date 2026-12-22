@@ -1,0 +1,3 @@
+changed: true
+removed: [HEAD /pets]
+result: incompatible

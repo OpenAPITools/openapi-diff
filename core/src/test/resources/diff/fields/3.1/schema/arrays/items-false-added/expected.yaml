@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: compatible
+  POST /pets: incompatible
+result: incompatible
+note: "items: false closes the tuple; no elements after the second are allowed"

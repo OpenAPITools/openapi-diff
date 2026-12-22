@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: incompatible
+  POST /pets: compatible
+result: incompatible
+note: "const is an enum with one value"

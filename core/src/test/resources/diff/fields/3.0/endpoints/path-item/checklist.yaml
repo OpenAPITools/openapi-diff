@@ -1,0 +1,53 @@
+covers: [PathItem]
+title: Path Item Object
+reference: OAS 3.0.3 section 4.7.9
+
+fields:
+  "$ref":
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      equivalent-inline: "an inline path item replaced by a $ref to an identical one: must report no change"
+  summary:
+    standard-checks: [added, removed, changed]
+  description:
+    standard-checks: [added, removed, changed]
+  get:
+    standard-checks: [added, removed]
+  put:
+    standard-checks: [added, removed]
+  post:
+    standard-checks: [added, removed]
+  delete:
+    standard-checks: [added, removed]
+  options:
+    standard-checks: [added, removed]
+  head:
+    standard-checks: [added, removed]
+  patch:
+    standard-checks: [added, removed]
+  trace:
+    standard-checks: [added, removed]
+  servers:
+    standard-checks: [added, removed, item-added, item-removed]
+    extra-checks:
+      same-as-root: "path-level servers added that equal the root servers: must report no change"
+  parameters:
+    standard-checks: [added, removed, item-added, item-removed]
+    extra-checks:
+      apply-to-every-operation: a path-level parameter added on a path with two operations
+      moved-to-operation: "a path-level parameter moved into its only operation: must report no change"
+      overridden-by-operation: "a path-level parameter added that the operation overrides (same name and location): must report no change"
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+known-failures:
+  description-added: "not detected: PathDiff compares only operations and extensions"
+  description-changed: "not detected: PathDiff compares only operations and extensions"
+  description-removed: "not detected: PathDiff compares only operations and extensions"
+  servers-added: "not detected: PathDiff ignores PathItem.servers, and they are not pushed down to the operations"
+  servers-item-added: "not detected: PathDiff ignores PathItem.servers, and they are not pushed down to the operations"
+  servers-item-removed: "not detected: PathDiff ignores PathItem.servers, and they are not pushed down to the operations"
+  servers-removed: "not detected: PathDiff ignores PathItem.servers, and they are not pushed down to the operations"
+  summary-added: "not detected: PathDiff compares only operations and extensions"
+  summary-changed: "not detected: PathDiff compares only operations and extensions"
+  summary-removed: "not detected: PathDiff compares only operations and extensions"

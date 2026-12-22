@@ -1,0 +1,22 @@
+openapi: 3.1.0
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      parameters:
+        - $ref: "#/components/parameters/Limit"
+          description: maximum number of pets
+      responses:
+        "200":
+          description: OK
+components:
+  parameters:
+    Limit:
+      name: limit
+      in: query
+      description: maximum number of pets
+      schema:
+        type: integer

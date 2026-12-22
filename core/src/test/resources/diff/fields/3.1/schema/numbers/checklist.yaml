@@ -1,0 +1,36 @@
+title: Schema Object (numeric exclusiveMinimum and exclusiveMaximum)
+reference: "OAS 3.1.0 section 4.8.24; JSON Schema Validation 2020-12 sections 6.2.3, 6.2.5"
+
+fields:
+  exclusiveMaximum:
+    standard-checks: [added, removed, increased, decreased]
+    extra-checks:
+      to-maximum: "exclusiveMaximum: 10 replaced by maximum: 10"
+      integer-respelling: "maximum: 10 on an integer written as exclusiveMaximum: 11 must report no change"
+  exclusiveMinimum:
+    standard-checks: [added, removed, increased, decreased]
+    extra-checks:
+      to-minimum: "exclusiveMinimum: 0 replaced by minimum: 0"
+
+checks:
+  maximum-to-exclusive-maximum: "maximum: 10 replaced by exclusiveMaximum: 10"
+  minimum-to-exclusive-minimum: "minimum: 0 replaced by exclusiveMinimum: 0"
+  maximum-redundant-added: "maximum: 20 added next to exclusiveMaximum: 10 must report no change"
+  minimum-redundant-added: "minimum: -5 added next to exclusiveMinimum: 0 must report no change"
+
+known-failures:
+  exclusive-maximum-added: "not detected: numeric exclusiveMaximum/exclusiveMinimum (Schema.exclusiveMaximumValue/exclusiveMinimumValue) are not compared"
+  exclusive-maximum-decreased: "not detected: numeric exclusiveMaximum/exclusiveMinimum (Schema.exclusiveMaximumValue/exclusiveMinimumValue) are not compared"
+  exclusive-maximum-increased: "not detected: numeric exclusiveMaximum/exclusiveMinimum (Schema.exclusiveMaximumValue/exclusiveMinimumValue) are not compared"
+  exclusive-maximum-integer-respelling: "reported as a change on both operations: the tool sees maximum removed; numeric exclusiveMaximum/exclusiveMinimum (Schema.exclusiveMaximumValue/exclusiveMinimumValue) are not compared"
+  exclusive-maximum-removed: "not detected: numeric exclusiveMaximum/exclusiveMinimum (Schema.exclusiveMaximumValue/exclusiveMinimumValue) are not compared"
+  exclusive-maximum-to-maximum: "verdict: the tool sees only maximum added, so POST is incompatible (REQUEST_NUMERIC_RANGE_DECREASED) and GET compatible; the bound actually widened by one value"
+  exclusive-minimum-added: "not detected: numeric exclusiveMaximum/exclusiveMinimum (Schema.exclusiveMaximumValue/exclusiveMinimumValue) are not compared"
+  exclusive-minimum-decreased: "not detected: numeric exclusiveMaximum/exclusiveMinimum (Schema.exclusiveMaximumValue/exclusiveMinimumValue) are not compared"
+  exclusive-minimum-increased: "not detected: numeric exclusiveMaximum/exclusiveMinimum (Schema.exclusiveMaximumValue/exclusiveMinimumValue) are not compared"
+  exclusive-minimum-removed: "not detected: numeric exclusiveMaximum/exclusiveMinimum (Schema.exclusiveMaximumValue/exclusiveMinimumValue) are not compared"
+  exclusive-minimum-to-minimum: "verdict: the tool sees only minimum added, so POST is incompatible (REQUEST_NUMERIC_RANGE_DECREASED) and GET compatible; the bound actually widened by one value"
+  maximum-redundant-added: "reported as a change on both operations: the redundant maximum is seen, the exclusiveMaximum that makes it redundant is not"
+  maximum-to-exclusive-maximum: "verdict: the tool sees only maximum removed, so both operations are compatible; the bound actually narrowed"
+  minimum-redundant-added: "reported as a change on both operations: the redundant minimum is seen, the exclusiveMinimum that makes it redundant is not"
+  minimum-to-exclusive-minimum: "verdict: the tool sees only minimum removed, so both operations are compatible; the bound actually narrowed"

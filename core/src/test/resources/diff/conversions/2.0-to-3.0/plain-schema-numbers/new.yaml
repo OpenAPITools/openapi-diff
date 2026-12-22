@@ -1,0 +1,25 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pet"
+components:
+  schemas:
+    Pet:
+      type: number
+      format: double
+      minimum: 0
+      exclusiveMinimum: true
+      maximum: 100
+      exclusiveMaximum: false
+      multipleOf: 0.5

@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: incompatible
+result: incompatible
+note: "root servers are the servers of every operation that does not override them. clients that do not supply a value now reach the test server instead of api; no rule covers servers"

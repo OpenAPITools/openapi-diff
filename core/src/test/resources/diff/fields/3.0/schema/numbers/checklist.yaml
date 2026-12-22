@@ -1,0 +1,34 @@
+covers: [Schema]
+title: Schema Object
+reference: OAS 3.0.3 section 4.7.24 (numeric validation keywords)
+
+fields:
+  multipleOf:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      relaxed: multipleOf 10 replaced by 5 (accepts more values)
+      tightened: multipleOf 5 replaced by 10 (accepts fewer values)
+  maximum:
+    standard-checks: [added, removed, increased, decreased]
+    extra-checks:
+      decimal-respelling: "maximum: 10 written as 10.0 on a number must report no change"
+  exclusiveMaximum:
+    standard-checks: [set, unset]
+    extra-checks:
+      false-explicit: "exclusiveMaximum: false written explicitly must report no change"
+  minimum:
+    standard-checks: [added, removed, increased, decreased]
+    extra-checks:
+      decimal-respelling: "minimum: 1 written as 1.0 on a number must report no change"
+  exclusiveMinimum:
+    standard-checks: [set, unset]
+    extra-checks:
+      false-explicit: "exclusiveMinimum: false written explicitly must report no change"
+
+known-failures:
+  exclusive-maximum-false-explicit: "reported as a change on both operations: ChangedNumericRange compares exclusiveMaximum with Objects.equals, so absent (null) differs from false"
+  exclusive-minimum-false-explicit: "reported as a change on both operations: ChangedNumericRange compares exclusiveMinimum with Objects.equals, so absent (null) differs from false"
+  multiple-of-added: "verdict: incompatible on both operations; ChangedMultipleOf ignores request/response context"
+  multiple-of-relaxed: "verdict: incompatible on both operations; ChangedMultipleOf treats every change except removal as breaking"
+  multiple-of-removed: "verdict: reported compatible on both operations; ChangedMultipleOf treats removal as compatible even on the response side"
+  multiple-of-tightened: "verdict: incompatible on both operations; ChangedMultipleOf ignores request/response context"

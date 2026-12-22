@@ -1,0 +1,25 @@
+openapi: 3.1.0
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                rex:
+                  $ref: "#/components/examples/Rex"
+                  summary: our dog
+components:
+  examples:
+    Rex:
+      summary: a dog
+      value:
+        name: Rex

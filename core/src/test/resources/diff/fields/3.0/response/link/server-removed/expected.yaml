@@ -1,0 +1,5 @@
+changed: true
+operations:
+  "GET /pets/{petId}": incompatible
+result: incompatible
+note: a client following the link now sends a different request; no rule covers links

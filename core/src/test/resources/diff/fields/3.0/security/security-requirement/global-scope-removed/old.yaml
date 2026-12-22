@@ -1,0 +1,39 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+security:
+  - oauth:
+      - read
+      - write
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      responses:
+        "200":
+          description: OK
+    post:
+      operationId: createPet
+      security:
+        - basic: []
+      responses:
+        "204":
+          description: created
+components:
+  securitySchemes:
+    apiKey:
+      type: apiKey
+      name: X-API-Key
+      in: header
+    basic:
+      type: http
+      scheme: basic
+    oauth:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://example.com/token
+          scopes:
+            read: read pets
+            write: modify pets

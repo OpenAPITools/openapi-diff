@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: compatible
+  POST /pets: compatible
+result: compatible

@@ -1,0 +1,4 @@
+changed: true
+operations:
+  "GET /pets/{petId}": metadata
+result: metadata

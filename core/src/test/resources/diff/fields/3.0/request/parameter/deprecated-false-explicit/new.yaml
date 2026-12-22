@@ -1,0 +1,17 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      parameters:
+        - name: limit
+          in: query
+          deprecated: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK

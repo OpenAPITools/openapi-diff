@@ -1,0 +1,19 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      responses:
+        "200":
+          description: OK
+          headers:
+            X-Tags:
+              style: simple
+              explode: false
+              schema:
+                type: array
+                items:
+                  type: string

@@ -1,0 +1,14 @@
+openapi: 3.0.3
+info:
+  title: pets
+  license:
+    name: Apache 2.0
+    url: https://opensource.org/licenses/MIT
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      responses:
+        "200":
+          description: OK

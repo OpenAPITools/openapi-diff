@@ -1,0 +1,4 @@
+changed: true
+removed: [GET /pets]
+result: incompatible
+note: "paths removed, leaving a document with only webhooks"

@@ -1,0 +1,15 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+tags:
+  - name: pets
+    externalDocs:
+      url: https://example.com/pets
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      responses:
+        "200":
+          description: OK

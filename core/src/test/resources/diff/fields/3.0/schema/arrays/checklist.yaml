@@ -1,0 +1,36 @@
+covers: [Schema]
+title: Schema Object (array keywords)
+reference: OAS 3.0.3 section 4.7.24
+
+fields:
+  items:
+    standard-checks: [added, removed]
+    extra-checks:
+      type-changed: the items schema changes type from string to integer
+      constraint-added: the items schema gains a constraint (maxLength)
+      property-added: an object items schema gains a property
+  maxItems:
+    standard-checks: [added, removed, increased, decreased]
+  minItems:
+    standard-checks: [added, removed, increased, decreased]
+    extra-checks:
+      zero-explicit: "minItems: 0 written explicitly, must report no change"
+  uniqueItems:
+    standard-checks: [set, unset]
+    extra-checks:
+      false-explicit: "uniqueItems: false written explicitly, must report no change"
+
+known-failures:
+  items-added: "verdict: reported incompatible on both operations via SCHEMA_TYPE_CHANGED (an untyped schema becomes an array schema); only the request side accepts less"
+  items-removed: "verdict: reported incompatible on both operations via SCHEMA_TYPE_CHANGED; only the response side may now return more"
+  max-items-added: "verdict: reported compatible on both operations; the request now accepts fewer items"
+  max-items-decreased: "verdict: reported incompatible on both operations, by no rule; returning fewer items is compatible for the response"
+  max-items-increased: "verdict: reported compatible on both operations; the response may now return more items"
+  max-items-removed: "verdict: reported compatible on both operations; the response may now return more items"
+  min-items-added: "verdict: reported compatible on both operations; the request now rejects an empty array"
+  min-items-decreased: "verdict: reported compatible on both operations; the response may now return fewer items"
+  min-items-increased: "verdict: reported incompatible on both operations, by no rule; returning more items is compatible for the response"
+  min-items-removed: "verdict: reported compatible on both operations; the response may now return an empty array"
+  min-items-zero-explicit: "reports a change on both operations; minItems: 0 is not treated as the default"
+  unique-items-set: "verdict: reported incompatible on both operations, by no rule; guaranteeing unique items is compatible for the response"
+  unique-items-unset: "verdict: reported compatible on both operations; the response may now return duplicates"

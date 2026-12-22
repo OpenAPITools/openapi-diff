@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: compatible
+  POST /pets: incompatible
+result: incompatible
+note: "a required readOnly property did not have to be sent; without readOnly the request must contain it"

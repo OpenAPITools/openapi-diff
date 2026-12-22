@@ -1,0 +1,25 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    post:
+      operationId: createPet
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                tags:
+                  type: array
+                  items:
+                    type: string
+            encoding:
+              tags:
+                style: spaceDelimited
+                explode: false
+      responses:
+        "204":
+          description: created

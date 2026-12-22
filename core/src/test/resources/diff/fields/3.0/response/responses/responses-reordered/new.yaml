@@ -1,0 +1,13 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      responses:
+        "404":
+          description: not found
+        "200":
+          description: OK

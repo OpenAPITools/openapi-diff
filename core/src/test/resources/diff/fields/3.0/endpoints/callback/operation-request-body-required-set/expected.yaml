@@ -1,0 +1,5 @@
+changed: true
+operations:
+  POST /subscriptions: compatible
+result: compatible
+note: "the API now always sends the callback body: the client receives a stronger guarantee"

@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: unknown
+  POST /pets: unknown
+result: unknown

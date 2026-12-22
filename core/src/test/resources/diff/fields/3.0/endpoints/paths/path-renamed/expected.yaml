@@ -1,0 +1,4 @@
+changed: true
+added: [GET /animals]
+removed: [GET /pets]
+result: incompatible

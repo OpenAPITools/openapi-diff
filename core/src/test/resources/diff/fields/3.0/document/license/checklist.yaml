@@ -1,0 +1,21 @@
+covers: [License]
+title: License Object
+reference: OAS 3.0.3 section 4.7.4
+
+fields:
+  name:
+    standard-checks: [added, removed, changed]
+  url:
+    standard-checks: [added, removed, changed]
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+not-applicable:
+  name-added: required field
+  name-removed: required field
+
+known-failures:
+  name-changed: "not detected: the Info Object (and its license) is not compared"
+  url-added: "not detected: the Info Object (and its license) is not compared"
+  url-changed: "not detected: the Info Object (and its license) is not compared"
+  url-removed: "not detected: the Info Object (and its license) is not compared"

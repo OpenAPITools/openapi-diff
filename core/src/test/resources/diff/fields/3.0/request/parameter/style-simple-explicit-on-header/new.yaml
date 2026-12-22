@@ -1,0 +1,20 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      parameters:
+        - name: X-Filter
+          in: header
+          style: simple
+          schema:
+            type: object
+            properties:
+              role:
+                type: string
+      responses:
+        "200":
+          description: OK

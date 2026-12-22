@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: compatible
+  POST /pets: compatible
+result: compatible
+note: "Named only adds the optional property name; removing an optional property is compatible on both sides, as in all-of-item-removed"

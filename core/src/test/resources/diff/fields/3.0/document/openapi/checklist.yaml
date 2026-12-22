@@ -1,0 +1,51 @@
+covers: [OpenAPI]
+title: OpenAPI Object
+reference: OAS 3.0.3 section 4.7.1
+
+fields:
+  openapi:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      patch-version-changed-no-change: "openapi 3.0.3 replaced by 3.0.0: same API, must report no change"
+  info:
+    standard-checks: [added, removed]
+  servers:
+    standard-checks: [added, removed, item-added, item-removed]
+    extra-checks:
+      default-written-no-change: "absent servers replaced by the default [{url: /}]"
+      empty-written-no-change: absent servers replaced by an empty array
+  paths:
+    covered-by: fields/3.0/endpoints/paths
+  components:
+    standard-checks: [added, removed]
+  security:
+    standard-checks: [added, removed, item-added, item-removed]
+  tags:
+    standard-checks: [added, removed, item-added, item-removed]
+  externalDocs:
+    standard-checks: [added, removed]
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+not-applicable:
+  openapi-added: "required field; a document without it is not OpenAPI"
+  openapi-removed: "required field; a document without it is not OpenAPI"
+  openapi-changed: "the only valid values are 3.0.x patch levels, which mean the same; see openapi-patch-version-changed-no-change"
+  info-added: required field
+  info-removed: required field
+
+known-failures:
+  components-added: "not detected: unused components are not compared"
+  components-removed: "not detected: unused components are not compared"
+  external-docs-added: "not detected: externalDocs is not compared"
+  external-docs-removed: "not detected: externalDocs is not compared"
+  security-added: "verdict: reported compatible; the new requirement counts as an added alternative, but there was no requirement before, so anonymous access is lost"
+  security-removed: "verdict: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); removing all security makes the operation anonymous, which is compatible"
+  servers-item-added: "not detected: root servers are not compared"
+  servers-item-removed: "not detected: root servers are not compared"
+  tags-item-added: "not detected: tags are not compared"
+  tags-item-removed: "not detected: tags are not compared"
+  servers-added: "not detected: root servers are not compared"
+  servers-removed: "not detected: root servers are not compared"
+  tags-added: "not detected: tags are not compared"
+  tags-removed: "not detected: tags are not compared"

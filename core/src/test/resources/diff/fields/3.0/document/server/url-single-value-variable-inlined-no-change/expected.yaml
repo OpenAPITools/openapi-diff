@@ -1,0 +1,2 @@
+changed: false
+note: "a variable whose enum allows only its default resolves to exactly one url, the same as the literal url"

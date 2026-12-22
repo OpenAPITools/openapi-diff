@@ -1,0 +1,37 @@
+covers: [Example]
+title: Example Object
+reference: OAS 3.0.3 section 4.7.19
+
+fields:
+  summary:
+    standard-checks: [added, removed, changed]
+  description:
+    standard-checks: [added, removed, changed]
+  value:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      replaced-by-external-value: inline value replaced by an externalValue URL
+      keys-reordered: value object written with its keys in another order (same JSON value), no change
+  externalValue:
+    standard-checks: [added, removed, changed]
+  "$ref":
+    extra-checks:
+      inlined: "request-side example given via $ref replaced by the identical inline example, no change"
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+known-failures:
+  description-changed: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  external-value-added: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  external-value-changed: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  external-value-removed: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  ref-inlined: "reported on POST /pets: the request-side $ref entry is compared unresolved with the inline example and seen as different"
+  summary-changed: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  value-added: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  value-changed: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  value-removed: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  value-replaced-by-external-value: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  description-added: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  description-removed: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  summary-added: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  summary-removed: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"

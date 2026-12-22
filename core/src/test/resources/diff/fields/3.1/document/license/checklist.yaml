@@ -1,0 +1,18 @@
+title: License Object (fields new in 3.1)
+reference: OAS 3.1.0 section 4.8.4
+
+fields:
+  identifier:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      replaced-by-url-same-license-no-change: "identifier MIT replaced by url https://spdx.org/licenses/MIT.html: no change"
+
+checks:
+  url-replaced-by-identifier-same-license-no-change: "url https://spdx.org/licenses/MIT.html replaced by identifier MIT: no change"
+  url-replaced-by-identifier-other-license: a custom license url replaced by identifier MIT
+
+known-failures:
+  identifier-added: "the parser rejects old.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"
+  identifier-changed: "not detected: the License Object is not compared"
+  identifier-removed: "the parser rejects new.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"
+  url-replaced-by-identifier-other-license: "not detected: the License Object is not compared"

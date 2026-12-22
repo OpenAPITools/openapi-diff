@@ -1,0 +1,66 @@
+covers: [Operation]
+title: Operation Object
+reference: OAS 3.0.3 section 4.7.10
+
+fields:
+  tags:
+    standard-checks: [added, removed, item-added, item-removed]
+  summary:
+    standard-checks: [added, removed, changed]
+  description:
+    standard-checks: [added, removed, changed]
+  externalDocs:
+    standard-checks: [added, removed]
+  operationId:
+    standard-checks: [added, removed, changed]
+  parameters:
+    standard-checks: [added, removed, item-added, item-removed]
+    extra-checks:
+      reordered: "two parameters swap places: must report no change"
+  requestBody:
+    standard-checks: [added, removed]
+  responses:
+    standard-checks: [added, removed]
+  callbacks:
+    standard-checks: [added, removed, entry-added, entry-removed]
+  deprecated:
+    standard-checks: [set, unset]
+    extra-checks:
+      false-explicit: "deprecated: false written explicitly: must report no change"
+  security:
+    standard-checks: [added, removed, item-added, item-removed]
+    extra-checks:
+      empty-overrides-root: "security: [] added, removing the root-level requirement"
+      same-as-root: "operation-level security added that equals the root security: must report no change"
+  servers:
+    standard-checks: [added, removed, item-added, item-removed]
+    extra-checks:
+      same-as-root: "operation-level servers added that equal the root servers: must report no change"
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+not-applicable:
+  responses-added: "responses is REQUIRED; its entries are covered by area responses"
+  responses-removed: "responses is REQUIRED; its entries are covered by area responses"
+
+known-failures:
+  callbacks-added: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+  callbacks-entry-added: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+  callbacks-entry-removed: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+  callbacks-removed: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+  deprecated-false-explicit: "reported as a change on GET /pets: OperationDiff compares deprecated with Objects.equals, so absent (null) differs from false"
+  deprecated-set: "verdict: reported compatible; deprecated is documentation only, so metadata (ChangedOperation.isCoreChanged returns COMPATIBLE for a deprecated change)"
+  deprecated-unset: "verdict: reported compatible; deprecated is documentation only, so metadata (ChangedOperation.isCoreChanged returns COMPATIBLE for a deprecated change)"
+  external-docs-added: "not detected: OperationDiff ignores Operation.externalDocs"
+  external-docs-removed: "not detected: OperationDiff ignores Operation.externalDocs"
+  security-added: "verdict: reported compatible; with no root security the operation was open, and now demands an API key, which is incompatible (the tool treats any added requirement as an extra alternative)"
+  security-empty-overrides-root: "verdict: reported incompatible via SECURITY_REQUIREMENTS_DECREASED; dropping the only requirement means no authentication is needed, which demands less of the client"
+  security-removed: "verdict: reported incompatible via SECURITY_REQUIREMENTS_DECREASED; with no root security the operation becomes open, which demands less of the client"
+  servers-added: "not detected: OperationDiff ignores Operation.servers"
+  servers-item-added: "not detected: OperationDiff ignores Operation.servers"
+  servers-item-removed: "not detected: OperationDiff ignores Operation.servers"
+  servers-removed: "not detected: OperationDiff ignores Operation.servers"
+  tags-added: "not detected: OperationDiff ignores Operation.tags"
+  tags-item-added: "not detected: OperationDiff ignores Operation.tags"
+  tags-item-removed: "not detected: OperationDiff ignores Operation.tags"
+  tags-removed: "not detected: OperationDiff ignores Operation.tags"

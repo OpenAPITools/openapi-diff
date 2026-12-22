@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: compatible
+  POST /pets: incompatible
+result: incompatible
+note: "no type because OAS 3.0 requires items with type array; items restricts the array values to strings"

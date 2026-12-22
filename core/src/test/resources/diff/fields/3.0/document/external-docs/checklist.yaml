@@ -1,0 +1,29 @@
+covers: [ExternalDocumentation]
+title: External Documentation Object
+reference: OAS 3.0.3 section 4.7.11
+
+fields:
+  description:
+    standard-checks: [added, removed, changed]
+  url:
+    standard-checks: [added, removed, changed]
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+checks:
+  on-root-url-changed: url changed on the document-level externalDocs
+  on-tag-url-changed: "url changed on a tag's externalDocs"
+  on-schema-url-changed: url changed on the externalDocs of a schema used in a request and a response
+
+not-applicable:
+  url-added: url is REQUIRED
+  url-removed: url is REQUIRED
+
+known-failures:
+  description-changed: "not detected: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
+  on-root-url-changed: "not detected: External Documentation Objects are not compared (the document-level externalDocs is ignored)"
+  on-schema-url-changed: "not detected: External Documentation Objects are not compared (SchemaDiff ignores Schema.externalDocs)"
+  on-tag-url-changed: "not detected: External Documentation Objects are not compared (root tags are not compared)"
+  url-changed: "not detected: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
+  description-added: "not detected: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
+  description-removed: "not detected: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"

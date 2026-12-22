@@ -1,0 +1,56 @@
+title: Schema Object locations
+reference: OAS 3.0.3 section 4.7.24
+
+checks:
+  request-body-root: request body, the media type schema itself, changes type integer to string
+  response-body-root: 200 response body, the media type schema itself, changes type integer to string
+  request-body-property: request body, a property of the media type schema, changes type integer to string
+  response-body-property: 200 response body, a property of the media type schema, changes type integer to string
+  request-body-nested-property: request body, a property of a property, changes type integer to string
+  response-body-nested-property: 200 response body, a property of a property, changes type integer to string
+  request-body-array-items: request body, the items schema of an array, changes type integer to string
+  response-body-array-items: 200 response body, the items schema of an array, changes type integer to string
+  request-body-additional-properties: request body, the additionalProperties schema, changes type integer to string
+  response-body-additional-properties: 200 response body, the additionalProperties schema, changes type integer to string
+  request-body-all-of-member: request body, the only member of allOf, changes type integer to string
+  response-body-all-of-member: 200 response body, the only member of allOf, changes type integer to string
+  request-body-one-of-member: request body, the first of two oneOf members, changes type integer to string
+  response-body-one-of-member: 200 response body, the first of two oneOf members, changes type integer to string
+  request-body-any-of-member: request body, the first of two anyOf members, changes type integer to string
+  response-body-any-of-member: 200 response body, the first of two anyOf members, changes type integer to string
+  request-body-not: request body, the not schema, changes type integer to string
+  response-body-not: 200 response body, the not schema, changes type integer to string
+  request-body-ref-component: "request body, a component schema reached through $ref, changes type integer to string"
+  response-body-ref-component: "200 response body, a component schema reached through $ref, changes type integer to string"
+  request-body-ref-chain: "request body, a component schema reached through a $ref to a schema that is itself a $ref, changes type integer to string"
+  response-body-ref-chain: "200 response body, a component schema reached through a $ref to a schema that is itself a $ref, changes type integer to string"
+  request-body-ref-component-property: "request body, a property of a component schema reached through $ref, changes type integer to string"
+  response-body-ref-component-property: "200 response body, a property of a component schema reached through $ref, changes type integer to string"
+  request-body-ref-component-request-body: schema inside a request body defined under components/requestBodies changes type integer to string
+  response-body-ref-component-response: schema inside a response defined under components/responses changes type integer to string
+  request-body-multipart-property: property of a multipart/form-data request body schema changes type integer to string
+  query-parameter-schema: query parameter schema changes type integer to string
+  path-parameter-schema: path parameter schema changes type integer to string
+  header-parameter-schema: header parameter schema changes type integer to string
+  cookie-parameter-schema: cookie parameter schema changes type integer to string
+  query-parameter-content-schema: schema in the content of a query parameter changes type integer to string
+  query-parameter-array-items: items schema of an array query parameter changes type integer to string
+  path-item-parameter-schema: schema of a parameter declared on the path item changes type integer to string
+  query-parameter-ref-component-parameter: schema of a parameter defined under components/parameters changes type integer to string
+  query-parameter-schema-ref-component: component schema referenced from a query parameter changes type integer to string
+  response-header-schema: schema of a response header changes type integer to string
+  response-header-ref-component-header: schema of a response header defined under components/headers changes type integer to string
+  callback-request-body: request body schema of a callback operation changes type integer to string
+  unused-component-schema: a component schema referenced by nothing changes type integer to string
+
+known-failures:
+  callback-request-body: "not detected: callbacks are not compared"
+  request-body-any-of-member: "not detected: anyOf members are not compared"
+  request-body-not: "not detected: the not schema is not compared"
+  request-body-one-of-member: "not detected: oneOf members without a discriminator are not compared"
+  request-body-ref-chain: "not detected: a $ref to a schema that is itself a $ref is resolved one level only"
+  response-body-any-of-member: "not detected: anyOf members are not compared"
+  response-body-not: "not detected: the not schema is not compared"
+  response-body-one-of-member: "not detected: oneOf members without a discriminator are not compared"
+  response-body-ref-chain: "not detected: a $ref to a schema that is itself a $ref is resolved one level only"
+  unused-component-schema: "not detected: components that no operation uses are not compared"

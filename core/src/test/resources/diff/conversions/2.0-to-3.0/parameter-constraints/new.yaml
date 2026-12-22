@@ -1,0 +1,35 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+            minimum: 1
+            maximum: 100
+            exclusiveMaximum: true
+            multipleOf: 5
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+        - name: q
+          in: query
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 20
+            pattern: "^[a-z]+$"
+      responses:
+        "200":
+          description: OK

@@ -1,0 +1,18 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      responses:
+        "200":
+          description: OK
+          headers:
+            X-Rate-Limit:
+              schema:
+                type: integer
+            X-Request-Id:
+              schema:
+                type: string

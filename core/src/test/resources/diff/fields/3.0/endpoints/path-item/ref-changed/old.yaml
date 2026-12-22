@@ -1,0 +1,17 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      responses:
+        "200":
+          description: pets
+  /dogs:
+    get:
+      responses:
+        "200":
+          description: dogs
+  /animals:
+    $ref: "#/paths/~1pets"

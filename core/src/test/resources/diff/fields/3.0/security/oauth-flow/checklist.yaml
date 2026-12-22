@@ -1,0 +1,31 @@
+covers: [ImplicitOAuthFlow, PasswordOAuthFlow, ClientCredentialsFlow, AuthorizationCodeOAuthFlow]
+title: OAuth Flow Object
+reference: OAS 3.0.3 section 4.7.35
+
+fields:
+  authorizationUrl:
+    standard-checks: [added, removed, changed]
+  tokenUrl:
+    standard-checks: [added, removed, changed]
+  refreshUrl:
+    standard-checks: [added, removed, changed]
+  scopes:
+    standard-checks: [added, removed, entry-added, entry-removed]
+    extra-checks:
+      description-changed: the description of a scope changes
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+not-applicable:
+  authorization-url-added: required for implicit and authorizationCode, not applicable to the other flows
+  authorization-url-removed: required for implicit and authorizationCode, not applicable to the other flows
+  token-url-added: required for password, clientCredentials and authorizationCode, not applicable to implicit
+  token-url-removed: required for password, clientCredentials and authorizationCode, not applicable to implicit
+  scopes-added: "required field (it may be empty, but it cannot be absent)"
+  scopes-removed: "required field (it may be empty, but it cannot be absent)"
+
+known-failures:
+  refresh-url-added: "verdict: reported incompatible (SECURITY_SCHEME_OAUTH2_REFRESH_URL_CHANGED); ChangedOAuthFlow does not tell added from changed or removed"
+  scopes-description-changed: "not detected: the scopes map of a flow is not compared (only the scopes an operation requires are)"
+  scopes-entry-added: "not detected: the scopes map of a flow is not compared (only the scopes an operation requires are)"
+  scopes-entry-removed: "not detected: the scopes map of a flow is not compared (only the scopes an operation requires are)"

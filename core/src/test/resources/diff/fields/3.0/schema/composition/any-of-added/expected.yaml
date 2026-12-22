@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: compatible
+  POST /pets: incompatible
+result: incompatible
+note: "any object was accepted; now it must be a Cat (meow) or a Dog (bark). One more alternative widens, the keyword appearing narrows"

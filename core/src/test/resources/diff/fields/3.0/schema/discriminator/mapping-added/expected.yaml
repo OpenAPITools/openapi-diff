@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: incompatible
+  POST /pets: compatible
+result: incompatible
+note: "Cat and Dog repeat the implicit mapping, so only the value puppy is new; it now also selects Dog"

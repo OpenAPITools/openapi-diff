@@ -1,0 +1,19 @@
+swagger: "2.0"
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets/{ids}:
+    get:
+      operationId: listPets
+      parameters:
+        - name: ids
+          in: path
+          required: true
+          type: array
+          collectionFormat: csv
+          items:
+            type: integer
+      responses:
+        "200":
+          description: OK

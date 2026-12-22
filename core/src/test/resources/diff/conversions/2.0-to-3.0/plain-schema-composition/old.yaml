@@ -1,0 +1,28 @@
+swagger: "2.0"
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: "#/definitions/Pet"
+definitions:
+  Pet:
+    allOf:
+      - $ref: "#/definitions/Base"
+      - type: object
+        properties:
+          name:
+            type: string
+  Base:
+    type: object
+    properties:
+      id:
+        type: integer

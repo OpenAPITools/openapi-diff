@@ -1,0 +1,26 @@
+covers: [Callback]
+title: Callback Object
+reference: OAS 3.0.3 section 4.7.18
+
+fields:
+  "*":
+    case-prefix: expression
+    standard-checks: [added, removed, changed]
+  "$ref":
+    extra-checks:
+      equivalent-inline: "an inline callback replaced by a $ref to an identical components callback: must report no change"
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+checks:
+  operation-added: a second operation (put) added to the callback path item
+  operation-removed: an operation (put) removed from the callback path item
+  operation-request-body-required-set: "the callback operation's request body becomes required"
+
+known-failures:
+  expression-added: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+  expression-changed: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+  expression-removed: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+  operation-added: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+  operation-removed: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+  operation-request-body-required-set: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"

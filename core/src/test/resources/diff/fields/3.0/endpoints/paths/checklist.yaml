@@ -1,0 +1,18 @@
+covers: [Paths]
+title: Paths Object
+reference: OAS 3.0.3 section 4.7.8
+
+fields:
+  "^\\/":
+    case-prefix: path
+    standard-checks: [added, removed]
+    extra-checks:
+      renamed: a literal path segment renamed (/pets to /animals)
+      trailing-slash-added: "/pets becomes /pets/ (a different path template)"
+      template-parameter-renamed: "/pets/{petId} becomes /pets/{id}, parameter renamed with it: must report no change"
+      template-parameter-renamed-and-changed: "/pets/{petId} becomes /pets/{id} and the parameter type changes too"
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+checks:
+  paths-reordered: "two paths swap places in the document: must report no change"

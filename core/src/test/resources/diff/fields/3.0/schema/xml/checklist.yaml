@@ -1,0 +1,40 @@
+covers: [XML, Schema]
+title: XML Object
+reference: OAS 3.0.3 section 4.7.26
+
+fields:
+  xml:
+    standard-checks: [added, removed]
+  name:
+    standard-checks: [added, removed, changed]
+  namespace:
+    standard-checks: [added, removed, changed]
+  prefix:
+    standard-checks: [added, removed, changed]
+  attribute:
+    standard-checks: [set, unset]
+    extra-checks:
+      false-explicit: "attribute: false written explicitly, must report no change"
+  wrapped:
+    standard-checks: [set, unset]
+    extra-checks:
+      false-explicit: "wrapped: false written explicitly, must report no change"
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+known-failures:
+  attribute-set: "not detected: the xml object is not compared"
+  attribute-unset: "not detected: the xml object is not compared"
+  name-added: "not detected: the xml object is not compared"
+  xml-added: "not detected: the xml object is not compared"
+  name-changed: "not detected: the xml object is not compared"
+  name-removed: "not detected: the xml object is not compared"
+  xml-removed: "not detected: the xml object is not compared"
+  namespace-added: "not detected: the xml object is not compared"
+  namespace-changed: "not detected: the xml object is not compared"
+  namespace-removed: "not detected: the xml object is not compared"
+  prefix-added: "not detected: the xml object is not compared"
+  prefix-changed: "not detected: the xml object is not compared"
+  prefix-removed: "not detected: the xml object is not compared"
+  wrapped-set: "not detected: the xml object is not compared"
+  wrapped-unset: "not detected: the xml object is not compared"

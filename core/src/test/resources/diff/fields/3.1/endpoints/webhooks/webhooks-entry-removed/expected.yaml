@@ -1,0 +1,3 @@
+changed: true
+result: incompatible
+note: webhooks are not under paths, so expected.yaml cannot name the webhook operation; a correct tool reports the change at document level. receivers stop getting notifications they relied on

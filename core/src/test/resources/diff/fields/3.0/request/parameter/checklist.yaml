@@ -1,0 +1,76 @@
+covers: [Parameter]
+title: Parameter Object
+reference: OAS 3.0.3 section 4.7.12
+
+fields:
+  name:
+    standard-checks: [added, removed, changed]
+  in:
+    standard-checks: [added, removed, changed]
+  description:
+    standard-checks: [added, removed, changed]
+  required:
+    standard-checks: [set, unset]
+    extra-checks:
+      false-explicit: "required: false written explicitly on an optional parameter, no change"
+  deprecated:
+    standard-checks: [set, unset]
+    extra-checks:
+      false-explicit: "deprecated: false written explicitly, no change"
+  allowEmptyValue:
+    standard-checks: [set, unset]
+  style:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      form-explicit: "style: form written explicitly on a query parameter (the default), no change"
+      simple-explicit-on-header: "style: simple written explicitly on a header parameter (the default), no change"
+  explode:
+    standard-checks: [set, unset]
+    extra-checks:
+      false-on-form: "explode: false added on a form-style query array (default for form is true)"
+      true-explicit-on-form: "explode: true written explicitly on a form-style query array (the default), no change"
+  allowReserved:
+    standard-checks: [set, unset]
+  schema:
+    standard-checks: [added, removed]
+    extra-checks:
+      replaced-by-content: schema replaced by content application/json with the same schema
+  example:
+    standard-checks: [added, removed, changed]
+  examples:
+    standard-checks: [added, removed, entry-added, entry-removed]
+  content:
+    standard-checks: [added, removed, entry-added, entry-removed]
+    extra-checks:
+      replaced-by-schema: content application/json replaced by schema with the same schema
+      media-type-changed: the single content entry application/json replaced by application/xml
+  "$ref":
+    extra-checks:
+      inlined: "parameter given via $ref to components/parameters replaced by the identical inline parameter, no change"
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+checks:
+  header-accept-added: header parameter named Accept added (the spec says it SHALL be ignored), no change
+  moved-to-path-item: parameter moved from the operation to the path item (it still applies to the only operation), no change
+  path-item-parameter-overridden: operation adds a parameter with the same name and location as a path-item one, now required
+
+not-applicable:
+  content-added: "a parameter MUST have exactly one of schema and content, so content cannot appear alone; see schema-replaced-by-content"
+  content-removed: "a parameter MUST have exactly one of schema and content, so content cannot disappear alone; see content-replaced-by-schema"
+  name-added: "name is REQUIRED; it can only change (name-changed)"
+  name-removed: "name is REQUIRED; it can only change (name-changed)"
+  in-added: "in is REQUIRED; it can only change (in-changed)"
+  in-removed: "in is REQUIRED; it can only change (in-changed)"
+  schema-added: "a parameter MUST have exactly one of schema and content; see schema-replaced-by-content"
+  schema-removed: "a parameter MUST have exactly one of schema and content; see content-replaced-by-schema"
+  content-entry-added: "content of a parameter MUST contain only one entry; see content-media-type-changed"
+  content-entry-removed: "content of a parameter MUST contain only one entry; see content-media-type-changed"
+
+known-failures:
+  allow-reserved-set: "not detected: allowReserved is not compared"
+  allow-reserved-unset: "not detected: allowReserved is not compared"
+  deprecated-false-explicit: "reported on GET /pets: deprecated absent and deprecated false are compared as different values"
+  deprecated-set: "verdict: reported compatible; deprecated is documentation only (metadata)"
+  deprecated-unset: "verdict: reported compatible; deprecated is documentation only (metadata)"
+  header-accept-added: "reported on GET /pets: a header parameter named Accept is treated as a new parameter instead of being ignored"
