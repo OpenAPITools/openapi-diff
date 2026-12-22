@@ -1,0 +1,47 @@
+covers: [APIKeySecurityScheme, HTTPSecurityScheme, OAuth2SecurityScheme, OpenIdConnectSecurityScheme]
+title: Security Scheme Object
+reference: OAS 3.0.3 section 4.7.33
+
+fields:
+  type:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      oauth2-to-open-id-connect: oauth2 scheme replaced by an openIdConnect scheme
+  description:
+    standard-checks: [added, removed, changed]
+  name:
+    standard-checks: [added, removed, changed]
+  in:
+    standard-checks: [added, removed, changed]
+  scheme:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      case-changed-no-change: "scheme basic written as Basic: no change"
+  bearerFormat:
+    standard-checks: [added, removed, changed]
+  flows:
+    standard-checks: [added, removed]
+  openIdConnectUrl:
+    standard-checks: [added, removed, changed]
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+not-applicable:
+  type-added: required field
+  type-removed: required field
+  name-added: "required for apiKey and not applicable to other types; covered by type-changed"
+  name-removed: "required for apiKey and not applicable to other types; covered by type-changed"
+  in-added: "required for apiKey and not applicable to other types; covered by type-changed"
+  in-removed: "required for apiKey and not applicable to other types; covered by type-changed"
+  scheme-added: "required for http and not applicable to other types; covered by type-changed"
+  scheme-removed: "required for http and not applicable to other types; covered by type-changed"
+  flows-added: "required for oauth2 and not applicable to other types; covered by type-oauth2-to-open-id-connect"
+  flows-removed: "required for oauth2 and not applicable to other types; covered by type-oauth2-to-open-id-connect"
+  open-id-connect-url-added: "required for openIdConnect and not applicable to other types; covered by type-oauth2-to-open-id-connect"
+  open-id-connect-url-removed: "required for openIdConnect and not applicable to other types; covered by type-oauth2-to-open-id-connect"
+
+known-failures:
+  bearer-format-added: "verdict: reported incompatible (SECURITY_SCHEME_BEARER_FORMAT_CHANGED); bearerFormat is a documentation hint"
+  bearer-format-changed: "verdict: reported incompatible (SECURITY_SCHEME_BEARER_FORMAT_CHANGED); bearerFormat is a documentation hint"
+  bearer-format-removed: "verdict: reported incompatible (SECURITY_SCHEME_BEARER_FORMAT_CHANGED); bearerFormat is a documentation hint"
+  scheme-case-changed-no-change: "reports a change on GET /pets: scheme is compared case-sensitively, but HTTP auth scheme names are case-insensitive"

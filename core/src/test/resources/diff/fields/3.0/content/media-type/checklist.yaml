@@ -1,0 +1,27 @@
+covers: [MediaType]
+title: Media Type Object
+reference: OAS 3.0.3 section 4.7.14
+
+fields:
+  schema:
+    standard-checks: [added, removed]
+    extra-checks:
+      ref-inlined: "schema given via $ref replaced by the identical inline schema, no change"
+  example:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      keys-reordered: example object written with its keys in another order (same JSON value), no change
+  examples:
+    standard-checks: [added, removed, entry-added, entry-removed]
+  encoding:
+    standard-checks: [added, removed, entry-added, entry-removed]
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+known-failures:
+  encoding-added: "not detected: the encoding map of a media type is not compared"
+  encoding-entry-removed: "not detected: the encoding map of a media type is not compared"
+  schema-added: "verdict: GET /pets reported incompatible; adding a schema to a response that had none only narrows what clients receive (compatible)"
+  schema-removed: "verdict: POST /pets reported incompatible; removing the schema from a request body means the API accepts anything (compatible)"
+  encoding-entry-added: "not detected: the encoding map of a media type is not compared"
+  encoding-removed: "not detected: the encoding map of a media type is not compared"

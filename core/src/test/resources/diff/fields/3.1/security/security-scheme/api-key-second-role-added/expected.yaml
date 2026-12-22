@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: incompatible
+result: incompatible
+note: "the API key must now carry admin as well as reader"

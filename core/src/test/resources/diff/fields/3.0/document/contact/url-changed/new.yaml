@@ -1,0 +1,14 @@
+openapi: 3.0.3
+info:
+  title: pets
+  contact:
+    name: Pet team
+    url: https://example.com/help
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      responses:
+        "200":
+          description: OK

@@ -1,0 +1,30 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    post:
+      operationId: createPet
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                photo:
+                  type: string
+                  format: binary
+            encoding:
+              photo:
+                contentType: image/png
+                headers:
+                  X-Photo-Id:
+                    schema:
+                      type: string
+                  X-Photo-Source:
+                    schema:
+                      type: string
+      responses:
+        "204":
+          description: created

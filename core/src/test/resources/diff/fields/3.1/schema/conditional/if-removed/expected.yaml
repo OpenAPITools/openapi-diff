@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: incompatible
+  POST /pets: compatible
+result: incompatible
+note: "then has no effect without if"

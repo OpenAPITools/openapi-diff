@@ -1,0 +1,5 @@
+changed: true
+operations:
+  "GET /pets/{petId}": incompatible
+result: incompatible
+note: "renaming the template parameter alone is no change; the type change is reported on the operation, under the path of the old document"

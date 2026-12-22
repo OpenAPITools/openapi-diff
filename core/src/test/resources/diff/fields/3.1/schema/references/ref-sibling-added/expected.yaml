@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: compatible
+  POST /pets: incompatible
+result: incompatible
+note: "in 3.1 keywords next to $ref apply as well; owner.email is now required"

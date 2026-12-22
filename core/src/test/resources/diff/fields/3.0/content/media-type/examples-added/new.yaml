@@ -1,0 +1,42 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pet"
+              examples:
+                rex:
+                  value:
+                    name: Rex
+    post:
+      operationId: createPet
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Pet"
+            examples:
+              rex:
+                value:
+                  name: Rex
+      responses:
+        "204":
+          description: created
+components:
+  schemas:
+    Pet:
+      type: object
+      properties:
+        name:
+          type: string
+        tag:
+          type: string

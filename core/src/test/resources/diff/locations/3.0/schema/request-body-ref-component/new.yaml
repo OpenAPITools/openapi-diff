@@ -1,0 +1,20 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    post:
+      operationId: createPet
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Age"
+      responses:
+        "204":
+          description: created
+components:
+  schemas:
+    Age:
+      type: string

@@ -1,0 +1,30 @@
+covers: [Response]
+title: Response Object
+reference: OAS 3.0.3 section 4.7.17
+
+fields:
+  description:
+    standard-checks: [added, removed, changed]
+  headers:
+    standard-checks: [added, removed, entry-added, entry-removed]
+  content:
+    standard-checks: [added, removed, entry-added, entry-removed]
+    extra-checks:
+      media-type-renamed: application/json replaced by application/xml (same schema)
+  links:
+    standard-checks: [added, removed, entry-added, entry-removed]
+  "$ref":
+    extra-checks:
+      equivalent-inline: "an inline response replaced by a $ref to an identical components response: must report no change"
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+not-applicable:
+  description-added: "description is REQUIRED, so it cannot be added or removed"
+  description-removed: "description is REQUIRED, so it cannot be added or removed"
+
+known-failures:
+  links-added: "not detected: ResponseDiff ignores ApiResponse.links"
+  links-entry-added: "not detected: ResponseDiff ignores ApiResponse.links"
+  links-entry-removed: "not detected: ResponseDiff ignores ApiResponse.links"
+  links-removed: "not detected: ResponseDiff ignores ApiResponse.links"

@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: compatible
+result: compatible
+note: a new link is a new affordance for the client

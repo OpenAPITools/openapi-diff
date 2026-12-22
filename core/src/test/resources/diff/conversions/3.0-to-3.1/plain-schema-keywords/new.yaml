@@ -1,0 +1,72 @@
+openapi: 3.1.0
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pet"
+    post:
+      operationId: createPet
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Pet"
+      responses:
+        "204":
+          description: created
+components:
+  schemas:
+    Pet:
+      type: object
+      required:
+        - name
+      properties:
+        id:
+          type: integer
+          format: int64
+          readOnly: true
+        name:
+          type: string
+          minLength: 1
+          maxLength: 50
+          pattern: "^[A-Za-z ]+$"
+        age:
+          type: integer
+          minimum: 0
+          maximum: 40
+          multipleOf: 1
+        kind:
+          type: string
+          enum:
+            - cat
+            - dog
+          default: cat
+        tags:
+          type: array
+          minItems: 0
+          maxItems: 10
+          uniqueItems: true
+          items:
+            type: string
+        attributes:
+          type: object
+          maxProperties: 5
+          additionalProperties:
+            type: string
+        secret:
+          type: string
+          writeOnly: true
+        born:
+          type: string
+          format: date
+          deprecated: true
+          description: date of birth

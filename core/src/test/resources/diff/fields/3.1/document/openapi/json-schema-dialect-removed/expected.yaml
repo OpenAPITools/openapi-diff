@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: unknown
+  POST /pets: unknown
+result: unknown
+note: "schemas fall back from an unknown dialect to the OAS base dialect; Pet is used by both operations"

@@ -1,0 +1,14 @@
+openapi: 3.1.0
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    $ref: "#/components/pathItems/Pets"
+components:
+  pathItems:
+    Pets:
+      get:
+        responses:
+          "200":
+            description: OK

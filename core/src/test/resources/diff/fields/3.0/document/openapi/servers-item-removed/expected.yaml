@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: incompatible
+result: incompatible
+note: "root servers are the servers of every operation that does not override them. a server is removed; no rule covers servers"

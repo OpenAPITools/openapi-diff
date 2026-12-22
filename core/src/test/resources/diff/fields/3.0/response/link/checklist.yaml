@@ -1,0 +1,46 @@
+covers: [Link]
+title: Link Object
+reference: OAS 3.0.3 section 4.7.20
+
+fields:
+  operationRef:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      replaced-by-operation-id: "operationRef replaced by the operationId of the same operation: must report no change"
+  operationId:
+    standard-checks: [added, removed, changed]
+  parameters:
+    standard-checks: [added, removed, entry-added, entry-removed]
+  requestBody:
+    standard-checks: [added, removed, changed]
+  description:
+    standard-checks: [added, removed, changed]
+  server:
+    standard-checks: [added, removed]
+  "$ref":
+    extra-checks:
+      equivalent-inline: "an inline link replaced by a $ref to an identical components link: must report no change"
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+not-applicable:
+  operation-ref-added: "a link needs exactly one of operationRef/operationId, so neither can be added alone; see operation-ref-replaced-by-operation-id"
+  operation-ref-removed: "a link needs exactly one of operationRef/operationId, so neither can be removed alone; see operation-ref-replaced-by-operation-id"
+  operation-id-added: "a link needs exactly one of operationRef/operationId, so neither can be added alone; see operation-ref-replaced-by-operation-id"
+  operation-id-removed: "a link needs exactly one of operationRef/operationId, so neither can be removed alone; see operation-ref-replaced-by-operation-id"
+
+known-failures:
+  description-added: "not detected: links are not compared (ResponseDiff ignores ApiResponse.links)"
+  description-changed: "not detected: links are not compared (ResponseDiff ignores ApiResponse.links)"
+  description-removed: "not detected: links are not compared (ResponseDiff ignores ApiResponse.links)"
+  operation-id-changed: "not detected: links are not compared (ResponseDiff ignores ApiResponse.links)"
+  operation-ref-changed: "not detected: links are not compared (ResponseDiff ignores ApiResponse.links)"
+  parameters-added: "not detected: links are not compared (ResponseDiff ignores ApiResponse.links)"
+  parameters-entry-added: "not detected: links are not compared (ResponseDiff ignores ApiResponse.links)"
+  parameters-entry-removed: "not detected: links are not compared (ResponseDiff ignores ApiResponse.links)"
+  parameters-removed: "not detected: links are not compared (ResponseDiff ignores ApiResponse.links)"
+  request-body-added: "not detected: links are not compared (ResponseDiff ignores ApiResponse.links)"
+  request-body-changed: "not detected: links are not compared (ResponseDiff ignores ApiResponse.links)"
+  request-body-removed: "not detected: links are not compared (ResponseDiff ignores ApiResponse.links)"
+  server-added: "not detected: links are not compared (ResponseDiff ignores ApiResponse.links)"
+  server-removed: "not detected: links are not compared (ResponseDiff ignores ApiResponse.links)"

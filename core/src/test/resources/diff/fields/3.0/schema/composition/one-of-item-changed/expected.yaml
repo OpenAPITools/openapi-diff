@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: compatible
+  POST /pets: compatible
+result: compatible
+note: "Dog, one of the alternatives, gains a property"

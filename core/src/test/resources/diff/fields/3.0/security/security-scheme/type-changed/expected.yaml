@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: incompatible
+result: incompatible
+note: "http basic replaced by an apiKey header; the type-specific fields change with the type. the old requirement can no longer be satisfied"

@@ -1,0 +1,16 @@
+openapi: 3.1.0
+info:
+  title: pets
+  version: "1"
+webhooks:
+  newPet:
+    post:
+      operationId: newPet
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: OK

@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: compatible
+  POST /pets: incompatible
+result: incompatible
+note: "absent additionalProperties allows any value; a schema restricts the extra properties"

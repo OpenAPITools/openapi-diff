@@ -1,0 +1,127 @@
+covers: [Components]
+title: Components Object
+reference: OAS 3.0.3 section 4.7.7
+
+fields:
+  schemas:
+    standard-checks: [added, removed, entry-added, entry-removed]
+    extra-checks:
+      entry-added-unused: a schemas entry that nothing uses is added
+      entry-removed-unused: a schemas entry that nothing uses is removed
+      entry-changed-unused: an unreferenced schema changes type
+      entry-changed-used: "a schemas entry referenced via $ref changes"
+      ref-inlined-no-change: "a $ref to a schema replaced by the same schema inline: no change"
+      entry-removed-inlined: "a schema component is removed and the same schema is written inline at its only use: no change"
+      entry-added-extracted: "an inline schema is moved into a new component and referenced from the same place: no change"
+  responses:
+    standard-checks: [added, removed, entry-added, entry-removed]
+    extra-checks:
+      entry-added-unused: a responses entry that nothing uses is added
+      entry-removed-unused: a responses entry that nothing uses is removed
+      entry-changed-used: "a responses entry referenced via $ref changes"
+  parameters:
+    standard-checks: [added, removed, entry-added, entry-removed]
+    extra-checks:
+      entry-added-unused: a parameters entry that nothing uses is added
+      entry-removed-unused: a parameters entry that nothing uses is removed
+      entry-changed-used: "a parameters entry referenced via $ref changes"
+  examples:
+    standard-checks: [added, removed, entry-added, entry-removed]
+    extra-checks:
+      entry-added-unused: a examples entry that nothing uses is added
+      entry-removed-unused: a examples entry that nothing uses is removed
+      entry-changed-used: "a examples entry referenced via $ref changes"
+  requestBodies:
+    standard-checks: [added, removed, entry-added, entry-removed]
+    extra-checks:
+      entry-added-unused: a requestBodies entry that nothing uses is added
+      entry-removed-unused: a requestBodies entry that nothing uses is removed
+      entry-changed-used: "a requestBodies entry referenced via $ref changes"
+  headers:
+    standard-checks: [added, removed, entry-added, entry-removed]
+    extra-checks:
+      entry-added-unused: a headers entry that nothing uses is added
+      entry-removed-unused: a headers entry that nothing uses is removed
+      entry-changed-used: "a headers entry referenced via $ref changes"
+  securitySchemes:
+    standard-checks: [added, removed, entry-added, entry-removed]
+    extra-checks:
+      entry-added-unused: a securitySchemes entry that nothing uses is added
+      entry-removed-unused: a securitySchemes entry that nothing uses is removed
+      entry-changed-used: "a securitySchemes entry referenced via $ref changes"
+  links:
+    standard-checks: [added, removed, entry-added, entry-removed]
+    extra-checks:
+      entry-added-unused: a links entry that nothing uses is added
+      entry-removed-unused: a links entry that nothing uses is removed
+      entry-changed-used: "a links entry referenced via $ref changes"
+  callbacks:
+    standard-checks: [added, removed, entry-added, entry-removed]
+    extra-checks:
+      entry-added-unused: a callbacks entry that nothing uses is added
+      entry-removed-unused: a callbacks entry that nothing uses is removed
+      entry-changed-used: "a callbacks entry referenced via $ref changes"
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+not-applicable:
+  schemas-added: "the schemas map appears with its first entry and disappears with its last; see schemas-entry-added-unused"
+  schemas-removed: "the schemas map appears with its first entry and disappears with its last; see schemas-entry-removed-unused"
+  responses-added: "the responses map appears with its first entry and disappears with its last; see responses-entry-added-unused"
+  responses-removed: "the responses map appears with its first entry and disappears with its last; see responses-entry-removed-unused"
+  parameters-added: "the parameters map appears with its first entry and disappears with its last; see parameters-entry-added-unused"
+  parameters-removed: "the parameters map appears with its first entry and disappears with its last; see parameters-entry-removed-unused"
+  examples-added: "the examples map appears with its first entry and disappears with its last; see examples-entry-added-unused"
+  examples-removed: "the examples map appears with its first entry and disappears with its last; see examples-entry-removed-unused"
+  request-bodies-added: "the requestBodies map appears with its first entry and disappears with its last; see request-bodies-entry-added-unused"
+  request-bodies-removed: "the requestBodies map appears with its first entry and disappears with its last; see request-bodies-entry-removed-unused"
+  headers-added: "the headers map appears with its first entry and disappears with its last; see headers-entry-added-unused"
+  headers-removed: "the headers map appears with its first entry and disappears with its last; see headers-entry-removed-unused"
+  security-schemes-added: "the securitySchemes map appears with its first entry and disappears with its last; see security-schemes-entry-added-unused"
+  security-schemes-removed: "the securitySchemes map appears with its first entry and disappears with its last; see security-schemes-entry-removed-unused"
+  links-added: "the links map appears with its first entry and disappears with its last; see links-entry-added-unused"
+  links-removed: "the links map appears with its first entry and disappears with its last; see links-entry-removed-unused"
+  callbacks-added: "the callbacks map appears with its first entry and disappears with its last; see callbacks-entry-added-unused"
+  callbacks-removed: "the callbacks map appears with its first entry and disappears with its last; see callbacks-entry-removed-unused"
+  schemas-entry-added: "an entry is added or removed either unused or together with its use; see schemas-entry-added-unused"
+  schemas-entry-removed: "an entry is added or removed either unused or together with its use; see schemas-entry-removed-unused"
+  responses-entry-added: "an entry is added or removed either unused or together with its use; see responses-entry-added-unused"
+  responses-entry-removed: "an entry is added or removed either unused or together with its use; see responses-entry-removed-unused"
+  parameters-entry-added: "an entry is added or removed either unused or together with its use; see parameters-entry-added-unused"
+  parameters-entry-removed: "an entry is added or removed either unused or together with its use; see parameters-entry-removed-unused"
+  examples-entry-added: "an entry is added or removed either unused or together with its use; see examples-entry-added-unused"
+  examples-entry-removed: "an entry is added or removed either unused or together with its use; see examples-entry-removed-unused"
+  request-bodies-entry-added: "an entry is added or removed either unused or together with its use; see request-bodies-entry-added-unused"
+  request-bodies-entry-removed: "an entry is added or removed either unused or together with its use; see request-bodies-entry-removed-unused"
+  headers-entry-added: "an entry is added or removed either unused or together with its use; see headers-entry-added-unused"
+  headers-entry-removed: "an entry is added or removed either unused or together with its use; see headers-entry-removed-unused"
+  security-schemes-entry-added: "an entry is added or removed either unused or together with its use; see security-schemes-entry-added-unused"
+  security-schemes-entry-removed: "an entry is added or removed either unused or together with its use; see security-schemes-entry-removed-unused"
+  links-entry-added: "an entry is added or removed either unused or together with its use; see links-entry-added-unused"
+  links-entry-removed: "an entry is added or removed either unused or together with its use; see links-entry-removed-unused"
+  callbacks-entry-added: "an entry is added or removed either unused or together with its use; see callbacks-entry-added-unused"
+  callbacks-entry-removed: "an entry is added or removed either unused or together with its use; see callbacks-entry-removed-unused"
+
+known-failures:
+  callbacks-entry-added-unused: "not detected: unused components are not compared"
+  callbacks-entry-changed-used: "not detected: operation callbacks are not compared at all"
+  callbacks-entry-removed-unused: "not detected: unused components are not compared"
+  examples-entry-added-unused: "not detected: unused components are not compared"
+  examples-entry-changed-used: "not detected: media type examples are compared as raw objects without resolving $ref; the $ref string is unchanged"
+  examples-entry-removed-unused: "not detected: unused components are not compared"
+  headers-entry-added-unused: "not detected: unused components are not compared"
+  headers-entry-removed-unused: "not detected: unused components are not compared"
+  links-entry-added-unused: "not detected: unused components are not compared"
+  links-entry-changed-used: "not detected: response links are not compared at all"
+  links-entry-removed-unused: "not detected: unused components are not compared"
+  parameters-entry-added-unused: "not detected: unused components are not compared"
+  parameters-entry-removed-unused: "not detected: unused components are not compared"
+  request-bodies-entry-added-unused: "not detected: unused components are not compared"
+  request-bodies-entry-removed-unused: "not detected: unused components are not compared"
+  responses-entry-added-unused: "not detected: unused components are not compared"
+  responses-entry-removed-unused: "not detected: unused components are not compared"
+  schemas-entry-added-unused: "not detected: unused components are not compared"
+  schemas-entry-changed-unused: "not detected: unused components are not compared"
+  schemas-entry-removed-unused: "not detected: unused components are not compared"
+  security-schemes-entry-added-unused: "not detected: unused components are not compared"
+  security-schemes-entry-removed-unused: "not detected: unused components are not compared"

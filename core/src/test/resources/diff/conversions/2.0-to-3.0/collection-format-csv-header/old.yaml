@@ -1,0 +1,18 @@
+swagger: "2.0"
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      parameters:
+        - name: X-Tags
+          in: header
+          type: array
+          collectionFormat: csv
+          items:
+            type: string
+      responses:
+        "200":
+          description: OK

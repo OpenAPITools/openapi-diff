@@ -1,0 +1,27 @@
+covers: [ServerVariable]
+title: Server Variable Object
+reference: OAS 3.0.3 section 4.7.6
+
+fields:
+  enum:
+    standard-checks: [added, removed, item-added, item-removed]
+  default:
+    standard-checks: [added, removed, changed]
+  description:
+    standard-checks: [added, removed, changed]
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+not-applicable:
+  default-added: required field
+  default-removed: required field
+
+known-failures:
+  default-changed: "not detected: servers (and their variables) are not compared"
+  description-changed: "not detected: servers (and their variables) are not compared"
+  enum-added: "not detected: servers (and their variables) are not compared"
+  enum-item-added: "not detected: servers (and their variables) are not compared"
+  enum-item-removed: "not detected: servers (and their variables) are not compared"
+  enum-removed: "not detected: servers (and their variables) are not compared"
+  description-added: "not detected: servers (and their variables) are not compared"
+  description-removed: "not detected: servers (and their variables) are not compared"

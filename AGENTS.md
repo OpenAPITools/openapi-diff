@@ -69,6 +69,10 @@ Git hook:
 
 # run a single test method (JUnit 5 via Surefire)
 ./mvnw -pl core -Dtest=OpenApiDiffTest#testDiff test
+
+# run the diff case suite (report: core/target/diff-report.md), or a subset of it
+./mvnw -pl core -Dtest='Diff*' test
+./mvnw -pl core -Dtest=DiffTest -Ddiff=fields/3.0/request/request-body/ test
 ```
 
 Notes:
@@ -135,8 +139,13 @@ java -jar cli/target/openapi-diff-cli-*-all.jar --help
 - Keep tests deterministic; avoid depending on network.
 - Put fixtures in `*/src/test/resources/` and reference them in a way that works
   when Maven runs from the module directory.
-- When adding behavior, add a focused test in `core/` unless the change is truly
-  CLI-only or Maven-plugin-only.
+- Diff behaviour is tested by adding a **case**, not a JUnit class: a folder with
+  `old.yaml`, `new.yaml` and `expected.yaml` under
+  `core/src/test/resources/diff/fields/<version>/<group>/<area>/`. Read `TESTING.md`.
+  The JUnit tests that asserted on diff results have been removed; do not add new ones.
+- Cases state what a correct tool reports. If the tool disagrees, list the case under
+  `known-failures` in the area's `checklist.yaml`; never bend `expected.yaml` to current behaviour.
+- Plain unit tests are for code that is not diff behaviour (CLI, Maven plugin, utilities).
 
 ## Breaking changes
 

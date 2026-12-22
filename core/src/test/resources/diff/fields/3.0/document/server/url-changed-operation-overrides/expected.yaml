@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: incompatible
+result: incompatible
+note: "POST /pets declares its own servers, so the root server change does not take effect on it. the server moves; no rule covers servers"

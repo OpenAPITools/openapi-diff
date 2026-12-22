@@ -1,0 +1,51 @@
+covers: [Schema]
+title: Schema Object (composition keywords)
+reference: OAS 3.0.3 section 4.7.24
+
+fields:
+  allOf:
+    standard-checks: [added, removed, item-added, item-removed]
+    extra-checks:
+      item-changed: "an allOf member (via $ref) gains a property"
+      reordered: allOf members reordered, must report no change
+      single-wrap: a schema wrapped in a one-member allOf, must report no change
+      wraps-array: "an array schema wrapped in a single-member allOf (issue 920), no change"
+      member-items-changed: "the items type of an array inside an allOf member changes"
+      member-one-of-item-added: "an alternative is added to a oneOf inside an allOf member"
+      member-discriminator-changed: "the discriminator property of a oneOf inside an allOf member changes"
+  oneOf:
+    standard-checks: [added, removed, item-added, item-removed]
+    extra-checks:
+      item-changed: "a oneOf alternative (via $ref) gains a property"
+      reordered: oneOf alternatives reordered, must report no change
+      to-any-of: oneOf replaced by anyOf with the same alternatives
+  anyOf:
+    standard-checks: [added, removed, item-added, item-removed]
+    extra-checks:
+      item-changed: "an anyOf alternative (via $ref) gains a property"
+      reordered: anyOf alternatives reordered, must report no change
+  not:
+    standard-checks: [added, removed]
+    extra-checks:
+      changed: the not schema changes
+  discriminator:
+    standard-checks: [added, removed]
+  "$ref":
+    extra-checks:
+      target-changed: "a $ref points at a different schema"
+      target-content-changed: "the schema behind a $ref changes"
+      inlined: "a $ref replaced by an identical inline schema, must report no change"
+      sibling-added: "a keyword added next to $ref (ignored in OAS 3.0), must report no change"
+
+known-failures:
+  any-of-item-added: "verdict: sides reversed, POST incompatible via REQUEST_REQUIRED_INCREASED and GET compatible; anyOf is treated like allOf (the new alternative's required list is merged)"
+  any-of-item-removed: "verdict: sides reversed, GET incompatible via RESPONSE_REQUIRED_DECREASED and POST compatible; anyOf is treated like allOf"
+  discriminator-added: "verdict: reported incompatible on both operations via SCHEMA_DISCRIMINATOR_CHANGED, which ignores the side; the response is compatible"
+  discriminator-removed: "verdict: reported incompatible on both operations via SCHEMA_DISCRIMINATOR_CHANGED, which ignores the side; the request is compatible"
+  not-added: "not detected: not is not compared"
+  not-changed: "not detected: not is not compared"
+  not-removed: "not detected: not is not compared"
+  one-of-to-any-of: "verdict: reported incompatible on both operations via SCHEMA_TYPE_CHANGED; anyOf accepts more, so the request is compatible"
+  one-of-added: "verdict: GET also reported incompatible, both sides via SCHEMA_TYPE_CHANGED (a plain schema becoming a composed one is treated as a type change); guaranteeing a Cat or a Dog is compatible for the response"
+  one-of-removed: "not detected: a composed schema with oneOf becoming a plain object schema reports no change"
+  all-of-member-items-changed: "not detected: a changed items type is not seen when the array sits inside an allOf member"

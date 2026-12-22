@@ -1,0 +1,27 @@
+title: OpenAPI Object webhooks (new in 3.1)
+reference: OAS 3.1.0 section 4.8.1
+
+fields:
+  webhooks:
+    standard-checks: [added, removed, entry-added, entry-removed]
+    extra-checks:
+      reordered: "two webhooks swap places: must report no change"
+
+checks:
+  operation-added: a put operation added to an existing webhook
+  operation-removed: a put operation removed from an existing webhook
+  operation-description-changed: the description of a webhook operation changes
+  request-body-schema-type-changed: a property of the webhook request body changes from string to integer
+  ref-target-changed: "a webhook that is a $ref to components/pathItems: the referenced item's request body property changes type"
+  ref-equivalent-inline: "an inline webhook replaced by a $ref to an identical components/pathItems entry: must report no change"
+
+known-failures:
+  operation-added: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+  operation-description-changed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+  operation-removed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+  ref-target-changed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+  request-body-schema-type-changed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+  webhooks-added: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+  webhooks-entry-added: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+  webhooks-entry-removed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+  webhooks-removed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"

@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: compatible
+  POST /pets: compatible
+result: compatible
+note: "Pet.owner now points at a different schema"

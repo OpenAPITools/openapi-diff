@@ -1,0 +1,11 @@
+title: Info Object (fields new in 3.1)
+reference: OAS 3.1.0 section 4.8.2
+
+fields:
+  summary:
+    standard-checks: [added, removed, changed]
+
+known-failures:
+  summary-added: "not detected: the Info Object is not compared"
+  summary-changed: "not detected: the Info Object is not compared"
+  summary-removed: "not detected: the Info Object is not compared"

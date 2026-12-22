@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: compatible
+result: compatible
+note: "global security applies to every operation without its own security. an alternative requirement is added: the API demands less"

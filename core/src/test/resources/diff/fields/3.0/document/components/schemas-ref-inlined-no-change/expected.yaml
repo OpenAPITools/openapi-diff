@@ -1,0 +1,2 @@
+changed: false
+note: "a $ref replaced by an identical inline schema; the component stays defined"

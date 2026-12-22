@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: incompatible
+result: incompatible
+note: "global security applies to GET /pets; POST /pets has its own security and is not affected. anonymous access (the empty requirement) is removed"

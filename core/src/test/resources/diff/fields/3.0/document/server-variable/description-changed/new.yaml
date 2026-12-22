@@ -1,0 +1,17 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+servers:
+  - url: https://{env}.example.com/v1
+    variables:
+      env:
+        default: api
+        description: Stage
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      responses:
+        "200":
+          description: OK

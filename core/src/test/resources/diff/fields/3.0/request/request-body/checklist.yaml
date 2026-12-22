@@ -1,0 +1,20 @@
+covers: [RequestBody]
+title: Request Body Object
+reference: OAS 3.0.3 section 4.7.13
+
+fields:
+  description:
+    standard-checks: [added, removed, changed]
+  content:
+    standard-checks: [added, removed, entry-added, entry-removed]
+  required:
+    standard-checks: [set, unset]
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+not-applicable:
+  content-added: "content is REQUIRED; its entries are covered by content-entry-added"
+  content-removed: "content is REQUIRED; its entries are covered by content-entry-removed"
+
+known-failures:
+  required-unset: "verdict: reported incompatible; making a request body optional is compatible (ChangedRequestBody ignores the direction of the change)"

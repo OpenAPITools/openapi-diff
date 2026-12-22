@@ -1,0 +1,30 @@
+title: Schema Object (JSON Schema 2020-12 type list, const, examples)
+reference: "OAS 3.1.0 section 4.8.24; JSON Schema Validation 2020-12 sections 6.1.1, 6.1.3, 9.5"
+
+fields:
+  type:
+    standard-checks: [added, removed, item-added, item-removed]
+    extra-checks:
+      null-added: "\"null\" added to the type list"
+      null-removed: "\"null\" removed from the type list"
+      reordered: the same type list in another order must report no change
+      single-item-list: "type: string written as the list [string] must report no change"
+  const:
+    standard-checks: [added, removed, changed]
+  examples:
+    standard-checks: [added, removed, item-added, item-removed]
+
+known-failures:
+  const-added: "not detected: const is not compared"
+  const-changed: "not detected: const is not compared"
+  const-removed: "not detected: const is not compared"
+  examples-item-added: "verdict: reported compatible on both operations instead of metadata"
+  examples-item-removed: "verdict: reported compatible on both operations instead of metadata"
+  type-item-added: "not detected: the 3.1 type list (Schema.types) is not compared; only the 3.0 type field is"
+  type-item-removed: "not detected: the 3.1 type list (Schema.types) is not compared; only the 3.0 type field is"
+  type-null-added: "not detected: the 3.1 type list (Schema.types) is not compared; only the 3.0 type field is"
+  type-null-removed: "not detected: the 3.1 type list (Schema.types) is not compared; only the 3.0 type field is"
+  examples-added: "verdict: reported compatible on both operations instead of metadata"
+  examples-removed: "verdict: reported compatible on both operations instead of metadata"
+  type-added: "not detected: the 3.1 type list (Schema.types) is not compared; only the 3.0 type field is"
+  type-removed: "not detected: the 3.1 type list (Schema.types) is not compared; only the 3.0 type field is"

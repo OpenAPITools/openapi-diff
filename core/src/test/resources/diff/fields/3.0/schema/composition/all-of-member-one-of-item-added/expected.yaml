@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: incompatible
+  POST /pets: compatible
+result: incompatible
+note: "one more alternative inside an allOf member: responses may contain a Bird, requests may send one"

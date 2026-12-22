@@ -1,0 +1,68 @@
+covers: [Header]
+title: Header Object
+reference: OAS 3.0.3 section 4.7.21
+
+fields:
+  description:
+    standard-checks: [added, removed, changed]
+  required:
+    standard-checks: [set, unset]
+    extra-checks:
+      false-explicit: "required: false written explicitly, no change"
+  deprecated:
+    standard-checks: [set, unset]
+  allowEmptyValue:
+    standard-checks: [set, unset]
+  style:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      simple-explicit: "style: simple written explicitly (the default), no change"
+  explode:
+    standard-checks: [set, unset]
+  allowReserved:
+    standard-checks: [set, unset]
+  schema:
+    standard-checks: [added, removed]
+    extra-checks:
+      replaced-by-content: schema replaced by content application/json with the same schema
+  example:
+    standard-checks: [added, removed, changed]
+  examples:
+    standard-checks: [added, removed, entry-added, entry-removed]
+  content:
+    standard-checks: [added, removed, entry-added, entry-removed]
+    extra-checks:
+      replaced-by-schema: content application/json replaced by schema with the same schema
+      media-type-changed: the single content entry application/json replaced by application/xml
+  "$ref":
+    extra-checks:
+      inlined: "header given via $ref to components/headers replaced by the identical inline header, no change"
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+checks:
+  name-case-changed: response header X-Rate-Limit respelled x-rate-limit (header names are case-insensitive), no change
+  content-type-header-added: response header named Content-Type added (the spec says it SHALL be ignored), no change
+
+not-applicable:
+  content-added: "a header MUST have exactly one of schema and content, so content cannot appear alone; see schema-replaced-by-content"
+  content-removed: "a header MUST have exactly one of schema and content, so content cannot disappear alone; see content-replaced-by-schema"
+  allow-empty-value-set: allowEmptyValue applies only to query parameters, never to a header
+  allow-reserved-set: allowReserved applies only to query parameters, never to a header
+  allow-empty-value-unset: allowEmptyValue applies only to query parameters, never to a header
+  allow-reserved-unset: allowReserved applies only to query parameters, never to a header
+  style-added: "a header only allows style simple, the default; see style-simple-explicit"
+  style-removed: "a header only allows style simple, the default; see style-simple-explicit"
+  style-changed: "a header only allows style simple, the default; see style-simple-explicit"
+  schema-added: "a header MUST have exactly one of schema and content; see schema-replaced-by-content"
+  schema-removed: "a header MUST have exactly one of schema and content; see content-replaced-by-schema"
+  content-entry-added: "content of a header MUST contain only one entry; see content-media-type-changed"
+  content-entry-removed: "content of a header MUST contain only one entry; see content-media-type-changed"
+
+known-failures:
+  content-type-header-added: "reported on GET /pets: a response header named Content-Type is treated as a new header instead of being ignored"
+  deprecated-set: "verdict: reported compatible; deprecated is documentation only (metadata)"
+  deprecated-unset: "verdict: reported compatible; deprecated is documentation only (metadata)"
+  name-case-changed: "reported on GET /pets: response header names are compared case-sensitively (x-rate-limit seen as new, X-Rate-Limit as removed)"
+  required-false-explicit: "reported on GET /pets: required absent and required false are compared as different values"
+  required-set: "verdict: reported incompatible (RESPONSE_HEADER_REQUIRED_INCREASED); a response header that is now guaranteed is compatible for clients"

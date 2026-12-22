@@ -1,0 +1,20 @@
+covers: [Responses]
+title: Responses Object
+reference: OAS 3.0.3 section 4.7.16
+
+fields:
+  default:
+    standard-checks: [added, removed]
+  "^[1-5](?:\\d{2}|XX)$":
+    case-prefix: status-code
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      replaced-by-range: the 200 response becomes 2XX (same content)
+      unquoted: "status code key 200 written as an unquoted YAML integer: must report no change"
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+checks:
+  range-added: a 4XX range response added
+  range-removed: a 4XX range response removed
+  responses-reordered: "two responses swap places: must report no change"

@@ -1,0 +1,56 @@
+title: OpenAPI 3.0 spellings and their OpenAPI 3.1 equivalents
+reference: OAS 3.1.0 appendix on changes from 3.0
+
+checks:
+  base64-request-body: "a text/plain body with format: base64 is contentEncoding: base64"
+  binary-request-body: an octet-stream body with schema type string, format binary is the media type without a schema
+  binary-request-body-image: an image/png body with schema type string, format binary is the media type without a schema
+  binary-response: an image/png response with schema type string, format binary is the media type without a schema
+  enum-single-value: enum with a single value is const
+  exclusive-maximum: "maximum: 100 with exclusiveMaximum: true is exclusiveMaximum: 100"
+  exclusive-minimum: "minimum: 0 with exclusiveMinimum: true is exclusiveMinimum: 0"
+  exclusive-range: "a range with both bounds exclusive is exclusiveMinimum: 0 and exclusiveMaximum: 100"
+  format-byte: "format: byte is contentEncoding: base64"
+  multipart-file: "a multipart file part with format: binary is contentMediaType: application/octet-stream"
+  nullable: "nullable: true is the type list [string, \"null\"]"
+  nullable-array: "nullable: true on an array is the type list [array, \"null\"]"
+  nullable-enum: "nullable: true with null in the enum is the type list [string, \"null\"] with the same enum"
+  nullable-integer: "nullable: true on an integer is the type list [integer, \"null\"]"
+  nullable-ref: "nullable: true next to allOf with one $ref is anyOf of the $ref and type \"null\""
+  one-of-types: "oneOf of type string and type integer is the type list [string, integer]"
+  path-item-component: "a path item written inline is a $ref to components/pathItems"
+  plain-composition: composition keywords and discriminator that mean the same in both versions
+  plain-document: servers, tags, external docs and callbacks that mean the same in both versions
+  plain-parameters: path, query, header and cookie parameters that mean the same in both versions
+  plain-responses: responses, headers, links and request bodies that mean the same in both versions
+  plain-schema-keywords: schema keywords that mean the same in both versions
+  plain-security: security schemes and requirements that mean the same in both versions
+  ref-with-description: "allOf with one $ref plus a description is $ref with a sibling description"
+  ref-with-read-only: "allOf with one $ref plus readOnly: true is $ref with a sibling readOnly: true"
+  schema-example: "schema example: Rex is schema examples: [Rex]"
+
+known-failures:
+  base64-request-body: "reported as changed on PUT /pets/{petId}/photo (request content and path parameter): 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change; contentEncoding is not understood"
+  binary-request-body: "reported as changed on PUT /pets/{petId}/photo (request content and path parameter): a media type without a schema is not equated with format binary; 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change"
+  binary-request-body-image: "reported as changed on PUT /pets/{petId}/photo (request content and path parameter): a media type without a schema is not equated with format binary; 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change"
+  binary-response: "reported as changed on GET /pets/{petId}/photo: a media type without a schema is not equated with format binary; 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change"
+  enum-single-value: "reported as changed on GET and POST /pets: const is not understood; 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change"
+  exclusive-maximum: "reported as changed on GET and POST /pets: numeric exclusiveMaximum is not understood; 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change"
+  exclusive-minimum: "reported as changed on GET and POST /pets: numeric exclusiveMinimum is not understood; 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change"
+  exclusive-range: "reported as changed on GET and POST /pets: numeric exclusiveMinimum/exclusiveMaximum are not understood; 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change"
+  format-byte: "reported as changed on GET and POST /pets: contentEncoding is not equated with format byte; 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change"
+  multipart-file: "reported as changed on PUT /pets/{petId}/photo: contentMediaType is not equated with format binary; 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change"
+  nullable: "reported as changed on GET /pets: OpenAPI 3.1 type lists are not understood"
+  nullable-array: "reported as changed on GET and POST /pets: OpenAPI 3.1 type lists are not understood; 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change"
+  nullable-enum: "reported as changed on GET and POST /pets: OpenAPI 3.1 type lists are not understood; 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change"
+  nullable-integer: "reported as changed on GET and POST /pets: OpenAPI 3.1 type lists are not understood; 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change"
+  nullable-ref: "reported as changed on GET and POST /pets: anyOf with type null is not equated with nullable; 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change"
+  one-of-types: "reported as changed on GET and POST /pets: a type list is not equated with oneOf of the types; 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change"
+  path-item-component: "reports GET /pets as removed: a path item $ref to components/pathItems is not resolved"
+  plain-document: "reported as changed on POST /pets (request content): 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change"
+  plain-parameters: "reported as changed on GET /pets/{petId}: the path-level parameter petId is reported deleted and every parameter schema changed; 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change"
+  plain-responses: "reported as changed on GET /pets/{petId} and POST /pets (parameters, request and response content, header): 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change"
+  plain-schema-keywords: "reported as changed on GET and POST /pets: 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change"
+  ref-with-description: "reported as changed on GET and POST /pets: $ref with siblings is not equated with the allOf wrapper; 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change"
+  ref-with-read-only: "reported as changed on GET and POST /pets: $ref with siblings is not equated with the allOf wrapper; 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change"
+  schema-example: "reported as changed on GET and POST /pets: 3.1 schemas parse as JsonSchema with type null and types [..], so every typed schema is seen as a type change"

@@ -1,0 +1,3 @@
+changed: true
+result: compatible
+note: "the new definition is not referenced; nothing in the API uses it, so clients see no difference"

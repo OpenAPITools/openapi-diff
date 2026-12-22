@@ -1,0 +1,39 @@
+covers: [Info]
+title: Info Object
+reference: OAS 3.0.3 section 4.7.2
+
+fields:
+  title:
+    standard-checks: [added, removed, changed]
+  description:
+    standard-checks: [added, removed, changed]
+  termsOfService:
+    standard-checks: [added, removed, changed]
+  contact:
+    standard-checks: [added, removed]
+  license:
+    standard-checks: [added, removed]
+  version:
+    standard-checks: [added, removed, changed]
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+not-applicable:
+  version-added: required field
+  version-removed: required field
+  title-added: "title is REQUIRED, so it cannot be added or removed"
+  title-removed: "title is REQUIRED, so it cannot be added or removed"
+
+known-failures:
+  contact-added: "not detected: the Info Object is not compared"
+  contact-removed: "not detected: the Info Object is not compared"
+  description-changed: "not detected: the Info Object is not compared"
+  license-added: "not detected: the Info Object is not compared"
+  license-removed: "not detected: the Info Object is not compared"
+  terms-of-service-added: "not detected: the Info Object is not compared"
+  terms-of-service-changed: "not detected: the Info Object is not compared"
+  terms-of-service-removed: "not detected: the Info Object is not compared"
+  title-changed: "not detected: the Info Object is not compared"
+  version-changed: "not detected: the Info Object is not compared"
+  description-added: "not detected: the Info Object is not compared"
+  description-removed: "not detected: the Info Object is not compared"

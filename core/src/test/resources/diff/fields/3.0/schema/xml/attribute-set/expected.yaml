@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: incompatible
+  POST /pets: incompatible
+result: incompatible
+note: "Pet.id moves from a child element to an attribute"

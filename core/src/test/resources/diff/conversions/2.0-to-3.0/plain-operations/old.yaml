@@ -1,0 +1,47 @@
+swagger: "2.0"
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      summary: List pets
+      description: Lists every pet.
+      deprecated: true
+      externalDocs:
+        url: https://example.com/docs/list
+      responses:
+        "200":
+          description: OK
+        "404":
+          description: not found
+        default:
+          description: error
+    delete:
+      operationId: deletePets
+      responses:
+        "204":
+          description: deleted
+    head:
+      operationId: headPets
+      responses:
+        "200":
+          description: OK
+    options:
+      operationId: optionsPets
+      responses:
+        "200":
+          description: OK
+    patch:
+      operationId: patchPets
+      responses:
+        "204":
+          description: patched
+  /owners:
+    get:
+      operationId: listOwners
+      x-audit: high
+      responses:
+        "200":
+          description: OK

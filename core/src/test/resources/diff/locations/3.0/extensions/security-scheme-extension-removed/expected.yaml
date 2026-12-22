@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: metadata
+result: metadata
+note: "the scheme is used by GET /pets"

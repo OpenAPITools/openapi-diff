@@ -1,0 +1,3 @@
+changed: true
+result: compatible
+note: "the schema is not referenced from any operation. nothing in the API uses the component, so clients see no difference"

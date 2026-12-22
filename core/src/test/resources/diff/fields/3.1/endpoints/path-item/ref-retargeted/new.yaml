@@ -1,0 +1,24 @@
+openapi: 3.1.0
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    $ref: "#/components/pathItems/SomePets"
+components:
+  pathItems:
+    AllPets:
+      get:
+        parameters:
+          - name: limit
+            in: query
+            schema:
+              type: integer
+        responses:
+          "200":
+            description: OK
+    SomePets:
+      get:
+        responses:
+          "200":
+            description: OK

@@ -1,0 +1,22 @@
+swagger: "2.0"
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      parameters:
+        - name: ids
+          in: query
+          type: array
+          minItems: 1
+          maxItems: 5
+          uniqueItems: true
+          collectionFormat: multi
+          items:
+            type: integer
+            minimum: 1
+      responses:
+        "200":
+          description: OK

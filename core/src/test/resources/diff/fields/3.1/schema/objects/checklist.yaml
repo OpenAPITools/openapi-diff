@@ -1,0 +1,41 @@
+title: Schema Object (object keywords new in OAS 3.1)
+reference: OAS 3.1.0 section 4.8.24 / JSON Schema 2020-12 core 10.3.2.2, 10.3.2.4, 11.3
+
+fields:
+  patternProperties:
+    standard-checks: [added, removed, entry-added, entry-removed]
+    extra-checks:
+      entry-changed: the schema of a patternProperties entry changes type
+      key-changed: the regular expression of a patternProperties entry changes
+      entry-added-closed: "patternProperties entry added next to additionalProperties: false (opens the schema for matching names)"
+  propertyNames:
+    standard-checks: [added, removed]
+    extra-checks:
+      changed: the propertyNames schema changes (maxLength decreased)
+      string-type-added: "propertyNames: {type: string} added, must report no change"
+  unevaluatedProperties:
+    standard-checks: [added, removed]
+    extra-checks:
+      false-set: "unevaluatedProperties: false added (boolean form)"
+      false-unset: "unevaluatedProperties: false removed (boolean form)"
+      false-redundant: "unevaluatedProperties: false next to additionalProperties: false, must report no change"
+
+checks:
+  additional-to-unevaluated-properties: "additionalProperties: false replaced by unevaluatedProperties: false with an allOf (they differ)"
+
+known-failures:
+  additional-to-unevaluated-properties: "not detected: unevaluatedProperties is not compared (additionalProperties: false removed is not seen either)"
+  pattern-properties-added: "not detected: patternProperties is not compared"
+  pattern-properties-entry-added-closed: "not detected: patternProperties is not compared"
+  pattern-properties-entry-changed: "not detected: patternProperties is not compared"
+  pattern-properties-removed: "not detected: patternProperties is not compared"
+  pattern-properties-key-changed: "not detected: patternProperties is not compared"
+  property-names-added: "not detected: propertyNames is not compared"
+  property-names-changed: "not detected: propertyNames is not compared"
+  property-names-removed: "not detected: propertyNames is not compared"
+  unevaluated-properties-added: "not detected: unevaluatedProperties is not compared"
+  unevaluated-properties-false-set: "not detected: unevaluatedProperties is not compared"
+  unevaluated-properties-false-unset: "not detected: unevaluatedProperties is not compared"
+  unevaluated-properties-removed: "not detected: unevaluatedProperties is not compared"
+  pattern-properties-entry-added: "not detected: patternProperties is not compared"
+  pattern-properties-entry-removed: "not detected: patternProperties is not compared"

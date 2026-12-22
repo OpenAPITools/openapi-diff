@@ -1,0 +1,78 @@
+title: Specification Extensions
+reference: OAS 3.0.3 section 4.8
+
+checks:
+  root-extension-added: x-audit added on the root
+  root-extension-removed: x-audit removed on the root
+  root-extension-changed: x-audit changed on the root
+  info-extension-added: x-audit added on the info
+  info-extension-removed: x-audit removed on the info
+  info-extension-changed: x-audit changed on the info
+  path-item-extension-added: x-audit added on the path item
+  path-item-extension-removed: x-audit removed on the path item
+  path-item-extension-changed: x-audit changed on the path item
+  operation-extension-added: x-audit added on the operation
+  operation-extension-removed: x-audit removed on the operation
+  operation-extension-changed: x-audit changed on the operation
+  parameter-extension-added: x-audit added on the parameter
+  parameter-extension-removed: x-audit removed on the parameter
+  parameter-extension-changed: x-audit changed on the parameter
+  request-body-extension-added: x-audit added on the request body
+  request-body-extension-removed: x-audit removed on the request body
+  request-body-extension-changed: x-audit changed on the request body
+  response-extension-added: x-audit added on the response
+  response-extension-removed: x-audit removed on the response
+  response-extension-changed: x-audit changed on the response
+  media-type-extension-added: x-audit added on the media type
+  media-type-extension-removed: x-audit removed on the media type
+  media-type-extension-changed: x-audit changed on the media type
+  schema-extension-added: x-audit added on the schema
+  schema-extension-removed: x-audit removed on the schema
+  schema-extension-changed: x-audit changed on the schema
+  security-scheme-extension-added: x-audit added on the security scheme
+  security-scheme-extension-removed: x-audit removed on the security scheme
+  security-scheme-extension-changed: x-audit changed on the security scheme
+  server-extension-added: x-audit added on the server
+  server-extension-removed: x-audit removed on the server
+  server-extension-changed: x-audit changed on the server
+  tag-extension-added: x-audit added on the tag
+  tag-extension-removed: x-audit removed on the tag
+  tag-extension-changed: x-audit changed on the tag
+
+known-failures:
+  info-extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  info-extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  info-extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  media-type-extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  media-type-extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  media-type-extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  operation-extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  operation-extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  operation-extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  parameter-extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  parameter-extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  parameter-extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  path-item-extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  path-item-extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  path-item-extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  request-body-extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  request-body-extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  request-body-extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  response-extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  response-extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  response-extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  root-extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  root-extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  root-extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  schema-extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  schema-extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  schema-extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  security-scheme-extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  security-scheme-extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  security-scheme-extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  server-extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  server-extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  server-extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  tag-extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  tag-extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  tag-extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

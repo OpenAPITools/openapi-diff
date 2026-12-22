@@ -1,0 +1,44 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+paths:
+  /subscriptions:
+    post:
+      operationId: subscribe
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                callbackUrl:
+                  type: string
+                statusUrl:
+                  type: string
+      responses:
+        "201":
+          description: subscribed
+      callbacks:
+        onEvent:
+          "{$request.body#/callbackUrl}":
+            post:
+              requestBody:
+                content:
+                  application/json:
+                    schema:
+                      type: object
+              responses:
+                "200":
+                  description: OK
+        onStatus:
+          "{$request.body#/statusUrl}":
+            post:
+              requestBody:
+                content:
+                  application/json:
+                    schema:
+                      type: object
+              responses:
+                "200":
+                  description: OK

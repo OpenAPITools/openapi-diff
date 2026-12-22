@@ -1,0 +1,18 @@
+swagger: "2.0"
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      parameters:
+        - $ref: "#/parameters/Limit"
+      responses:
+        "200":
+          description: OK
+parameters:
+  Limit:
+    name: limit
+    in: query
+    type: integer

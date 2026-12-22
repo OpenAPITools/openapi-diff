@@ -1,0 +1,42 @@
+covers: [SecurityRequirement]
+title: Security Requirement Object
+reference: OAS 3.0.3 section 4.7.36 (patterned fields only)
+
+fields:
+  "*":
+    covered-by: fields/3.0/security/security-requirement
+
+checks:
+  operation-scheme-added: "operation security: a second scheme is required together with the first"
+  global-scheme-added: "global security: a second scheme is required together with the first"
+  operation-scheme-removed: "operation security: one of two schemes required together is dropped"
+  global-scheme-removed: "global security: one of two schemes required together is dropped"
+  operation-requirement-added: "operation security: an alternative requirement is added"
+  global-requirement-added: "global security: an alternative requirement is added"
+  operation-requirement-removed: "operation security: an alternative requirement is removed"
+  global-requirement-removed: "global security: an alternative requirement is removed"
+  operation-scope-added: "operation security: a required scope is added"
+  global-scope-added: "global security: a required scope is added"
+  operation-scope-removed: "operation security: a required scope is removed"
+  global-scope-removed: "global security: a required scope is removed"
+  operation-empty-requirement-added: "operation security: an empty requirement makes authentication optional"
+  global-empty-requirement-added: "global security: an empty requirement makes authentication optional"
+  operation-empty-requirement-removed: "operation security: removing the empty requirement makes authentication mandatory"
+  global-empty-requirement-removed: "global security: removing the empty requirement makes authentication mandatory"
+  operation-security-added: operation security added, no global security
+  operation-security-removed: operation security removed, no global security
+  operation-security-cleared: operation security replaced by an empty list
+  operation-empty-list-written-no-change: "absent operation security written as []: no change"
+  operation-override-same-as-global-no-change: "operation repeats the inherited global security: no change"
+  operation-override-empty-added: "operation opts out of global security with []"
+  requirement-order-changed-no-change: "alternatives listed in another order: no change"
+  scope-order-changed-no-change: "scopes listed in another order: no change"
+  global-moved-to-operation-no-change: "global security moved onto the only operation: no change"
+
+known-failures:
+  global-scheme-removed: "verdict: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); the requirement is seen as removed and replaced, but demanding fewer schemes is compatible"
+  operation-override-empty-added: "verdict: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); opting out of global security makes the operation anonymous, which is compatible"
+  operation-scheme-removed: "verdict: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); the requirement is seen as removed and replaced, but demanding fewer schemes is compatible"
+  operation-security-added: "verdict: reported compatible; the new requirement counts as an added alternative, but there was no requirement before, so anonymous access is lost"
+  operation-security-cleared: "verdict: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); security: [] makes the operation anonymous, which is compatible"
+  operation-security-removed: "verdict: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); removing all security makes the operation anonymous, which is compatible"

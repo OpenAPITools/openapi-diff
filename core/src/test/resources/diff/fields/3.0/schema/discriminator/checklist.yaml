@@ -1,0 +1,20 @@
+covers: [Discriminator]
+title: Discriminator Object
+reference: OAS 3.0.3 section 4.7.25
+
+fields:
+  propertyName:
+    standard-checks: [added, removed, changed]
+  mapping:
+    standard-checks: [added, removed, entry-added, entry-removed]
+    extra-checks:
+      entry-changed: a mapping value points at a different schema
+      implicit-explicit: explicit mapping equal to the implicit one, must report no change
+      value-name-form: mapping value written as schema name instead of reference, must report no change
+
+not-applicable:
+  property-name-added: "propertyName is REQUIRED; a discriminator without it is invalid, so adding it is schema-composition/discriminator-added"
+  property-name-removed: "propertyName is REQUIRED; removing it is schema-composition/discriminator-removed"
+
+known-failures:
+  mapping-value-name-form: "crashes with IllegalArgumentException: Invalid ref: Cat; a mapping value given as a schema name is not supported"

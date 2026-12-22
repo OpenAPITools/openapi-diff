@@ -1,0 +1,35 @@
+covers: [Server]
+title: Server Object
+reference: OAS 3.0.3 section 4.7.5
+
+fields:
+  url:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      changed-in-path-item: url of a path item level server changed
+      changed-in-operation: url of an operation level server changed
+      changed-operation-overrides: "root server url changed; one operation overrides servers"
+      single-value-variable-inlined-no-change: "a single-value templated url replaced by the same literal url: no change"
+  description:
+    standard-checks: [added, removed, changed]
+  variables:
+    standard-checks: [added, removed, entry-added, entry-removed]
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+not-applicable:
+  url-added: required field
+  url-removed: required field
+
+known-failures:
+  description-changed: "not detected: root servers are not compared"
+  url-changed: "not detected: root servers are not compared"
+  url-changed-in-operation: "not detected: path item and operation servers are not compared"
+  url-changed-in-path-item: "not detected: path item and operation servers are not compared"
+  url-changed-operation-overrides: "not detected: root servers are not compared"
+  variables-entry-added: "not detected: root servers are not compared"
+  variables-entry-removed: "not detected: root servers are not compared"
+  description-added: "not detected: root servers are not compared"
+  description-removed: "not detected: root servers are not compared"
+  variables-added: "not detected: root servers are not compared"
+  variables-removed: "not detected: root servers are not compared"

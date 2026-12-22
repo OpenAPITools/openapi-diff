@@ -1,0 +1,16 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      parameters:
+        - name: X-Limit
+          in: header
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK

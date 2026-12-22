@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: metadata
+  POST /pets: metadata
+result: metadata
+note: the example is a component used by the POST request body and the GET 200 response

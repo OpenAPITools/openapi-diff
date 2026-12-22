@@ -1,0 +1,13 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    servers:
+      - url: https://b.example.com/v1
+    get:
+      operationId: listPets
+      responses:
+        "200":
+          description: OK

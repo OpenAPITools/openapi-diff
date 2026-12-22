@@ -1,0 +1,16 @@
+swagger: "2.0"
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      parameters:
+        - name: flag
+          in: query
+          allowEmptyValue: true
+          type: string
+      responses:
+        "200":
+          description: OK

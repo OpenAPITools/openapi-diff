@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: compatible
+result: compatible
+note: "the scheme used by the operation gains a scope the operation does not require"

@@ -1,0 +1,2 @@
+changed: false
+note: "HTTP authentication scheme names are case-insensitive (RFC 7235)"

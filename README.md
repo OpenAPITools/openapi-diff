@@ -496,6 +496,57 @@ Then, including your library with the `openapi-diff` module will cause it to be 
 }
 ```
 
+# Testing
+
+The tests are meant to govern what the tool does: its behaviour is defined by a set of small
+cases, and the completeness of that set is checked against the official OpenAPI JSON Schema on
+every build.
+
+**How behaviour is defined.** A case is a folder with an old document, a new document that
+differs by one edit, and the result a correct tool must report: whether a change is seen, on
+which operations, and whether it is compatible. Expectations state what is right, not what the
+tool does today.
+
+**What is guaranteed.** For OpenAPI 3.0 the build fails unless:
+
+- every object in the official schema is covered;
+- every field of each object is listed, and nothing is listed that the schema does not have;
+- every field has the full set of standard checks for its type (for example added, removed and
+  changed for a value), each with a case or a written reason why it does not apply.
+
+So a missing object, field or check cannot go unnoticed. To test new behaviour you add a case.
+The JUnit tests that used to assert on diff results have been removed.
+
+**Gaps at the moment.**
+
+- *OpenAPI 3.1 is not checked against a schema.* Cases exist for what is new in 3.1, but nothing
+  yet proves that every 3.1 object and field is listed.
+- *Some lists are not checked for completeness:* the cases that repeat one edit at every place it
+  can occur, and the cases that compare the same API written in two specification versions.
+- *Checks beyond the standard ones* exist only where someone thought of them.
+- *A case can be wrong.* The build proves that a case exists, not that its documents or its
+  expectation are right, and the cases have not all been reviewed by a person.
+- *Some verdicts rest on conventions that are still open,* for example whether a changed
+  `operationId` is breaking.
+- *Only single edits are covered.* Combined edits are not tested.
+- *Some behaviour is still tested by JUnit tests, not by cases:* recursive and very large schemas,
+  path matching, discriminator values that share a schema, and documents that are not valid.
+  [TESTING.md](TESTING.md) lists them.
+- *Only the default configuration is tested.* Which configuration property controls a verdict is
+  not checked.
+- *Rendering is not covered* by cases. The renderer tests only check that some output is
+  produced.
+- *Nothing in the build stops a new JUnit test for diff behaviour.* That is a convention.
+- *The tool does not pass every case.* Cases it gets wrong are listed as known failures and
+  skipped, so a green build means "no new disagreement", not "no disagreement". The current
+  list is in `core/target/diff-report.md` after a run.
+
+```bash
+./mvnw -pl core -Dtest='Diff*' test     # run the cases; report in core/target/diff-report.md
+```
+
+See [TESTING.md](TESTING.md) for the layout, the file formats and how completeness is checked.
+
 # License
 
 openapi-diff is released under the Apache License 2.0.

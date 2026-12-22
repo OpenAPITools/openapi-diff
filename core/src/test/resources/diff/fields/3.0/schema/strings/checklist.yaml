@@ -1,0 +1,21 @@
+covers: [Schema]
+title: Schema Object
+reference: OAS 3.0.3 section 4.7.24 (string validation keywords)
+
+fields:
+  maxLength:
+    standard-checks: [added, removed, increased, decreased]
+  minLength:
+    standard-checks: [added, removed, increased, decreased]
+    extra-checks:
+      zero-explicit: "minLength: 0 (the default) written explicitly must report no change"
+  pattern:
+    standard-checks: [added, removed, changed]
+
+known-failures:
+  min-length-decreased: "verdict: reported compatible; ChangedMinLength never flags a lower minimum on the response side"
+  min-length-removed: "verdict: reported compatible; ChangedMinLength never flags a lower minimum on the response side"
+  min-length-zero-explicit: "reported as a change on both operations: ChangedMinLength compares with Objects.equals, so absent (null) differs from the default 0"
+  pattern-added: "verdict: incompatible on both operations; SCHEMA_PATTERN_CHANGED ignores direction and context"
+  pattern-changed: "verdict: incompatible on both operations; the new pattern is a strict superset, so the request side is compatible"
+  pattern-removed: "verdict: incompatible on both operations; SCHEMA_PATTERN_CHANGED ignores direction and context"

@@ -1,0 +1,25 @@
+covers: [OAuthFlows]
+title: OAuth Flows Object
+reference: OAS 3.0.3 section 4.7.34
+
+fields:
+  implicit:
+    standard-checks: [added, removed]
+  password:
+    standard-checks: [added, removed]
+  clientCredentials:
+    standard-checks: [added, removed]
+  authorizationCode:
+    standard-checks: [added, removed]
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+known-failures:
+  authorization-code-added: "not detected: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+  authorization-code-removed: "not detected: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+  client-credentials-added: "not detected: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+  client-credentials-removed: "not detected: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+  implicit-added: "not detected: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+  implicit-removed: "not detected: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+  password-added: "not detected: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+  password-removed: "not detected: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"

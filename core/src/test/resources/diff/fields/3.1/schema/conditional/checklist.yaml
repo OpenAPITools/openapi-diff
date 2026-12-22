@@ -1,0 +1,39 @@
+title: Schema Object (conditional applicators and dependencies)
+reference: "OAS 3.1.0 section 4.8.24; JSON Schema Core 2020-12 sections 10.2.2.1-10.2.2.4, Validation 2020-12 section 6.5.4"
+
+fields:
+  if:
+    standard-checks: [added, removed]
+    extra-checks:
+      changed: the condition of if/then changed from cat to dog
+      alone-added: if added without then or else must report no change
+  then:
+    standard-checks: [added, removed]
+    extra-checks:
+      alone-added: then added without if must report no change
+  else:
+    standard-checks: [added, removed]
+  dependentRequired:
+    standard-checks: [added, removed, entry-added, entry-removed]
+    extra-checks:
+      item-added: a property added to an existing dependentRequired entry
+  dependentSchemas:
+    standard-checks: [added, removed, entry-added, entry-removed]
+
+known-failures:
+  dependent-required-entry-added: "not detected: dependentRequired is not compared"
+  dependent-required-entry-removed: "not detected: dependentRequired is not compared"
+  dependent-required-item-added: "not detected: dependentRequired is not compared"
+  dependent-schemas-entry-added: "not detected: dependentSchemas is not compared"
+  dependent-schemas-entry-removed: "not detected: dependentSchemas is not compared"
+  else-added: "not detected: if, then and else are not compared"
+  else-removed: "not detected: if, then and else are not compared"
+  if-added: "not detected: if, then and else are not compared"
+  if-changed: "not detected: if, then and else are not compared"
+  if-removed: "not detected: if, then and else are not compared"
+  then-added: "not detected: if, then and else are not compared"
+  then-removed: "not detected: if, then and else are not compared"
+  dependent-required-added: "not detected: dependentRequired is not compared"
+  dependent-required-removed: "not detected: dependentRequired is not compared"
+  dependent-schemas-added: "not detected: dependentSchemas is not compared"
+  dependent-schemas-removed: "not detected: dependentSchemas is not compared"

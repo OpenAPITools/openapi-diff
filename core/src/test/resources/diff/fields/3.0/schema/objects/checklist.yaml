@@ -1,0 +1,42 @@
+covers: [Schema]
+title: Schema Object (object keywords)
+reference: OAS 3.0.3 section 4.7.24
+
+fields:
+  properties:
+    standard-checks: [added, removed, entry-added, entry-removed]
+    extra-checks:
+      nested-entry-added: a property of a nested object property is added
+      reordered: properties reordered, must report no change
+  required:
+    standard-checks: [added, removed, item-added, item-removed]
+    extra-checks:
+      reordered: required list reordered, must report no change
+  additionalProperties:
+    standard-checks: [added, removed]
+    extra-checks:
+      false-set: "additionalProperties: false added (boolean form)"
+      false-unset: "additionalProperties: false removed (boolean form)"
+      true-explicit: "additionalProperties: true written explicitly, must report no change"
+      type-changed: the additionalProperties schema changes type
+      false-to-schema: additionalProperties false replaced by a schema
+  maxProperties:
+    standard-checks: [added, removed, increased, decreased]
+  minProperties:
+    standard-checks: [added, removed, increased, decreased]
+    extra-checks:
+      zero-explicit: "minProperties: 0 written explicitly, must report no change"
+
+known-failures:
+  additional-properties-false-set: "not detected: additionalProperties in boolean form is not compared"
+  additional-properties-false-to-schema: "verdict: reported incompatible on both operations (GET via SCHEMA_TYPE_CHANGED, POST by no rule); the request now accepts more"
+  additional-properties-false-unset: "not detected: additionalProperties in boolean form is not compared"
+  max-properties-added: "verdict: reported incompatible on both operations via SCHEMA_MAX_PROPERTIES_CHANGED, which ignores the side; the response is compatible"
+  max-properties-decreased: "verdict: reported incompatible on both operations via SCHEMA_MAX_PROPERTIES_CHANGED, which ignores the side; the response is compatible"
+  max-properties-increased: "verdict: reported compatible on both operations; the response may now return more properties"
+  max-properties-removed: "verdict: reported compatible on both operations; the response may now return more properties"
+  min-properties-added: "verdict: reported incompatible on both operations via SCHEMA_MIN_PROPERTIES_CHANGED, which ignores the side; the response is compatible"
+  min-properties-decreased: "verdict: reported compatible on both operations; the response may now return fewer properties"
+  min-properties-increased: "verdict: reported incompatible on both operations via SCHEMA_MIN_PROPERTIES_CHANGED, which ignores the side; the response is compatible"
+  min-properties-removed: "verdict: reported compatible on both operations; the response may now return fewer properties"
+  min-properties-zero-explicit: "reports a change on both operations; minProperties: 0 is not treated as the default"

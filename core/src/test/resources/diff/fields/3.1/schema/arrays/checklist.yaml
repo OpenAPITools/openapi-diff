@@ -1,0 +1,61 @@
+title: Schema Object (array keywords new in OAS 3.1)
+reference: OAS 3.1.0 section 4.8.24 / JSON Schema 2020-12 core 10.3.1, 11.2 and validation 6.4.4, 6.4.5
+
+fields:
+  prefixItems:
+    standard-checks: [added, removed, item-added, item-removed]
+    extra-checks:
+      item-changed: one tuple position changes type
+      reordered: tuple positions swapped (prefixItems is ordered, so this is a change)
+      redundant-added: prefixItems equal to items added, must report no change
+  contains:
+    standard-checks: [added, removed]
+    extra-checks:
+      changed: the contains schema changes
+  maxContains:
+    standard-checks: [added, removed, increased, decreased]
+  minContains:
+    standard-checks: [added, removed, increased, decreased]
+    extra-checks:
+      one-explicit: "minContains: 1 written explicitly, must report no change"
+      zero-added: "minContains: 0 added (contains always passes)"
+  unevaluatedItems:
+    standard-checks: [added, removed]
+    extra-checks:
+      false-set: "unevaluatedItems: false added (boolean form)"
+      false-unset: "unevaluatedItems: false removed (boolean form)"
+      false-redundant: "unevaluatedItems: false next to items, must report no change"
+
+checks:
+  items-after-prefix-items-added: items next to prefixItems added (constrains only the elements after the tuple)
+  items-after-prefix-items-removed: items next to prefixItems removed
+  items-false-added: "items: false added after prefixItems (closes the tuple)"
+  items-false-removed: "items: false removed after prefixItems (opens the tuple)"
+
+known-failures:
+  contains-added: "not detected: contains is not compared"
+  contains-changed: "not detected: contains is not compared"
+  contains-removed: "not detected: contains is not compared"
+  items-after-prefix-items-added: "not detected: items next to prefixItems is not compared"
+  items-after-prefix-items-removed: "not detected: items next to prefixItems is not compared"
+  items-false-added: "not detected: items: false is not compared"
+  items-false-removed: "not detected: items: false is not compared"
+  max-contains-added: "not detected: maxContains is not compared"
+  max-contains-decreased: "not detected: maxContains is not compared"
+  max-contains-increased: "not detected: maxContains is not compared"
+  max-contains-removed: "not detected: maxContains is not compared"
+  min-contains-added: "not detected: minContains is not compared"
+  min-contains-decreased: "not detected: minContains is not compared"
+  min-contains-increased: "not detected: minContains is not compared"
+  min-contains-removed: "not detected: minContains is not compared"
+  min-contains-zero-added: "not detected: minContains is not compared"
+  prefix-items-item-added: "not detected: prefixItems is not compared"
+  prefix-items-item-changed: "not detected: prefixItems is not compared"
+  prefix-items-item-removed: "not detected: prefixItems is not compared"
+  prefix-items-reordered: "not detected: prefixItems is not compared"
+  unevaluated-items-added: "not detected: unevaluatedItems is not compared"
+  unevaluated-items-false-set: "not detected: unevaluatedItems is not compared"
+  unevaluated-items-false-unset: "not detected: unevaluatedItems is not compared"
+  unevaluated-items-removed: "not detected: unevaluatedItems is not compared"
+  prefix-items-added: "not detected: prefixItems is not compared"
+  prefix-items-removed: "not detected: prefixItems is not compared"

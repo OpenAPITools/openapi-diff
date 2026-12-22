@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: compatible
+result: compatible
+note: "the url gains a {version} variable (default v1); the url and the variable are one edit. root servers are the servers of every operation that does not override them. the url template accepts more values; the default url is unchanged"

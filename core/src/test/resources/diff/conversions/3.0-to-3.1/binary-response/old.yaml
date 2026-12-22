@@ -1,0 +1,22 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets/{petId}/photo:
+    get:
+      operationId: downloadPhoto
+      parameters:
+        - name: petId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: the photo
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary

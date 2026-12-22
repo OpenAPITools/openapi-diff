@@ -1,0 +1,44 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pet"
+              examples:
+                rex:
+                  $ref: "#/components/examples/Rex"
+    post:
+      operationId: createPet
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Pet"
+            examples:
+              rex:
+                $ref: "#/components/examples/Rex"
+      responses:
+        "204":
+          description: created
+components:
+  schemas:
+    Pet:
+      type: object
+      properties:
+        name:
+          type: string
+        tag:
+          type: string
+  examples:
+    Rex:
+      summary: a dog
+      externalValue: https://example.com/examples/max.json

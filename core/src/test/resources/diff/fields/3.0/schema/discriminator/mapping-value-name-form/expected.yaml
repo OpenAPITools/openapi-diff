@@ -1,0 +1,2 @@
+changed: false
+note: "a mapping value may be a schema name instead of a reference; same target"

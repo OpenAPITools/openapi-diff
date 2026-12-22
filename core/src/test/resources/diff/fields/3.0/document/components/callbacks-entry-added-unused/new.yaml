@@ -1,0 +1,25 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      responses:
+        "200":
+          description: OK
+components:
+  callbacks:
+    OnEvent:
+      "{$request.query.callbackUrl}":
+        post:
+          responses:
+            "200":
+              description: OK
+    OnOther:
+      "{$request.query.otherUrl}":
+        post:
+          responses:
+            "200":
+              description: OK

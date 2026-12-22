@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: incompatible
+  POST /pets: compatible
+result: incompatible
+note: "^[A-Za-z]+$ accepts a strict superset of ^[a-z]+$"

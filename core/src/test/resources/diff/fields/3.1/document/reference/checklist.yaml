@@ -1,0 +1,21 @@
+title: Reference Object summary and description (new in 3.1)
+reference: OAS 3.1.0 section 4.8.23
+
+fields:
+  summary:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      on-parameter-no-effect: "a summary added next to a parameter $ref; Parameter has no summary, so it has no effect: must report no change"
+  description:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      on-response-changed: "the description next to a response $ref changes"
+      on-request-body-changed: "the description next to a request body $ref changes"
+      same-as-target: "a description added next to a $ref that equals the referenced description: must report no change"
+
+known-failures:
+  description-added: "not detected: the description next to the $ref is dropped, and the tool compares only the referenced component, which is unchanged"
+  description-changed: "not detected: the description next to the $ref is dropped, and the tool compares only the referenced component, which is unchanged"
+  description-on-request-body-changed: "not detected: the description next to the $ref is dropped, and the tool compares only the referenced component, which is unchanged"
+  description-on-response-changed: "not detected: the description next to the $ref is dropped, and the tool compares only the referenced component, which is unchanged"
+  description-removed: "not detected: the description next to the $ref is dropped, and the tool compares only the referenced component, which is unchanged"

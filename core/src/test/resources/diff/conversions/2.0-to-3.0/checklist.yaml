@@ -1,0 +1,84 @@
+title: Swagger 2.0 spellings and their OpenAPI 3.0 equivalents
+reference: Swagger 2.0 specification
+
+checks:
+  base-path-only: basePath without host is a relative server url
+  body-parameter: "an in: body parameter is requestBody (its name has no counterpart)"
+  body-parameter-required-description: required and description of a body parameter are requestBody required and description
+  collection-format-absent: a query array without collectionFormat (csv default) is style form, explode false
+  collection-format-csv: query collectionFormat csv is style form, explode false
+  collection-format-csv-header: header collectionFormat csv is style simple, explode false
+  collection-format-csv-path: path collectionFormat csv is style simple, explode false
+  collection-format-multi: query collectionFormat multi is style form, explode true
+  collection-format-pipes: query collectionFormat pipes is style pipeDelimited, explode false
+  collection-format-ssv: query collectionFormat ssv is style spaceDelimited, explode false
+  consumes-absent: "a body without any consumes is the media type range */*"
+  consumes-global: global consumes gives the request body media types
+  consumes-multiple: each consumes entry is one request body media type with the same schema
+  consumes-operation-overrides-global: operation consumes replaces global consumes
+  definitions: definitions are components/schemas
+  discriminator: "discriminator: <name> is discriminator.propertyName"
+  form-data-array-csv: a formData array without collectionFormat (csv) is encoding style form, explode false
+  form-data-array-multi: a formData array with collectionFormat multi is encoding style form, explode true (the default)
+  form-data-description: the description of a formData parameter is the description of its property
+  form-data-multipart: "formData parameters with multipart consumes are one object schema; a required parameter makes the body and the property required"
+  form-data-type-file: a formData parameter of type file is a binary string property
+  form-data-urlencoded: "formData parameters with urlencoded consumes are one object schema; a required parameter makes the body and the property required"
+  host-base-path-schemes: "host, basePath and schemes are servers[].url"
+  host-without-schemes: host without schemes (scheme of the document) is a scheme-relative server url
+  operation-schemes: operation schemes are operation servers built from host and basePath
+  parameter-allow-empty-value: allowEmptyValue stays on the parameter
+  parameter-array-items: items and array constraints of a non-body parameter move under schema
+  parameter-constraints: default, enum and numeric/string constraints of a non-body parameter move under schema
+  parameter-header: "a header parameter keeps in: header, its type moves under schema"
+  parameter-path: "a path parameter keeps required: true, its type moves under schema"
+  parameter-type-format: type and format of a non-body parameter move under schema
+  parameters-global: "#/parameters entries are components/parameters"
+  parameters-global-body: "a #/parameters body entry is components/requestBodies"
+  parameters-path-item: path item parameters stay on the path item, their type moves under schema
+  plain-document: info, tags and externalDocs are written the same
+  plain-operations: operations and bodiless responses are written the same
+  plain-schema-arrays: array keywords are written the same
+  plain-schema-composition: "allOf and $ref between definitions are written the same (2.0 has no oneOf, anyOf or not)"
+  plain-schema-numbers: numeric keywords are written the same
+  plain-schema-objects: object keywords are written the same
+  plain-schema-strings: string keywords are written the same
+  plain-security-requirements: "security requirements (AND, OR, empty, opt-out) are written the same; only the scheme definitions move"
+  produces-absent: "a response schema without any produces is the media type range */*"
+  produces-global: global produces gives the response media types
+  produces-multiple: each produces entry is one response media type with the same schema
+  produces-operation-overrides-global: operation produces replaces global produces
+  response-examples: response examples per mime type are the example of that media type
+  response-header-array: an array response header (csv) is style simple
+  response-headers: response header type and format move under schema
+  response-type-file: a response schema of type file is a binary string
+  responses-global: "#/responses entries are components/responses"
+  schemes-multiple: several schemes are one server per scheme
+  security-api-key: apiKey moves to components/securitySchemes unchanged
+  security-basic: "type: basic is type: http, scheme: basic"
+  security-oauth2-access-code: "flow: accessCode is flows.authorizationCode"
+  security-oauth2-application: "flow: application is flows.clientCredentials"
+  security-oauth2-implicit: "flow: implicit is flows.implicit"
+  security-oauth2-password: "flow: password is flows.password"
+  x-nullable: "x-nullable: true (vendor extension, mapped by the swagger-parser converter) is nullable: true"
+
+known-failures:
+  collection-format-absent: "reported changed on GET /pets: the 2.0 converter leaves parameter required unset where the 3.0 parser writes required: false, and the tool treats null and false as different"
+  collection-format-csv: "reported changed on GET /pets: the 2.0 converter leaves parameter required unset where the 3.0 parser writes required: false, and the tool treats null and false as different"
+  collection-format-csv-header: "reported changed on GET /pets (header): the 2.0 converter leaves parameter required unset where the 3.0 parser writes required: false, and the tool treats null and false as different"
+  collection-format-multi: "reported changed on GET /pets: the 2.0 converter leaves parameter required unset where the 3.0 parser writes required: false, and the tool treats null and false as different"
+  collection-format-pipes: "reported changed on GET /pets: the converter leaves required and explode unset (explode default for pipeDelimited is false), the 3.0 parser writes required: false; null is compared as different from the default"
+  collection-format-ssv: "reported changed on GET /pets: the converter leaves required and explode unset (explode default for spaceDelimited is false), the 3.0 parser writes required: false; null is compared as different from the default"
+  form-data-urlencoded: "reported changed on POST /pets: the 2.0 converter adds format: int32 to an integer formData parameter that has no format"
+  parameter-allow-empty-value: "not detected as equal: the 3.0 parser fills in parameter defaults (required: false, style form, explode true) while the 2.0 converter leaves them unset, and the tool compares the raw values"
+  parameter-array-items: "reported changed on GET /pets: the 2.0 converter leaves parameter required unset where the 3.0 parser writes required: false, and the tool treats null and false as different"
+  parameter-constraints: "not detected as equal: the 3.0 parser fills in parameter defaults (required: false, style form, explode true) while the 2.0 converter leaves them unset, and the tool compares the raw values; also multipleOf 5.0 (converter) vs 5 is compared scale-sensitively"
+  parameter-header: "not detected as equal: the 3.0 parser fills in style simple and explode false for the header parameter, the 2.0 converter leaves them unset, and the tool compares the raw values"
+  parameter-path: "not detected as equal: the 3.0 parser fills in style simple and explode false for the path parameter, the 2.0 converter leaves them unset, and the tool compares the raw values"
+  parameter-type-format: "not detected as equal: the 3.0 parser fills in parameter defaults (required: false, style form, explode true) while the 2.0 converter leaves them unset, and the tool compares the raw values"
+  parameters-global: "not detected as equal: the 3.0 parser fills in parameter defaults (required: false, style form, explode true) while the 2.0 converter leaves them unset, and the tool compares the raw values"
+  parameters-path-item: "not detected as equal: the 3.0 parser fills in style simple and explode false for the path parameter, the 2.0 converter leaves them unset, and the tool compares the raw values"
+  plain-schema-objects: "reported changed on GET /pets: the 2.0 converter drops minProperties and maxProperties"
+  response-examples: "reported changed on GET /pets: the converted example is a Map, the parsed 3.0 example a JsonNode, and ChangedExample compares them with equals"
+  response-header-array: "reported changed on GET /pets: the 2.0 converter leaves style and explode of the csv header unset (defaults simple/false), the 3.0 file states them; the tool compares the raw values"
+  response-headers: "reported changed on GET /pets: the 3.0 parser fills in style simple and explode false on the response header, the 2.0 converter leaves them unset, and the tool compares the raw values"

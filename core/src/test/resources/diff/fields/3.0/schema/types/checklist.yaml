@@ -1,0 +1,82 @@
+covers: [Schema]
+title: Schema Object
+reference: OAS 3.0.3 section 4.7.24 (type and annotation keywords)
+
+fields:
+  title:
+    standard-checks: [added, removed, changed]
+  enum:
+    standard-checks: [added, removed, item-added, item-removed]
+    extra-checks:
+      reordered: same enum values in another order must report no change
+  type:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      widened-integer-to-number: type integer replaced by number
+      narrowed-number-to-integer: type number replaced by integer
+  description:
+    standard-checks: [added, removed, changed]
+  format:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      widened-int32-to-int64: format int32 replaced by int64
+      narrowed-int64-to-int32: format int64 replaced by int32
+  default:
+    standard-checks: [added, removed, changed]
+  nullable:
+    standard-checks: [set, unset]
+    extra-checks:
+      false-explicit: "nullable: false written explicitly must report no change"
+  readOnly:
+    standard-checks: [set, unset]
+    extra-checks:
+      false-explicit: "readOnly: false written explicitly must report no change"
+      set-required: "readOnly set on a required property"
+      unset-required: "readOnly removed from a required property"
+  writeOnly:
+    standard-checks: [set, unset]
+    extra-checks:
+      set-required: "writeOnly set on a required property"
+      unset-required: "writeOnly removed from a required property"
+  externalDocs:
+    standard-checks: [added, removed]
+  example:
+    standard-checks: [added, removed, changed]
+  deprecated:
+    standard-checks: [set, unset]
+    extra-checks:
+      false-explicit: "deprecated: false written explicitly must report no change"
+  "^x-":
+    covered-by: locations/3.0/extensions
+
+known-failures:
+  default-changed: "verdict: reported compatible on both operations; default changes are never classified as breaking and no rule covers them"
+  default-removed: "verdict: reported compatible on both operations; default changes are never classified as breaking and no rule covers them"
+  deprecated-false-explicit: "reported as a change on both operations: SchemaDiffResult compares deprecated with Objects.equals, so absent (null) differs from false"
+  deprecated-set: "verdict: reported compatible on both operations instead of metadata"
+  deprecated-unset: "verdict: reported compatible on both operations instead of metadata"
+  description-added: "verdict: reported compatible on both operations instead of metadata (schema description)"
+  description-changed: "verdict: reported compatible on both operations instead of metadata (schema description)"
+  enum-added: "verdict: direction inverted; ChangedEnum treats a new enum as values added, so GET is incompatible (RESPONSE_ENUM_INCREASED) and POST compatible"
+  enum-removed: "verdict: direction inverted; ChangedEnum treats a dropped enum as values removed, so POST is incompatible (REQUEST_ENUM_DECREASED) and GET compatible"
+  example-added: "verdict: reported compatible on both operations instead of metadata"
+  example-changed: "verdict: reported compatible on both operations instead of metadata"
+  example-removed: "verdict: reported compatible on both operations instead of metadata"
+  external-docs-added: "not detected: Schema externalDocs is not compared"
+  external-docs-removed: "not detected: Schema externalDocs is not compared"
+  format-added: "verdict: incompatible on both operations; any format change is treated as a type change regardless of direction"
+  format-narrowed-int64-to-int32: "verdict: incompatible on both operations; any format change is treated as a type change regardless of direction"
+  format-removed: "verdict: incompatible on both operations; any format change is treated as a type change regardless of direction"
+  format-widened-int32-to-int64: "verdict: incompatible on both operations; any format change is treated as a type change regardless of direction"
+  nullable-set: "verdict: reported compatible on both operations; ChangedNullable is always compatible and no rule covers nullable"
+  nullable-unset: "verdict: reported compatible on both operations; ChangedNullable is always compatible and no rule covers nullable"
+  title-changed: "not detected: changeTitle is computed but ignored by ChangedSchema.calculateCoreChanged"
+  type-added: "verdict: incompatible on both operations; SCHEMA_TYPE_CHANGED ignores the direction of the change"
+  type-narrowed-number-to-integer: "verdict: incompatible on both operations; SCHEMA_TYPE_CHANGED ignores the direction of the change"
+  type-removed: "verdict: incompatible on both operations; SCHEMA_TYPE_CHANGED ignores the direction of the change"
+  type-widened-integer-to-number: "verdict: incompatible on both operations; SCHEMA_TYPE_CHANGED ignores the direction of the change"
+  write-only-set: "verdict: GET reported incompatible via RESPONSE_WRITEONLY_INCREASED; the property is optional, so no longer returning it removes nothing the client was guaranteed"
+  description-removed: "verdict: reported compatible; a description is documentation only (metadata)"
+  title-added: "not detected: changeTitle is computed but ignored by ChangedSchema.calculateCoreChanged"
+  title-removed: "not detected: changeTitle is computed but ignored by ChangedSchema.calculateCoreChanged"
+  write-only-unset-required: "verdict: GET reported incompatible; a response that now contains one more property is compatible, as for any added property"

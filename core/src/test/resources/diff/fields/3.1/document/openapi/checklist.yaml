@@ -1,0 +1,28 @@
+title: OpenAPI Object (fields new or newly optional in 3.1)
+reference: OAS 3.1.0 section 4.8.1
+
+fields:
+  jsonSchemaDialect:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      default-written-no-change: "jsonSchemaDialect set to the OAS base dialect, which is the default: no change"
+  paths:
+    standard-checks: [added, removed]
+    extra-checks:
+      empty-omitted-no-change: "paths: {} omitted in a document with only components: no change"
+      empty-omitted-webhooks-only-no-change: "paths: {} omitted in a document with only webhooks: no change"
+      added-to-webhooks-only: a document with only webhooks gains paths with GET /pets
+      removed-leaving-webhooks-only: paths with GET /pets removed, leaving a document with only webhooks
+  webhooks:
+    standard-checks: [added, removed, entry-added, entry-removed]
+
+not-applicable:
+  webhooks-entry-added: webhook entries belong to the webhooks area
+  webhooks-entry-removed: webhook entries belong to the webhooks area
+
+known-failures:
+  json-schema-dialect-added: "not detected: jsonSchemaDialect is not compared, so no operation is reported"
+  json-schema-dialect-changed: "not detected: jsonSchemaDialect is not compared, so no operation is reported"
+  json-schema-dialect-removed: "not detected: jsonSchemaDialect is not compared, so no operation is reported"
+  webhooks-added: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+  webhooks-removed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"

@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: incompatible
+result: incompatible
+note: "the requirement now demands a scheme (the X-Token header) clients do not send"

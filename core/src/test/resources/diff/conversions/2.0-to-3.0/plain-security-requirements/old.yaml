@@ -1,0 +1,30 @@
+swagger: "2.0"
+info:
+  title: pets
+  version: "1"
+security:
+  - apiKey: []
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      security:
+        - apiKey: []
+          basic: []
+        - {}
+      responses:
+        "200":
+          description: OK
+    delete:
+      operationId: deletePets
+      security: []
+      responses:
+        "204":
+          description: deleted
+securityDefinitions:
+  apiKey:
+    type: apiKey
+    name: X-API-Key
+    in: header
+  basic:
+    type: basic
