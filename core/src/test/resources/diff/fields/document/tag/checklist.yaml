@@ -1,0 +1,25 @@
+covers: [tag]
+title: Tag Object
+reference: OAS 3.1.0 section 4.8.22
+
+fields:
+  name:
+    standard-checks: [added, removed, changed]
+  description:
+    standard-checks: [added, removed, changed]
+  externalDocs:
+    standard-checks: [added, removed]
+  "^x-":
+    covered-by: locations/extensions
+
+not-applicable:
+  name-added: name is REQUIRED
+  name-removed: name is REQUIRED
+
+known-failures:
+  description-added: "not detected: root tags are not compared"
+  description-changed: "not detected: root tags are not compared"
+  description-removed: "not detected: root tags are not compared"
+  external-docs-added: "not detected: root tags are not compared"
+  external-docs-removed: "not detected: root tags are not compared"
+  name-changed: "not detected: root tags are not compared"

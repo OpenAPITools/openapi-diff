@@ -38,6 +38,8 @@ final class DiffSuite {
   static final String NEW_FILE = "new.yaml";
   static final String EXPECTED_FILE = "expected.yaml";
 
+  private static final List<String> CASE_FILES = Arrays.asList(OLD_FILE, NEW_FILE, EXPECTED_FILE);
+
   /** The standard checks of a field: its list must be exactly one of these. */
   static final List<List<String>> STANDARD_CHECKS =
       Collections.unmodifiableList(
@@ -92,10 +94,13 @@ final class DiffSuite {
     }
   }
 
-  /** One object per area, one edit per case: {@code fields/<version>/<group>/<area>/<case>}. */
+  /** The version all field and location cases are written in. */
+  static final String VERSION = "3.1";
+
+  /** One object per area, one edit per case: {@code fields/<group>/<area>/<case>}. */
   static final String FIELDS = "fields";
 
-  /** One edit at every place a thing can appear: {@code locations/<version>/<area>/<case>}. */
+  /** One edit at every place a thing can appear: {@code locations/<area>/<case>}. */
   static final String LOCATIONS = "locations";
 
   /** Folder for conversion cases: {@code conversions/<old>-to-<new>/<case>}. */
@@ -109,14 +114,10 @@ final class DiffSuite {
 
   static List<Area> areas() {
     List<Path> dirs = new ArrayList<>();
-    for (Path version : directories(root().resolve(FIELDS))) {
-      for (Path group : directories(version)) {
-        dirs.addAll(directories(group));
-      }
+    for (Path group : directories(root().resolve(FIELDS))) {
+      dirs.addAll(directories(group));
     }
-    for (Path version : directories(root().resolve(LOCATIONS))) {
-      dirs.addAll(directories(version));
-    }
+    dirs.addAll(directories(root().resolve(LOCATIONS)));
     dirs.addAll(directories(root().resolve(CONVERSIONS)));
     return dirs.stream().map(DiffSuite::loadArea).collect(Collectors.toList());
   }
@@ -232,13 +233,15 @@ final class DiffSuite {
 
   private static Case loadCase(Area area, Path dir) {
     Case testCase = new Case(area, dir);
-    for (String file : Arrays.asList(OLD_FILE, NEW_FILE, EXPECTED_FILE)) {
+    for (String file : CASE_FILES) {
       if (!Files.isRegularFile(dir.resolve(file))) {
         testCase.problems.add("missing " + file);
       }
     }
-    if (!directories(dir).isEmpty()) {
-      testCase.problems.add("case folders must not contain sub-folders");
+    for (String file : children(dir)) {
+      if (!CASE_FILES.contains(file)) {
+        testCase.problems.add("unexpected " + file + ": a case is only " + CASE_FILES);
+      }
     }
     if (!testCase.problems.isEmpty()) {
       return testCase;
@@ -262,8 +265,8 @@ final class DiffSuite {
     testCase.changed = expected.path("changed").asBoolean();
     loadOperations(testCase, expected.path("operations"));
     loadVerdict(testCase, expected);
-    testCase.added = stringSet(expected.path("added"));
-    testCase.removed = stringSet(expected.path("removed"));
+    testCase.added = stringSet(testCase, expected.path("added"), "added");
+    testCase.removed = stringSet(testCase, expected.path("removed"), "removed");
     return testCase;
   }
 
@@ -278,7 +281,7 @@ final class DiffSuite {
                     entry.getKey(), verdict(testCase, entry.getValue().asText(), entry.getKey()));
               });
     } else {
-      testCase.operations = stringSet(node);
+      testCase.operations = stringSet(testCase, node, "operations");
     }
   }
 
@@ -342,10 +345,12 @@ final class DiffSuite {
     return result;
   }
 
-  private static Set<String> stringSet(JsonNode node) {
+  private static Set<String> stringSet(Case testCase, JsonNode node, String key) {
     Set<String> result = new TreeSet<>();
-    if (node != null && node.isArray()) {
+    if (node.isArray()) {
       node.forEach(item -> result.add(item.asText()));
+    } else if (!node.isMissingNode()) {
+      testCase.problems.add(EXPECTED_FILE + ": '" + key + "' must be a list");
     }
     return result;
   }
@@ -355,6 +360,17 @@ final class DiffSuite {
       return YAML.readTree(file.toFile());
     } catch (IOException e) {
       throw new IllegalStateException("Cannot read " + file + ": " + e.getMessage(), e);
+    }
+  }
+
+  private static List<String> children(Path dir) {
+    try (Stream<Path> children = Files.list(dir)) {
+      return children
+          .map(child -> child.getFileName().toString())
+          .sorted()
+          .collect(Collectors.toList());
+    } catch (IOException e) {
+      throw new IllegalStateException(e);
     }
   }
 
@@ -381,15 +397,12 @@ final class DiffSuite {
     final Map<String, Case> cases = new TreeMap<>();
     final List<String> problems = new ArrayList<>();
 
-    /** The definitions of the official schema this area covers; empty when it covers none. */
+    /** The objects this area covers, named as in the official schema; empty when it covers none. */
     final List<String> covers = new ArrayList<>();
     /** Field name, as the schema writes it, to what the checklist says about it. */
     final Map<String, Field> fieldChecks = new LinkedHashMap<>();
     /** The rows that come from standard checks; only these can be not applicable. */
     final Set<String> standardRows = new TreeSet<>();
-    /** The specification version of a field or location area; null for a conversion area. */
-    final String version;
-
     /** A conversion area holds one API in two versions; every case expects no change. */
     final boolean conversion;
     /** A field area covers one specification object and sits in a group. */
@@ -409,15 +422,12 @@ final class DiffSuite {
         String[] versions = folder.split("-to-");
         this.oldFirstLine = firstLine(versions[0]);
         this.newFirstLine = firstLine(versions.length > 1 ? versions[1] : versions[0]);
-        this.version = null;
         if (versions.length != 2) {
           problems.add("conversion areas are named <old version>-to-<new version>");
         }
       } else {
-        Path versionDir = fields ? dir.getParent().getParent() : dir.getParent();
-        this.version = versionDir.getFileName().toString();
-        this.oldFirstLine = firstLine(version);
-        this.newFirstLine = firstLine(version);
+        this.oldFirstLine = firstLine(VERSION);
+        this.newFirstLine = firstLine(VERSION);
       }
     }
   }

@@ -22,13 +22,6 @@ import org.openapitools.openapidiff.core.diff.DiffSuite.Area;
 /** Keeps the checklists, the case folders and the official schema in step. */
 class DiffMetaTest {
 
-  private static Set<String> listFile(String name) throws IOException {
-    return Files.readAllLines(DiffSuite.root().resolve(name), StandardCharsets.UTF_8).stream()
-        .map(String::trim)
-        .filter(line -> !line.isEmpty() && !line.startsWith("#"))
-        .collect(Collectors.toCollection(TreeSet::new));
-  }
-
   @Test
   void theSuiteHoldsOnlyFieldsLocationsAndConversions() throws IOException {
     List<String> folders;
@@ -107,135 +100,100 @@ class DiffMetaTest {
     assertThat(stray).isEmpty();
   }
 
-  // ---- checks against the official OpenAPI schema, for versions that have one bundled ----
+  // ---- checks against the official OpenAPI 3.1 schema ----
 
-  /** Definitions that describe no object of their own: wrappers and either-or helpers. */
-  private static final Set<String> HELPER_DEFINITIONS =
-      new TreeSet<>(
-          Arrays.asList(
-              "ExampleXORExamples",
-              "ParameterLocation",
-              "Reference",
-              "SchemaXORContent",
-              "SecurityScheme"));
+  private static final OasSchema SCHEMA = OasSchema.load();
+
+  private static List<Area> fieldAreas() {
+    return DiffSuite.areas().stream().filter(area -> area.fields).collect(Collectors.toList());
+  }
 
   /** Shape of a field in the schema to the standard checks that fit it. */
   private static List<List<String>> fitting(String shape) {
+    List<String> list = Arrays.asList("added", "removed", "item-added", "item-removed");
+    List<String> value = Arrays.asList("added", "removed", "changed");
     switch (shape) {
       case "boolean":
         return Collections.singletonList(Arrays.asList("set", "unset"));
       case "array":
-        return Collections.singletonList(
-            Arrays.asList("added", "removed", "item-added", "item-removed"));
+        return Collections.singletonList(list);
       case "map":
         return Collections.singletonList(
             Arrays.asList("added", "removed", "entry-added", "entry-removed"));
       case "object":
         return Collections.singletonList(Arrays.asList("added", "removed"));
+      case "scalar or array":
+        return Arrays.asList(value, list);
       default:
-        return Arrays.asList(
-            Arrays.asList("added", "removed", "changed"),
-            Arrays.asList("added", "removed", "increased", "decreased"));
+        return Arrays.asList(value, Arrays.asList("added", "removed", "increased", "decreased"));
     }
-  }
-
-  /** Field areas of versions with a bundled schema, by version. */
-  private static Map<String, List<Area>> schemaCheckedAreas() {
-    Map<String, List<Area>> byVersion = new TreeMap<>();
-    for (Area area : DiffSuite.areas()) {
-      if (area.fields && OasSchema.forVersion(area.version) != null) {
-        byVersion.computeIfAbsent(area.version, version -> new ArrayList<>()).add(area);
-      }
-    }
-    return byVersion;
   }
 
   @Test
   void everyObjectOfTheSpecificationIsCoveredByAnArea() {
     List<String> problems = new ArrayList<>();
-    schemaCheckedAreas()
-        .forEach(
-            (version, areas) -> {
-              OasSchema schema = OasSchema.forVersion(version);
-              Set<String> uncovered = new TreeSet<>(schema.definitions());
-              uncovered.removeAll(HELPER_DEFINITIONS);
-              for (Area area : areas) {
-                if (area.covers.isEmpty()) {
-                  problems.add(area.name + ": 'covers' is required");
-                }
-                for (String definition : area.covers) {
-                  if (!schema.has(definition)) {
-                    problems.add(area.name + ": covers unknown definition " + definition);
-                  }
-                }
-                uncovered.removeAll(area.covers);
-              }
-              uncovered.forEach(d -> problems.add(version + ": no area covers " + d));
-            });
+    Set<String> uncovered = new TreeSet<>(SCHEMA.objects());
+    for (Area area : fieldAreas()) {
+      if (area.covers.isEmpty()) {
+        problems.add(area.name + ": 'covers' is required");
+      }
+      for (String object : area.covers) {
+        if (!SCHEMA.objects().contains(object)) {
+          problems.add(area.name + ": covers unknown object " + object);
+        }
+      }
+      uncovered.removeAll(area.covers);
+    }
+    uncovered.forEach(object -> problems.add("no area covers " + object));
     assertThat(problems).isEmpty();
   }
 
   @Test
   void everyFieldOfTheSpecificationIsInAChecklist() {
     List<String> missing = new ArrayList<>();
-    schemaCheckedAreas()
-        .forEach(
-            (version, areas) -> {
-              OasSchema schema = OasSchema.forVersion(version);
-              for (String definition : schema.definitions()) {
-                Set<String> expected = new TreeSet<>(schema.properties(definition).keySet());
-                expected.addAll(schema.patterns(definition));
-                List<String> covering = new ArrayList<>();
-                for (Area area : areas) {
-                  if (area.covers.contains(definition)) {
-                    covering.add(area.name);
-                    expected.removeAll(area.fieldChecks.keySet());
-                  }
-                }
-                if (!covering.isEmpty()) {
-                  expected.forEach(
-                      f -> missing.add(definition + "." + f + " is in none of " + covering));
-                }
-              }
-            });
+    for (String object : SCHEMA.objects()) {
+      Set<String> fields = new TreeSet<>(SCHEMA.fields(object).keySet());
+      fields.addAll(SCHEMA.patterns(object));
+      for (Area area : fieldAreas()) {
+        if (area.covers.contains(object)) {
+          fields.removeAll(area.fieldChecks.keySet());
+        }
+      }
+      fields.forEach(field -> missing.add(object + "." + field));
+    }
     assertThat(missing).as("fields the specification defines but no checklist lists").isEmpty();
   }
 
   @Test
   void everyChecklistFieldExistsInTheSpecificationAndItsChecksFitItsType() {
     List<String> problems = new ArrayList<>();
-    schemaCheckedAreas()
-        .forEach(
-            (version, areas) -> {
-              OasSchema schema = OasSchema.forVersion(version);
-              for (Area area : areas) {
-                Map<String, String> properties = new TreeMap<>();
-                Set<String> patterns = new TreeSet<>();
-                for (String definition : area.covers) {
-                  properties.putAll(schema.properties(definition));
-                  patterns.addAll(schema.patterns(definition));
-                }
-                for (DiffSuite.Field field : area.fieldChecks.values()) {
-                  String where = area.name + ": field '" + field.name + "'";
-                  if (patterns.contains(field.name) || "$ref".equals(field.name)) {
-                    continue;
-                  }
-                  String shape = properties.get(field.name);
-                  if (shape == null) {
-                    problems.add(where + " is not a field of " + area.covers);
-                  } else if (field.coveredBy == null && !fitting(shape).contains(field.standard)) {
-                    problems.add(
-                        where
-                            + " is a "
-                            + shape
-                            + ": standard-checks must be one of "
-                            + fitting(shape)
-                            + ", not "
-                            + field.standard);
-                  }
-                }
-              }
-            });
+    for (Area area : fieldAreas()) {
+      Map<String, String> shapes = new TreeMap<>();
+      Set<String> patterns = new TreeSet<>();
+      for (String object : area.covers) {
+        shapes.putAll(SCHEMA.fields(object));
+        patterns.addAll(SCHEMA.patterns(object));
+      }
+      for (DiffSuite.Field field : area.fieldChecks.values()) {
+        String where = area.name + ": field '" + field.name + "'";
+        if (patterns.contains(field.name) || "$ref".equals(field.name)) {
+          continue;
+        }
+        String shape = shapes.get(field.name);
+        if (shape == null) {
+          problems.add(where + " is not a field of " + area.covers);
+        } else if (field.coveredBy == null && !fitting(shape).contains(field.standard)) {
+          problems.add(
+              where
+                  + " is a "
+                  + shape
+                  + ": standard-checks must be one of "
+                  + fitting(shape)
+                  + ", not "
+                  + field.standard);
+        }
+      }
+    }
     assertThat(problems).isEmpty();
   }
 
@@ -257,8 +215,7 @@ class DiffMetaTest {
   }
 
   /**
-   * The path says which versions the files are in. Under {@code fields/<version>/} and {@code
-   * locations/<version>/} both files are in that version. Under {@code conversions/<old>-to-<new>/}
+   * Field and location cases are written in OpenAPI 3.1. Under {@code conversions/<old>-to-<new>/}
    * a case is one API written in two versions and expects no change.
    */
   @Test

@@ -1,0 +1,44 @@
+covers: [info]
+title: Info Object
+reference: OAS 3.1.0 section 4.8.2
+
+fields:
+  title:
+    standard-checks: [added, removed, changed]
+  description:
+    standard-checks: [added, removed, changed]
+  termsOfService:
+    standard-checks: [added, removed, changed]
+  contact:
+    standard-checks: [added, removed]
+  license:
+    standard-checks: [added, removed]
+  version:
+    standard-checks: [added, removed, changed]
+  summary:
+    standard-checks: [added, removed, changed]
+  "^x-":
+    covered-by: locations/extensions
+
+not-applicable:
+  version-added: required field
+  version-removed: required field
+  title-added: "title is REQUIRED, so it cannot be added or removed"
+  title-removed: "title is REQUIRED, so it cannot be added or removed"
+
+known-failures:
+  contact-added: "not detected: the Info Object is not compared"
+  contact-removed: "not detected: the Info Object is not compared"
+  description-added: "not detected: the Info Object is not compared"
+  description-changed: "not detected: the Info Object is not compared"
+  description-removed: "not detected: the Info Object is not compared"
+  license-added: "the parser rejects new.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"
+  license-removed: "the parser rejects old.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"
+  summary-added: "not detected: the Info Object is not compared"
+  summary-changed: "not detected: the Info Object is not compared"
+  summary-removed: "not detected: the Info Object is not compared"
+  terms-of-service-added: "not detected: the Info Object is not compared"
+  terms-of-service-changed: "not detected: the Info Object is not compared"
+  terms-of-service-removed: "not detected: the Info Object is not compared"
+  title-changed: "not detected: the Info Object is not compared"
+  version-changed: "not detected: the Info Object is not compared"

@@ -10,7 +10,7 @@ to do when you add or change something. A short summary is in the Testing sectio
 2. The cases follow the OpenAPI specification, not the code: every object, every field of it, and
    every standard kind of edit to that field has a case.
 3. Each group of cases has a **checklist** that names them all, and the build compares the
-   checklists with the official OpenAPI schema, so a forgotten object, field or check fails the
+   checklists with the official OpenAPI 3.1 schema, so a forgotten object, field or check fails the
    build.
 4. A case says what is **right**. When the tool disagrees, the case is listed as a **known
    failure**; the list of known failures is the list of gaps in the tool.
@@ -21,7 +21,7 @@ to do when you add or change something. A short summary is in the Testing sectio
 
 ```bash
 ./mvnw -pl core -Dtest='Diff*' test                                # everything, writes the report
-./mvnw -pl core -Dtest=DiffTest -Ddiff=fields/3.0/schema/ test     # only cases whose path contains this text
+./mvnw -pl core -Dtest=DiffTest -Ddiff=fields/schema/ test     # only cases whose path contains this text
 ```
 
 Each case prints one line while it runs:
@@ -71,11 +71,10 @@ case is a convention.
 ```
 core/src/test/resources/diff/
   fields/                       What does an edit to this field of this object mean?
-    3.0/<group>/<area>/         both documents are OpenAPI 3.0.3
-    3.1/<group>/<area>/         both documents are OpenAPI 3.1.0; only what exists only in 3.1
+    <group>/<area>/             both documents are OpenAPI 3.1
   locations/                    Is the same edit seen at every place the thing can occur?
-    3.0/schema/                 one type change at every place a schema can live
-    3.0/extensions/             an x- field at every object that allows one
+    schema/                     one type change at places a schema can live
+    extensions/                 an x- field at objects that allow one
   conversions/                  Is this the same API, written in two versions?
     2.0-to-3.0/                 Swagger 2.0 against OpenAPI 3.0.3
     3.0-to-3.1/                 OpenAPI 3.0.3 against OpenAPI 3.1.0
@@ -101,7 +100,8 @@ Things to know about this layout:
 - `header` is under `response` because request headers are parameters. `encoding` is under
   `request` because the specification applies it to request bodies. `media-type` and `example`
   are under `content` because both sides use them.
-- The folder decides the version of the documents. The build checks the first line of every
+- Field and location cases are written in OpenAPI 3.1; the name of a conversion folder says which
+  two versions it compares. The build checks the first line of every
   `old.yaml` and `new.yaml` against the folder it is in.
 - Nothing else may be in these folders.
 
@@ -110,7 +110,7 @@ Things to know about this layout:
 A case is a folder with exactly three files.
 
 ```
-fields/3.0/request/request-body/required-set/
+fields/request/request-body/required-set/
   old.yaml         a complete, valid document
   new.yaml         the same document with exactly one edit
   expected.yaml    what a correct tool reports
@@ -132,7 +132,7 @@ note: optional free text
 - The lists are compared exactly, so a change reported on the wrong operation fails the case.
 - Verdicts are `metadata`, `compatible`, `incompatible` or `unknown`.
 - `result` is the worst verdict of anything the change touches. It is required when `changed` is
-  `true`.
+  `true` (the build allows leaving it out only while no case of the area states one).
 - Verdicts are checked with the default configuration only. Which configuration property
   controls a verdict is not tested.
 - A case that expects no change is just `changed: false`.
@@ -177,7 +177,7 @@ operation, and `incompatible` overall.
 1. Start from the smallest document that contains the object:
 
    ```yaml
-   openapi: 3.0.3
+   openapi: 3.1.0
    info:
      title: pets
      version: "1"
@@ -190,7 +190,8 @@ operation, and `incompatible` overall.
              description: OK
    ```
 
-2. `new.yaml` is `old.yaml` with **one** edit. Nothing else may differ, not even formatting.
+2. `new.yaml` is `old.yaml` with **one** edit. Nothing else may differ, not even formatting. The
+   build cannot check this, so look at it in review.
 3. The edit must change the meaning of the document. Writing a default value explicitly is not
    an edit; it can be an extra check that expects no change.
 4. Something used on both the request and the response side (a schema, for example) is tested on
@@ -201,7 +202,7 @@ operation, and `incompatible` overall.
 
 ## The three kinds of case
 
-**Field cases** (`fields/`) are the bulk. Both documents are in the same version and differ by
+**Field cases** (`fields/`) are the bulk. Both documents are OpenAPI 3.1 and differ by
 one edit to one field. Everything above describes them.
 
 **Location cases** (`locations/`) repeat one fixed edit at every place something can occur, to
@@ -213,9 +214,20 @@ in two versions of the specification, and `expected.yaml` is always `changed: fa
 one case per thing that is spelled or structured differently between the two versions. If a
 version cannot express something, there is no case for it.
 
-Why this covers every version: the tool converts documents to one form and then compares. If the
-conversion is right (conversion cases) and the comparison is right (field cases), the result is
-right for any pair of versions.
+### Why there are no field cases for 2.0 and 3.0
+
+The plan for 3.x ([#942](https://github.com/OpenAPITools/openapi-diff/discussions/942)) is to
+convert every document to 3.1 and then compare. Older versions are then covered in two steps:
+
+1. a conversion case shows that `nullable: true` in 3.0 means `type: [string, "null"]` in 3.1;
+2. a field case shows that adding `"null"` to `type` in 3.1 is seen, with the right verdict.
+
+Together they show that a `nullable` change between two 3.0 documents is seen. For this to hold,
+everything an older version writes differently needs a conversion case.
+
+**The conversion to 3.1 does not exist yet.** Until it does, the tool compares 3.0 documents
+directly, and some 3.0 changes are seen that the same change in 3.1 is not (a changed `type`, for
+example). The suite says nothing about how two 3.0 documents compare today.
 
 ## The checklist
 
@@ -223,9 +235,9 @@ Every area has one `checklist.yaml`. It names every case of the area, so one fil
 is tested, what was deliberately left out, and what the tool gets wrong today.
 
 ```yaml
-covers: [Header]                      # which objects of the official schema this area covers
+covers: [header]                      # the objects this area covers, as the schema names them
 title: Header Object                  # shown in the report
-reference: OAS 3.0.3 section 4.7.21   # optional
+reference: OAS 3.1.0 section 4.8.21   # optional
 
 fields:                               # every field of the object, named as in the specification
   required:
@@ -235,7 +247,7 @@ fields:                               # every field of the object, named as in t
   style:
     standard-checks: [added, removed, changed]
   "^x-":                              # a patterned field, written as the schema writes it
-    covered-by: locations/3.0/extensions   # tested in another area, so no checks here
+    covered-by: locations/extensions  # tested in another area, so no checks here
 
 checks:                               # cases that are not about one field
   name-case-changed: header X-Rate respelled x-rate, no change
@@ -292,15 +304,17 @@ The schema says what each field is: a boolean, a list, a map, a nested object or
 The build fails when a field uses a list that does not fit, and when a check from the list has
 neither a case folder nor a reason under `not-applicable`.
 
-Two more checks keep the files in step:
+A few more checks keep the files in step:
 
 - every case folder is named in a checklist, and every name in a checklist has a case folder;
-- `not-applicable` only names standard checks, and `known-failures` only names existing cases.
+- `not-applicable` only names standard checks, and `known-failures` only names existing cases;
+- a known failure that starts with `verdict:` really is only a wrong verdict, and any other one is
+  not.
 
 ### What this does not guarantee
 
-- **OpenAPI 3.1 is not compared with a schema.** Only the 3.0 schema is bundled, so for 3.1
-  nothing proves that every object and field is listed.
+- **`covered-by` is only checked for an area that exists.** Nothing proves that the area really
+  tests the field. Today `x-` fields have cases on 14 objects; the others that allow them have none.
 - **A person decides whether a number is a limit.** The schema cannot tell that `maximum` needs
   `increased` and `decreased` where `multipleOf` needs `changed`.
 - **Extra checks exist only if someone thought of them.**
@@ -354,14 +368,12 @@ List it under `not-applicable` with the reason. Do not shorten the standard list
 
 ### A new version of the specification
 
-1. For what the new version merely spells differently, add conversion cases in a new
-   `conversions/<old>-to-<new>/` folder.
-2. For what exists only in the new version, add field cases under `fields/<version>/`, in the
-   same group and area name as the older version where there is one.
-3. To get the completeness check for that version, add its official schema to
-   `core/src/test/resources/oas-schemas/` as `oas-<version>.json` and give each checklist a
-   `covers` line. The reader of the schema (`OasSchema`) was written for the 3.0 file; a schema
-   that is organised differently, as the 3.1 one is, needs that class extended first.
+1. Replace the files in `core/src/test/resources/oas-schemas/` with the schema of the new version
+   and adjust `OasSchema` if the schema is organised differently.
+2. Rewrite the field and location cases to the new version, and change `DiffSuite.VERSION`. The
+   build then lists every new object and field that has no case.
+3. Add a `conversions/<old>-to-<new>/` folder with a case for everything that is spelled
+   differently.
 
 ### Keep changes separate
 

@@ -499,15 +499,16 @@ Then, including your library with the `openapi-diff` module will cause it to be 
 # Testing
 
 The tests are meant to govern what the tool does: its behaviour is defined by a set of small
-cases, and the completeness of that set is checked against the official OpenAPI JSON Schema on
-every build.
+cases, and the completeness of that set is checked against the official OpenAPI 3.1 JSON Schema
+whenever the tests run.
 
 **How behaviour is defined.** A case is a folder with an old document, a new document that
 differs by one edit, and the result a correct tool must report: whether a change is seen, on
 which operations, and whether it is compatible. Expectations state what is right, not what the
 tool does today.
 
-**What is guaranteed.** For OpenAPI 3.0 the build fails unless:
+**What is guaranteed.** The cases are written in OpenAPI 3.1, and a build that runs the tests fails
+unless:
 
 - every object in the official schema is covered;
 - every field of each object is listed, and nothing is listed that the schema does not have;
@@ -519,8 +520,10 @@ The JUnit tests that used to assert on diff results have been removed.
 
 **Gaps at the moment.**
 
-- *OpenAPI 3.1 is not checked against a schema.* Cases exist for what is new in 3.1, but nothing
-  yet proves that every 3.1 object and field is listed.
+- *How two 3.0 documents compare is not tested.* The plan is to convert older versions to 3.1
+  before comparing. The suite tests the 3.1 comparison and the conversions, but the conversion
+  from 3.0 does not exist yet, and today the tool treats 3.0 and 3.1 documents differently.
+- *`x-` fields* have cases on 14 of the objects that allow them.
 - *Some lists are not checked for completeness:* the cases that repeat one edit at every place it
   can occur, and the cases that compare the same API written in two specification versions.
 - *Checks beyond the standard ones* exist only where someone thought of them.

@@ -34,11 +34,13 @@ final class DiffReport {
       StringBuilder areaGaps = new StringBuilder();
       for (Case testCase : area.cases.values()) {
         Outcome outcome = outcomes.get(testCase.id());
-        if (outcome == null || outcome.passed()) {
+        if (outcome == null || (outcome.passed() && outcome.knownFailure == null)) {
           pass++;
           continue;
         }
-        if (outcome.knownFailure != null && outcome.detection.isEmpty()) {
+        if (outcome.passed()) {
+          failing++;
+        } else if (outcome.knownFailure != null && outcome.detection.isEmpty()) {
           knownVerdict++;
         } else if (outcome.knownFailure != null) {
           known++;
@@ -46,7 +48,9 @@ final class DiffReport {
           failing++;
         }
         areaGaps.append("- `").append(testCase.name).append("`");
-        if (outcome.knownFailure != null) {
+        if (outcome.passed()) {
+          areaGaps.append(" passes now: remove it from known-failures");
+        } else if (outcome.knownFailure != null) {
           areaGaps.append(": ").append(outcome.knownFailure);
         } else {
           areaGaps.append(" (not listed as known)");

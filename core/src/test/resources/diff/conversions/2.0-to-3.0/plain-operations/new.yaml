@@ -18,6 +18,16 @@ paths:
           description: not found
         default:
           description: error
+    put:
+      operationId: replacePets
+      responses:
+        "204":
+          description: replaced
+    post:
+      operationId: createPet
+      responses:
+        "201":
+          description: created
     delete:
       operationId: deletePets
       responses:

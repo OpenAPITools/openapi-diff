@@ -1,0 +1,102 @@
+covers: [schema]
+title: Schema Object (type and annotation keywords)
+reference: OAS 3.1.0 section 4.8.24 (type and annotation keywords)
+
+fields:
+  title:
+    standard-checks: [added, removed, changed]
+  enum:
+    standard-checks: [added, removed, item-added, item-removed]
+    extra-checks:
+      reordered: same enum values in another order must report no change
+  type:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      widened-integer-to-number: type integer replaced by number
+      narrowed-number-to-integer: type number replaced by integer
+      item-added: a type added to the type list
+      item-removed: a type removed from the type list
+      list-added: "a list of two types added where there was no type"
+      list-removed: "a list of two types removed, leaving no type"
+      null-added: "\"null\" added to the type list"
+      null-removed: "\"null\" removed from the type list"
+      reordered: the same type list in another order must report no change
+      single-item-list: "type: string written as the list [string] must report no change"
+  description:
+    standard-checks: [added, removed, changed]
+  format:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      widened-int32-to-int64: format int32 replaced by int64
+      narrowed-int64-to-int32: format int64 replaced by int32
+  default:
+    standard-checks: [added, removed, changed]
+  readOnly:
+    standard-checks: [set, unset]
+    extra-checks:
+      false-explicit: "readOnly: false written explicitly must report no change"
+      set-required: "readOnly set on a required property"
+      unset-required: "readOnly removed from a required property"
+  writeOnly:
+    standard-checks: [set, unset]
+    extra-checks:
+      set-required: "writeOnly set on a required property"
+      unset-required: "writeOnly removed from a required property"
+  externalDocs:
+    standard-checks: [added, removed]
+  example:
+    standard-checks: [added, removed, changed]
+  deprecated:
+    standard-checks: [set, unset]
+    extra-checks:
+      false-explicit: "deprecated: false written explicitly must report no change"
+  const:
+    standard-checks: [added, removed, changed]
+  examples:
+    standard-checks: [added, removed, item-added, item-removed]
+  "^x-":
+    covered-by: locations/extensions
+
+known-failures:
+  const-added: "not detected: const is not compared"
+  const-changed: "not detected: const is not compared"
+  const-removed: "not detected: const is not compared"
+  default-changed: "verdict: reported compatible on both operations; default changes are never classified as breaking and no rule covers them"
+  default-removed: "verdict: reported compatible on both operations; default changes are never classified as breaking and no rule covers them"
+  deprecated-false-explicit: "reported as a change on both operations: SchemaDiffResult compares deprecated with Objects.equals, so absent (null) differs from false"
+  deprecated-set: "verdict: reported compatible on both operations instead of metadata"
+  deprecated-unset: "verdict: reported compatible on both operations instead of metadata"
+  description-added: "verdict: reported compatible on both operations instead of metadata (schema description)"
+  description-changed: "verdict: reported compatible on both operations instead of metadata (schema description)"
+  description-removed: "verdict: reported compatible; a description is documentation only (metadata)"
+  enum-added: "verdict: direction inverted; ChangedEnum treats a new enum as values added, so GET is incompatible (RESPONSE_ENUM_INCREASED) and POST compatible"
+  enum-removed: "verdict: direction inverted; ChangedEnum treats a dropped enum as values removed, so POST is incompatible (REQUEST_ENUM_DECREASED) and GET compatible"
+  example-added: "verdict: reported compatible on both operations instead of metadata"
+  example-changed: "verdict: reported compatible on both operations instead of metadata"
+  example-removed: "verdict: reported compatible on both operations instead of metadata"
+  examples-added: "verdict: reported compatible on both operations instead of metadata"
+  examples-item-added: "verdict: reported compatible on both operations instead of metadata"
+  examples-item-removed: "verdict: reported compatible on both operations instead of metadata"
+  examples-removed: "verdict: reported compatible on both operations instead of metadata"
+  external-docs-added: "not detected: Schema externalDocs is not compared"
+  external-docs-removed: "not detected: Schema externalDocs is not compared"
+  format-added: "verdict: incompatible on both operations; any format change is treated as a type change regardless of direction"
+  format-narrowed-int64-to-int32: "verdict: incompatible on both operations; any format change is treated as a type change regardless of direction"
+  format-removed: "verdict: incompatible on both operations; any format change is treated as a type change regardless of direction"
+  format-widened-int32-to-int64: "verdict: incompatible on both operations; any format change is treated as a type change regardless of direction"
+  title-added: "not detected: changeTitle is computed but ignored by ChangedSchema.calculateCoreChanged"
+  title-changed: "not detected: changeTitle is computed but ignored by ChangedSchema.calculateCoreChanged"
+  title-removed: "not detected: changeTitle is computed but ignored by ChangedSchema.calculateCoreChanged"
+  type-added: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+  type-changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+  type-item-added: "not detected: the 3.1 type list (Schema.types) is not compared; only the 3.0 type field is"
+  type-item-removed: "not detected: the 3.1 type list (Schema.types) is not compared; only the 3.0 type field is"
+  type-list-added: "not detected: the 3.1 type list (Schema.types) is not compared; only the 3.0 type field is"
+  type-list-removed: "not detected: the 3.1 type list (Schema.types) is not compared; only the 3.0 type field is"
+  type-narrowed-number-to-integer: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+  type-null-added: "not detected: the 3.1 type list (Schema.types) is not compared; only the 3.0 type field is"
+  type-null-removed: "not detected: the 3.1 type list (Schema.types) is not compared; only the 3.0 type field is"
+  type-removed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+  type-widened-integer-to-number: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+  write-only-set: "verdict: GET reported incompatible via RESPONSE_WRITEONLY_INCREASED; the property is optional, so no longer returning it removes nothing the client was guaranteed"
+  write-only-unset-required: "verdict: GET reported incompatible; a response that now contains one more property is compatible, as for any added property"

@@ -1,0 +1,65 @@
+covers: [openapi]
+title: OpenAPI Object
+reference: OAS 3.1.0 section 4.8.1
+
+fields:
+  openapi:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      patch-version-changed-no-change: "openapi 3.1.0 replaced by 3.1.1: same API, must report no change"
+  info:
+    standard-checks: [added, removed]
+  servers:
+    standard-checks: [added, removed, item-added, item-removed]
+    extra-checks:
+      default-written-no-change: "absent servers replaced by the default [{url: /}]"
+      empty-written-no-change: absent servers replaced by an empty array
+  components:
+    standard-checks: [added, removed]
+  security:
+    standard-checks: [added, removed, item-added, item-removed]
+  tags:
+    standard-checks: [added, removed, item-added, item-removed]
+  externalDocs:
+    standard-checks: [added, removed]
+  jsonSchemaDialect:
+    standard-checks: [added, removed, changed]
+    extra-checks:
+      default-written-no-change: "jsonSchemaDialect set to the OAS base dialect, which is the default: no change"
+  paths:
+    standard-checks: [added, removed]
+    extra-checks:
+      empty-omitted-no-change: "paths: {} omitted in a document with only components: no change"
+      empty-omitted-webhooks-only-no-change: "paths: {} omitted in a document with only webhooks: no change"
+      added-to-webhooks-only: a document with only webhooks gains paths with GET /pets
+      removed-leaving-webhooks-only: paths with GET /pets removed, leaving a document with only webhooks
+  webhooks:
+    covered-by: fields/endpoints/webhooks
+  "^x-":
+    covered-by: locations/extensions
+
+not-applicable:
+  openapi-added: "required field; a document without it is not OpenAPI"
+  openapi-removed: "required field; a document without it is not OpenAPI"
+  openapi-changed: "the only valid values are 3.1.x patch levels, which mean the same; see openapi-patch-version-changed-no-change"
+  info-added: required field
+  info-removed: required field
+
+known-failures:
+  components-added: "not detected: unused components are not compared"
+  components-removed: "not detected: unused components are not compared"
+  external-docs-added: "not detected: externalDocs is not compared"
+  external-docs-removed: "not detected: externalDocs is not compared"
+  json-schema-dialect-added: "not detected: jsonSchemaDialect is not compared, so no operation is reported"
+  json-schema-dialect-changed: "not detected: jsonSchemaDialect is not compared, so no operation is reported"
+  json-schema-dialect-removed: "not detected: jsonSchemaDialect is not compared, so no operation is reported"
+  security-added: "verdict: reported compatible; the new requirement counts as an added alternative, but there was no requirement before, so anonymous access is lost"
+  security-removed: "verdict: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); removing all security makes the operation anonymous, which is compatible"
+  servers-added: "not detected: root servers are not compared"
+  servers-item-added: "not detected: root servers are not compared"
+  servers-item-removed: "not detected: root servers are not compared"
+  servers-removed: "not detected: root servers are not compared"
+  tags-added: "not detected: tags are not compared"
+  tags-item-added: "not detected: tags are not compared"
+  tags-item-removed: "not detected: tags are not compared"
+  tags-removed: "not detected: tags are not compared"
