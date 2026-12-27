@@ -15,6 +15,7 @@ import java.util.Optional;
 import org.apache.commons.lang3.StringUtils;
 import org.openapitools.openapidiff.core.exception.RendererException;
 import org.openapitools.openapidiff.core.model.*;
+import org.openapitools.openapidiff.core.model.schema.ChangedEnum;
 import org.openapitools.openapidiff.core.model.schema.ChangedOperationId;
 import org.openapitools.openapidiff.core.utils.RefPointer;
 import org.openapitools.openapidiff.core.utils.RefType;
@@ -181,6 +182,9 @@ public class ConsoleRender implements Render {
     if (!changedMediaType.isCompatible() && changedMediaType.getSchema() != null) {
       sb.append(incompatibilities(changedMediaType.getSchema()));
     }
+    if (changedMediaType.getSchema() != null) {
+      sb.append(enumChanges("", changedMediaType.getSchema()));
+    }
     MediaTypeExampleChanges.render(changedMediaType)
         .forEach(
             (label, value) ->
@@ -219,6 +223,33 @@ public class ConsoleRender implements Render {
 
   private String items(String propName, ChangedSchema schema) {
     return incompatibilities(propName + "[n]", schema);
+  }
+
+  // Listed for compatible and incompatible schemas, walking the same tree as incompatibilities
+  private String enumChanges(String propName, final ChangedSchema schema) {
+    StringBuilder sb = new StringBuilder();
+    if (schema.getItems() != null) {
+      sb.append(enumChanges(propName + "[n]", schema.getItems()));
+    }
+    ChangedEnum<?> enumeration = schema.getEnumeration();
+    if (enumeration != null) {
+      enumeration
+          .getIncreased()
+          .forEach(value -> sb.append(enumValue("Added enum value", propName, value)));
+      enumeration
+          .getMissing()
+          .forEach(value -> sb.append(enumValue("Removed enum value", propName, value)));
+    }
+    String prefix = propName.isEmpty() ? "" : propName + ".";
+    schema
+        .getChangedProperties()
+        .forEach((name, property) -> sb.append(enumChanges(prefix + name, property)));
+    return sb.toString();
+  }
+
+  private String enumValue(String title, String propName, Object value) {
+    String name = propName.isEmpty() ? "" : propName + " ";
+    return String.format("%s%s: %s(%s)%n", StringUtils.repeat(' ', 10), title, name, value);
   }
 
   private String properties(
