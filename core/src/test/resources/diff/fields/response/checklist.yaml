@@ -1,19 +1,46 @@
 title: Response Object
-reference: "OAS 3.1.0 section 4.8.17"
+reference: OAS 3.1.0 section 4.8.17
+
+cases:
+  content:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - media-type-renamed: application/json replaced by application/xml (same schema)
+  description:
+    - added
+    - removed
+    - changed
+  headers:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+  links:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+  extension:
+    - added
+    - removed
+    - changed
+  ref:
+    - equivalent-inline: "an inline response replaced by a $ref to an identical components response: must report no change"
 
 not-applicable:
-  description/added: "description is REQUIRED, so it cannot be added or removed"
-  description/removed: "description is REQUIRED, so it cannot be added or removed"
-
-extra-cases:
-  content/media-type-renamed: "application/json replaced by application/xml (same schema)"
-  ref/equivalent-inline: "an inline response replaced by a $ref to an identical components response: must report no change"
+  description:
+    - added: description is REQUIRED, so it cannot be added or removed
+    - removed: description is REQUIRED, so it cannot be added or removed
 
 known-failures:
-  extension/added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  extension/changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  extension/removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  links/added: "not detected: ResponseDiff ignores ApiResponse.links"
-  links/entry-added: "not detected: ResponseDiff ignores ApiResponse.links"
-  links/entry-removed: "not detected: ResponseDiff ignores ApiResponse.links"
-  links/removed: "not detected: ResponseDiff ignores ApiResponse.links"
+  links:
+    - added: "not detected: ResponseDiff ignores ApiResponse.links"
+    - removed: "not detected: ResponseDiff ignores ApiResponse.links"
+    - entry-added: "not detected: ResponseDiff ignores ApiResponse.links"
+    - entry-removed: "not detected: ResponseDiff ignores ApiResponse.links"
+  extension:
+    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

@@ -1,23 +1,39 @@
 title: External Documentation Object
-reference: "OAS 3.1.0 section 4.8.11"
+reference: OAS 3.1.0 section 4.8.11
+
+cases:
+  description:
+    - added
+    - removed
+    - changed
+  url:
+    - added
+    - removed
+    - changed
+    - changed-on-root: url changed on the document-level externalDocs
+    - changed-on-schema: url changed on the externalDocs of a schema used in a request and a response
+    - changed-on-tag: url changed on a tag's externalDocs
+  extension:
+    - added
+    - removed
+    - changed
 
 not-applicable:
-  url/added: "url is REQUIRED"
-  url/removed: "url is REQUIRED"
-
-extra-cases:
-  url/changed-on-root: "url changed on the document-level externalDocs"
-  url/changed-on-schema: "url changed on the externalDocs of a schema used in a request and a response"
-  url/changed-on-tag: "url changed on a tag's externalDocs"
+  url:
+    - added: url is REQUIRED
+    - removed: url is REQUIRED
 
 known-failures:
-  description/added: "not detected: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
-  description/changed: "not detected: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
-  description/removed: "not detected: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
-  extension/added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  extension/changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  extension/removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  url/changed: "not detected: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
-  url/changed-on-root: "not detected: External Documentation Objects are not compared (the document-level externalDocs is ignored)"
-  url/changed-on-schema: "not detected: External Documentation Objects are not compared (SchemaDiff ignores Schema.externalDocs)"
-  url/changed-on-tag: "not detected: External Documentation Objects are not compared (root tags are not compared)"
+  description:
+    - added: "not detected: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
+    - removed: "not detected: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
+    - changed: "not detected: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
+  url:
+    - changed: "not detected: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
+    - changed-on-root: "not detected: External Documentation Objects are not compared (the document-level externalDocs is ignored)"
+    - changed-on-schema: "not detected: External Documentation Objects are not compared (SchemaDiff ignores Schema.externalDocs)"
+    - changed-on-tag: "not detected: External Documentation Objects are not compared (root tags are not compared)"
+  extension:
+    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

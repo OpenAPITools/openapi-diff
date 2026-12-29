@@ -57,44 +57,50 @@ class DiffMetaTest {
     assertThat(folders).containsExactlyInAnyOrderElementsOf(DiffSuite.SCHEMA.objects());
   }
 
-  /** The schema says which cases each field needs, see {@link DiffSuite#requiredCases}. */
+  /** That every field lists its standard cases is part of {@link #everyAreaLoadsCleanly()}. */
   @Test
-  void everyFieldHasItsCasesOrAReasonWhyNot() {
+  void everyListedCaseHasAFolderOrIsNotApplicable() {
     List<String> missing = new ArrayList<>();
     for (Area area : DiffSuite.areas()) {
-      for (String row : area.rows) {
-        if (!area.cases.containsKey(row) && !area.skips.containsKey(row)) {
-          missing.add(area.name + "/" + row);
+      for (String name : area.listed) {
+        if (!area.cases.containsKey(name) && !area.skips.containsKey(name)) {
+          missing.add(area.name + "/" + name);
         }
       }
     }
-    assertThat(missing).as("no case folder, and no reason under not-applicable").isEmpty();
+    assertThat(missing).as("no case folder, and not listed under not-applicable").isEmpty();
   }
 
   @Test
-  void everyCaseAndEveryChecklistLineIsExpected() {
+  void everyFolderIsListedAndEveryExceptionIsACase() {
     List<String> stray = new ArrayList<>();
     for (Area area : DiffSuite.areas()) {
       for (String name : area.cases.keySet()) {
-        if (!area.rows.contains(name)) {
-          stray.add(
-              area.name + "/" + name + ": not a required case, so describe it in extra-cases");
+        if (!area.listed.contains(name)) {
+          stray.add(area.name + "/" + name + ": not listed under cases");
         }
         if (area.skips.containsKey(name)) {
-          stray.add(area.name + "/" + name + ": has a case and is also not-applicable");
+          stray.add(area.name + "/" + name + ": has a folder and is also not-applicable");
         }
       }
-      for (String name : area.skips.keySet()) {
-        if (!area.required.contains(name)) {
-          stray.add(
-              area.name + "/" + name + ": not-applicable, but the schema does not ask for it");
-        }
-      }
-      for (String name : area.knownFailures.keySet()) {
-        if (!area.cases.containsKey(name)) {
-          stray.add(area.name + "/" + name + ": known failure has no case folder");
-        }
-      }
+      area.skips.forEach(
+          (name, reason) -> {
+            if (!area.standard.contains(name)) {
+              stray.add(area.name + "/" + name + ": not-applicable is only for standard cases");
+            }
+            if (reason.isEmpty()) {
+              stray.add(area.name + "/" + name + ": not-applicable needs a reason");
+            }
+          });
+      area.knownFailures.forEach(
+          (name, reason) -> {
+            if (!area.cases.containsKey(name)) {
+              stray.add(area.name + "/" + name + ": known failure has no case folder");
+            }
+            if (reason.isEmpty()) {
+              stray.add(area.name + "/" + name + ": known failure needs a reason");
+            }
+          });
     }
     assertThat(stray).isEmpty();
   }

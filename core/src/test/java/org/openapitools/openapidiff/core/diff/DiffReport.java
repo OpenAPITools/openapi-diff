@@ -23,7 +23,7 @@ final class DiffReport {
     StringBuilder gaps = new StringBuilder();
     summary.append("# Case suite report\n\n");
     summary.append(
-        "| Area | Object | Expected | Not applicable | Cases | Pass | Not detected | Wrong verdict | Failing |\n");
+        "| Area | Object | Listed | Not applicable | Cases | Pass | Not detected | Wrong verdict | Failing |\n");
     summary.append("|---|---|---:|---:|---:|---:|---:|---:|---:|\n");
     int[] totals = new int[7];
     for (Area area : areas) {
@@ -59,7 +59,7 @@ final class DiffReport {
         outcome.failures.forEach(failure -> areaGaps.append("  - ").append(failure).append("\n"));
       }
       int[] row = {
-        area.rows.size(), area.skips.size(), area.cases.size(), pass, known, knownVerdict, failing
+        area.listed.size(), area.skips.size(), area.cases.size(), pass, known, knownVerdict, failing
       };
       summary.append("| ").append(area.name).append(" | ").append(area.object);
       for (int i = 0; i < row.length; i++) {

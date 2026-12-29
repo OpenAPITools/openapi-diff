@@ -1,56 +1,122 @@
 title: Parameter Object
-reference: "OAS 3.1.0 section 4.8.12"
+reference: OAS 3.1.0 section 4.8.12
+
+cases:
+  allowEmptyValue:
+    - set
+    - unset
+  allowReserved:
+    - set
+    - unset
+  content:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - media-type-changed: the single content entry application/json replaced by application/xml
+    - replaced-by-schema: content application/json replaced by schema with the same schema
+    - schema-changed: the schema inside content changes type
+  deprecated:
+    - set
+    - unset
+    - false-explicit: "deprecated: false written explicitly, no change"
+  description:
+    - added
+    - removed
+    - changed
+  example:
+    - added
+    - removed
+    - changed
+  examples:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+  explode:
+    - set
+    - unset
+    - false-on-form: "explode: false added on a form-style query array (default for form is true)"
+    - true-explicit-on-form: "explode: true written explicitly on a form-style query array (the default), no change"
+  in:
+    - added
+    - removed
+    - changed
+  name:
+    - added
+    - removed
+    - changed
+  required:
+    - set
+    - unset
+    - false-explicit: "required: false written explicitly on an optional parameter, no change"
+  schema:
+    - added
+    - removed
+    - changed
+    - changed-in-cookie: the schema of a cookie parameter changes type
+    - changed-in-header: the schema of a header parameter changes type
+    - changed-in-path: the schema of a path parameter changes type
+    - items-changed: the items of an array parameter change type
+    - ref-target-content-changed: the component schema a parameter references via $ref changes type
+    - replaced-by-content: schema replaced by content application/json with the same schema
+  style:
+    - added
+    - removed
+    - changed
+    - form-explicit: "style: form written explicitly on a query parameter (the default), no change"
+    - simple-explicit-on-header: "style: simple written explicitly on a header parameter (the default), no change"
+  extension:
+    - added
+    - removed
+    - changed
+  ref:
+    - inlined: parameter given via $ref to components/parameters replaced by the identical inline parameter, no change
+    - target-schema-changed: the schema of a parameter referenced via $ref changes type
+  other:
+    - header-accept-added: header parameter named Accept added (the spec says it SHALL be ignored), no change
+    - moved-to-path-item: parameter moved from the operation to the path item (it still applies to the only operation), no change
+    - path-item-parameter-overridden: operation adds a parameter with the same name and location as a path-item one, now required
 
 not-applicable:
-  content/added: "a parameter MUST have exactly one of schema and content, so content cannot appear alone; see schema/replaced-by-content"
-  content/entry-added: "content of a parameter MUST contain only one entry; see content/media-type-changed"
-  content/entry-removed: "content of a parameter MUST contain only one entry; see content/media-type-changed"
-  content/removed: "a parameter MUST have exactly one of schema and content, so content cannot disappear alone; see content/replaced-by-schema"
-  in/added: "in is REQUIRED; it can only change (in/changed)"
-  in/removed: "in is REQUIRED; it can only change (in/changed)"
-  name/added: "name is REQUIRED; it can only change (name/changed)"
-  name/removed: "name is REQUIRED; it can only change (name/changed)"
-  schema/added: "a parameter MUST have exactly one of schema and content; see schema/replaced-by-content"
-  schema/removed: "a parameter MUST have exactly one of schema and content; see content/replaced-by-schema"
-
-extra-cases:
-  content/media-type-changed: "the single content entry application/json replaced by application/xml"
-  content/replaced-by-schema: "content application/json replaced by schema with the same schema"
-  content/schema-changed: "the schema inside content changes type"
-  deprecated/false-explicit: "deprecated: false written explicitly, no change"
-  explode/false-on-form: "explode: false added on a form-style query array (default for form is true)"
-  explode/true-explicit-on-form: "explode: true written explicitly on a form-style query array (the default), no change"
-  other/header-accept-added: "header parameter named Accept added (the spec says it SHALL be ignored), no change"
-  other/moved-to-path-item: "parameter moved from the operation to the path item (it still applies to the only operation), no change"
-  other/path-item-parameter-overridden: "operation adds a parameter with the same name and location as a path-item one, now required"
-  ref/inlined: "parameter given via $ref to components/parameters replaced by the identical inline parameter, no change"
-  ref/target-schema-changed: "the schema of a parameter referenced via $ref changes type"
-  required/false-explicit: "required: false written explicitly on an optional parameter, no change"
-  schema/changed-in-cookie: "the schema of a cookie parameter changes type"
-  schema/changed-in-header: "the schema of a header parameter changes type"
-  schema/changed-in-path: "the schema of a path parameter changes type"
-  schema/items-changed: "the items of an array parameter change type"
-  schema/ref-target-content-changed: "the component schema a parameter references via $ref changes type"
-  schema/replaced-by-content: "schema replaced by content application/json with the same schema"
-  style/form-explicit: "style: form written explicitly on a query parameter (the default), no change"
-  style/simple-explicit-on-header: "style: simple written explicitly on a header parameter (the default), no change"
+  content:
+    - added: a parameter MUST have exactly one of schema and content, so content cannot appear alone; see schema/replaced-by-content
+    - removed: a parameter MUST have exactly one of schema and content, so content cannot disappear alone; see content/replaced-by-schema
+    - entry-added: content of a parameter MUST contain only one entry; see content/media-type-changed
+    - entry-removed: content of a parameter MUST contain only one entry; see content/media-type-changed
+  in:
+    - added: in is REQUIRED; it can only change (in/changed)
+    - removed: in is REQUIRED; it can only change (in/changed)
+  name:
+    - added: name is REQUIRED; it can only change (name/changed)
+    - removed: name is REQUIRED; it can only change (name/changed)
+  schema:
+    - added: a parameter MUST have exactly one of schema and content; see schema/replaced-by-content
+    - removed: a parameter MUST have exactly one of schema and content; see content/replaced-by-schema
 
 known-failures:
-  allowReserved/set: "not detected: allowReserved is not compared"
-  allowReserved/unset: "not detected: allowReserved is not compared"
-  content/schema-changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
-  deprecated/false-explicit: "reported on GET /pets: deprecated absent and deprecated false are compared as different values"
-  deprecated/set: "verdict: reported compatible; deprecated is documentation only (metadata)"
-  deprecated/unset: "verdict: reported compatible; deprecated is documentation only (metadata)"
-  extension/added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  extension/changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  extension/removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  other/header-accept-added: "reported on GET /pets: a header parameter named Accept is treated as a new parameter instead of being ignored"
-  other/moved-to-path-item: "reported as a changed parameter: in 3.1 documents path-level parameters are not applied to the operations"
-  ref/target-schema-changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
-  schema/changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
-  schema/changed-in-cookie: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
-  schema/changed-in-header: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
-  schema/changed-in-path: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
-  schema/items-changed: "not detected: items is not compared in 3.1 documents (only an ArraySchema is, and the 3.1 parser does not create one)"
-  schema/ref-target-content-changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+  allowReserved:
+    - set: "not detected: allowReserved is not compared"
+    - unset: "not detected: allowReserved is not compared"
+  content:
+    - schema-changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+  deprecated:
+    - set: reported compatible; deprecated is documentation only (metadata)
+    - unset: reported compatible; deprecated is documentation only (metadata)
+    - false-explicit: "reported on GET /pets: deprecated absent and deprecated false are compared as different values"
+  schema:
+    - changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - changed-in-cookie: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - changed-in-header: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - changed-in-path: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - items-changed: "not detected: items is not compared in 3.1 documents (only an ArraySchema is, and the 3.1 parser does not create one)"
+    - ref-target-content-changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+  extension:
+    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  ref:
+    - target-schema-changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+  other:
+    - header-accept-added: "reported on GET /pets: a header parameter named Accept is treated as a new parameter instead of being ignored"
+    - moved-to-path-item: "reported as a changed parameter: in 3.1 documents path-level parameters are not applied to the operations"

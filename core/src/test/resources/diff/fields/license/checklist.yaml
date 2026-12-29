@@ -1,24 +1,45 @@
 title: License Object
-reference: "OAS 3.1.0 section 4.8.4"
+reference: OAS 3.1.0 section 4.8.4
+
+cases:
+  identifier:
+    - added
+    - removed
+    - changed
+    - replaced-by-url-same-license-no-change: "identifier MIT replaced by url https://spdx.org/licenses/MIT.html: no change"
+  name:
+    - added
+    - removed
+    - changed
+  url:
+    - added
+    - removed
+    - changed
+    - replaced-by-identifier-other-license: a custom license url replaced by identifier MIT
+    - replaced-by-identifier-same-license-no-change: "url https://spdx.org/licenses/MIT.html replaced by identifier MIT: no change"
+  extension:
+    - added
+    - removed
+    - changed
 
 not-applicable:
-  name/added: "required field"
-  name/removed: "required field"
-
-extra-cases:
-  identifier/replaced-by-url-same-license-no-change: "identifier MIT replaced by url https://spdx.org/licenses/MIT.html: no change"
-  url/replaced-by-identifier-other-license: "a custom license url replaced by identifier MIT"
-  url/replaced-by-identifier-same-license-no-change: "url https://spdx.org/licenses/MIT.html replaced by identifier MIT: no change"
+  name:
+    - added: required field
+    - removed: required field
 
 known-failures:
-  extension/added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  extension/changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  extension/removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  identifier/added: "the parser rejects old.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"
-  identifier/changed: "not detected: the License Object is not compared"
-  identifier/removed: "the parser rejects new.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"
-  name/changed: "the parser rejects old.yaml and new.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"
-  url/added: "the parser rejects old.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"
-  url/changed: "not detected: the Info Object (and its license) is not compared"
-  url/removed: "the parser rejects new.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"
-  url/replaced-by-identifier-other-license: "not detected: the License Object is not compared"
+  identifier:
+    - added: the parser rejects old.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either
+    - removed: the parser rejects new.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either
+    - changed: "not detected: the License Object is not compared"
+  name:
+    - changed: the parser rejects old.yaml and new.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either
+  url:
+    - added: the parser rejects old.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either
+    - removed: the parser rejects new.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either
+    - changed: "not detected: the Info Object (and its license) is not compared"
+    - replaced-by-identifier-other-license: "not detected: the License Object is not compared"
+  extension:
+    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

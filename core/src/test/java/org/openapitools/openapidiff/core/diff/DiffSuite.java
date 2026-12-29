@@ -12,6 +12,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -46,12 +47,9 @@ final class DiffSuite {
   static final OasSchema SCHEMA = OasSchema.load();
 
   private static final ObjectMapper YAML = new ObjectMapper(new YAMLFactory());
-  private static final Set<String> OBJECT_KEYS =
+  private static final Set<String> CHECKLIST_KEYS =
       new TreeSet<>(
-          Arrays.asList(
-              "title", "reference", "limits", "not-applicable", "extra-cases", "known-failures"));
-  private static final Set<String> CONVERSION_KEYS =
-      new TreeSet<>(Arrays.asList("title", "reference", "cases", "known-failures"));
+          Arrays.asList("title", "reference", "cases", "not-applicable", "known-failures"));
   private static final Set<String> EXPECTED_KEYS =
       new TreeSet<>(Arrays.asList("changed", "operations", "added", "removed", "result", "note"));
 
@@ -98,26 +96,35 @@ final class DiffSuite {
     return areas;
   }
 
-  /** The cases every field must have, by the kind of value the schema says it holds. */
-  static List<String> requiredCases(String shape, boolean limit) {
+  /**
+   * The standard cases of a field, by the kind of value the schema says it holds. A single value
+   * has two possible lists, because the schema does not say whether a number is a limit.
+   */
+  static List<List<String>> standardCases(String shape) {
     switch (shape) {
       case "boolean":
-        return Arrays.asList("set", "unset");
+        return lists("set unset");
       case "object":
-        return Arrays.asList("added", "removed");
+        return lists("added removed");
       case "array":
-        return Arrays.asList("added", "removed", "item-added", "item-removed");
+        return lists("added removed item-added item-removed");
       case "array of schemas":
-        return Arrays.asList("added", "removed", "item-added", "item-removed", "item-changed");
+        return lists("added removed item-added item-removed item-changed");
       case "map":
-        return Arrays.asList("added", "removed", "entry-added", "entry-removed");
+        return lists("added removed entry-added entry-removed");
       case "map of schemas":
-        return Arrays.asList("added", "removed", "entry-added", "entry-removed", "entry-changed");
+        return lists("added removed entry-added entry-removed entry-changed");
+      case "scalar":
+        return lists("added removed changed", "added removed increased decreased");
       default:
-        return limit
-            ? Arrays.asList("added", "removed", "increased", "decreased")
-            : Arrays.asList("added", "removed", "changed");
+        return lists("added removed changed");
     }
+  }
+
+  private static List<List<String>> lists(String... lists) {
+    return Arrays.stream(lists)
+        .map(list -> Arrays.asList(list.split(" ")))
+        .collect(Collectors.toList());
   }
 
   /** The first line a document of the given version must start with. */
@@ -127,50 +134,28 @@ final class DiffSuite {
 
   private static Area loadObject(Path dir) {
     Area area = new Area(dir);
-    JsonNode checklist = readChecklist(area, OBJECT_KEYS);
+    JsonNode checklist = readChecklist(area);
     Map<String, String> fields = SCHEMA.fields(dir.getFileName().toString());
 
-    Set<String> limits = new TreeSet<>();
-    checklist.path("limits").forEach(limit -> limits.add(limit.asText()));
-    for (String limit : limits) {
-      if (!"scalar".equals(fields.get(limit))) {
-        area.problems.add("limits: " + limit + " is not a field with a single value");
-      }
-    }
-    fields.forEach(
-        (field, shape) ->
-            requiredCases(shape, limits.contains(field))
-                .forEach(name -> area.required.add(field + "/" + name)));
-    area.rows.addAll(area.required);
-
-    area.extras.putAll(stringMap(area, checklist, "extra-cases"));
-    area.extras.forEach(
-        (name, description) -> {
-          String field = name.replaceFirst("/.*", "");
-          if (!name.matches("[^/]+/[^/]+")) {
-            area.problems.add("extra-cases: " + name + " must be <field>/<case>");
-          } else if (!isFieldFolder(fields, field)) {
-            area.problems.add("extra-cases: " + field + " is not a field of this object");
-          } else if (area.required.contains(name)) {
-            area.problems.add("extra-cases: " + name + " is required anyway, do not list it");
-          } else if (description.isEmpty()) {
-            area.problems.add("extra-cases: " + name + " needs a description");
-          }
-          area.rows.add(name);
-        });
-
-    stringMap(area, checklist, "not-applicable")
+    byField(area, checklist, "cases")
         .forEach(
-            (name, reason) -> {
-              if (fields.containsKey(name)) {
-                // the reason is for the whole field
-                area.required.stream()
-                    .filter(row -> row.startsWith(name + "/"))
-                    .forEach(row -> area.skips.put(row, reason));
-              } else {
-                area.skips.put(name, reason);
+            (field, cases) -> {
+              if (!isFieldFolder(fields, field)) {
+                area.problems.add("cases: " + field + " is not a field of this object");
               }
+              cases.forEach((name, description) -> area.list(field + "/" + name, description));
+              checkStandardCases(area, field, fields.get(field), cases);
             });
+    fields.keySet().stream()
+        .filter(field -> !checklist.path("cases").has(field))
+        .forEach(field -> checkStandardCases(area, field, fields.get(field), new TreeMap<>()));
+
+    byField(area, checklist, "not-applicable")
+        .forEach((field, cases) -> cases.forEach((n, why) -> area.skips.put(field + "/" + n, why)));
+    byField(area, checklist, "known-failures")
+        .forEach(
+            (field, cases) ->
+                cases.forEach((n, why) -> area.knownFailures.put(field + "/" + n, why)));
 
     for (Path fieldDir : directories(dir)) {
       String field = fieldDir.getFileName().toString();
@@ -186,15 +171,46 @@ final class DiffSuite {
     return area;
   }
 
+  /** The cases without a description must be the standard ones; all others need a description. */
+  private static void checkStandardCases(
+      Area area, String field, String shape, Map<String, String> cases) {
+    List<List<String>> standard =
+        shape == null ? Collections.singletonList(new ArrayList<>()) : standardCases(shape);
+    Set<String> plain =
+        cases.keySet().stream()
+            .filter(name -> cases.get(name).isEmpty())
+            .collect(Collectors.toCollection(TreeSet::new));
+    if (standard.stream().noneMatch(list -> plain.equals(new TreeSet<>(list)))) {
+      area.problems.add(
+          "cases: the standard cases of "
+              + field
+              + (shape == null ? "" : " (" + shape + ")")
+              + " are "
+              + standard.stream().map(Object::toString).collect(Collectors.joining(" or "))
+              + ", but the cases without a description are "
+              + plain);
+    }
+  }
+
   private static boolean isFieldFolder(Map<String, String> fields, String name) {
     return fields.containsKey(name) || name.equals(REF) || name.equals(OTHER);
   }
 
   private static Area loadConversion(Path dir) {
     Area area = new Area(dir);
-    JsonNode checklist = readChecklist(area, CONVERSION_KEYS);
-    area.extras.putAll(stringMap(area, checklist, "cases"));
-    area.rows.addAll(area.extras.keySet());
+    JsonNode checklist = readChecklist(area);
+    if (checklist.has("not-applicable")) {
+      area.problems.add("not-applicable: a conversion only lists the cases it has");
+    }
+    texts(area, checklist.path("cases"), "cases")
+        .forEach(
+            (name, description) -> {
+              if (description.isEmpty()) {
+                area.problems.add("cases: " + name + " needs a description");
+              }
+              area.list(name, description);
+            });
+    area.knownFailures.putAll(texts(area, checklist.path("known-failures"), "known-failures"));
     for (Path caseDir : directories(dir)) {
       String name = caseDir.getFileName().toString();
       area.cases.put(name, loadCase(area, caseDir, name));
@@ -203,7 +219,7 @@ final class DiffSuite {
   }
 
   /** Reads what both kinds of checklist share, and returns the rest for the caller to read. */
-  private static JsonNode readChecklist(Area area, Set<String> keys) {
+  private static JsonNode readChecklist(Area area) {
     onlyFolders(area, area.dir);
     Path file = area.dir.resolve(CHECKLIST_FILE);
     if (!Files.isRegularFile(file)) {
@@ -215,14 +231,59 @@ final class DiffSuite {
       area.problems.add(CHECKLIST_FILE + " must be a mapping");
       return MissingNode.getInstance();
     }
-    unknownKeys(node, keys)
+    unknownKeys(node, CHECKLIST_KEYS)
         .forEach(key -> area.problems.add(CHECKLIST_FILE + ": unknown key '" + key + "'"));
     area.object = node.path("title").asText("");
     if (area.object.isEmpty()) {
       area.problems.add(CHECKLIST_FILE + ": 'title' is required");
     }
-    area.knownFailures.putAll(stringMap(area, node, "known-failures"));
     return node;
+  }
+
+  /** Reads one section: field, then a list of cases. */
+  private static Map<String, Map<String, String>> byField(
+      Area area, JsonNode checklist, String section) {
+    Map<String, Map<String, String>> result = new TreeMap<>();
+    JsonNode node = checklist.path(section);
+    if (!node.isMissingNode() && !node.isObject()) {
+      area.problems.add(section + " must name the field, then list its cases");
+    }
+    node.fields()
+        .forEachRemaining(
+            field ->
+                result.put(
+                    field.getKey(),
+                    texts(area, field.getValue(), section + ": " + field.getKey())));
+    return result;
+  }
+
+  /** Reads {@code - case} or {@code - case: text}; the text is empty when there is none. */
+  private static Map<String, String> texts(Area area, JsonNode list, String where) {
+    Map<String, String> result = new TreeMap<>();
+    if (list.isMissingNode()) {
+      return result;
+    }
+    if (!list.isArray()) {
+      area.problems.add(where + " must be a list");
+      return result;
+    }
+    for (JsonNode item : list) {
+      String name;
+      String text = "";
+      if (item.isTextual()) {
+        name = item.asText();
+      } else if (item.isObject() && item.size() == 1 && item.elements().next().isTextual()) {
+        name = item.fieldNames().next();
+        text = item.path(name).asText().trim();
+      } else {
+        area.problems.add(where + ": write '- case' or '- case: text', not " + item);
+        continue;
+      }
+      if (result.put(name, text) != null) {
+        area.problems.add(where + ": " + name + " is listed twice");
+      }
+    }
+    return result;
   }
 
   /** Reports files that are not a checklist or part of a case. */
@@ -337,21 +398,6 @@ final class DiffSuite {
     return unknown;
   }
 
-  private static Map<String, String> stringMap(Area area, JsonNode checklist, String key) {
-    Map<String, String> result = new TreeMap<>();
-    JsonNode node = checklist.path(key);
-    if (node.isMissingNode()) {
-      return result;
-    }
-    if (!node.isObject()) {
-      area.problems.add(CHECKLIST_FILE + ": " + key + " must be a mapping of name to text");
-      return result;
-    }
-    node.fields()
-        .forEachRemaining(entry -> result.put(entry.getKey(), entry.getValue().asText("")));
-    return result;
-  }
-
   private static Set<String> stringSet(Case testCase, JsonNode node, String key) {
     Set<String> result = new TreeSet<>();
     if (node.isArray()) {
@@ -394,12 +440,10 @@ final class DiffSuite {
     final Path dir;
     final String name;
     String object = "";
-    /** Every case this area should have. */
-    final Set<String> rows = new TreeSet<>();
-    /** The cases the schema asks for; only these can be not applicable. */
-    final Set<String> required = new TreeSet<>();
-    /** The cases someone added by hand, with a description. */
-    final Map<String, String> extras = new TreeMap<>();
+    /** Every case the checklist lists. */
+    final Set<String> listed = new TreeSet<>();
+    /** The listed cases without a description. */
+    final Set<String> standard = new TreeSet<>();
     /** Case name to the reason no case is needed. */
     final Map<String, String> skips = new TreeMap<>();
     /** Case name to a note on how the tool gets it wrong today. */
@@ -414,6 +458,13 @@ final class DiffSuite {
     final String oldFirstLine;
     /** What the first line of every new.yaml in this area starts with. */
     final String newFirstLine;
+
+    private void list(String name, String description) {
+      listed.add(name);
+      if (description.isEmpty()) {
+        standard.add(name);
+      }
+    }
 
     Area(Path dir) {
       this.dir = dir;

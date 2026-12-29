@@ -229,12 +229,12 @@ everything an older version writes differently needs a conversion case.
 directly, and some 3.0 changes are seen that the same change in 3.1 is not (a changed `type`, for
 example). The suite says nothing about how two 3.0 documents compare today.
 
-## Which cases a field needs
+## Standard and extra cases
 
 The official schema says what kind of value a field holds, and that decides which cases must exist.
-You do not list them anywhere.
+These are its **standard cases**:
 
-| The field is | Required cases | Meaning |
+| The field is | Standard cases | Meaning |
 |---|---|---|
 | a boolean | `set`, `unset` | absent to true; true to absent |
 | a value | `added`, `removed`, `changed` | applies to documentation and `x-` fields too |
@@ -250,30 +250,40 @@ Everything else is an **extra case**: someone thought it is worth testing.
 
 ## The checklist
 
-Every object has one `checklist.yaml`. It holds only what the schema cannot tell.
+Every object has one `checklist.yaml`. It lists every case, and below that only the exceptions.
 
 ```yaml
 title: Header Object                  # shown in the report
 reference: OAS 3.1.0 section 4.8.21   # optional
 
-not-applicable:                       # a required case that makes no sense here, and why
-  style/changed: a header only allows style simple
+cases:                                # everything we test, by field
+  required:
+    - set
+    - unset
+    - false-explicit: "required: false written explicitly, no change"
+  style:
+    - added
+    - removed
+    - changed
+  other:
+    - name-case-changed: header X-Rate respelled x-rate, no change
 
-extra-cases:                          # cases the schema does not ask for, and what they test
-  required/false-explicit: "required: false written explicitly, no change"
-  other/name-case-changed: header X-Rate respelled x-rate, no change
+not-applicable:                       # standard cases that make no sense here, and why
+  style:
+    - changed: a header only allows style simple
 
-known-failures:                       # cases the tool gets wrong today, and what it does
-  required/false-explicit: "reported as changed: an explicit default is treated as a difference"
+known-failures:                       # cases the tool gets wrong today, and how
+  required:
+    - false-explicit: "reported as changed: an explicit default is treated as a difference"
 ```
 
-- Names are `<field>/<case>`, the same as the folders. `not-applicable` can also name a whole field.
-- `limits: [maxLength, ...]` lists the fields that are limits. Only the Schema Object has them.
-- A conversion folder has only `title`, `cases` (every case with a description) and
-  `known-failures`.
-
-The usual reason for `not-applicable` is that the field is REQUIRED, so a document without it is
-invalid.
+- Every section is written the same way: the field, then its cases, as the folders are.
+- **A case with a description is an extra case; one without is a standard case.** The build checks
+  this against the schema.
+- A case that is not under `not-applicable` or `known-failures` passes.
+- The usual reason for `not-applicable` is that the field is REQUIRED, so a document without it is
+  invalid.
+- A conversion has no fields, so its `cases` and `known-failures` are plain lists.
 
 ## How completeness is checked
 
@@ -284,14 +294,14 @@ level at a time.
 |---|---|
 | object | the schema has an object without a folder, or a folder is not an object of the schema |
 | field | a folder is not a field of that object |
-| case | a required case has neither a folder nor a reason under `not-applicable`; so a new field fails until it has its cases |
+| case | the checklist does not list the standard cases of the field, or a listed case has neither a folder nor a reason under `not-applicable` |
 
 A few more checks keep the files in step:
 
-- every other case is described under `extra-cases`, and everything listed there exists;
-- `not-applicable` only names required cases, and `known-failures` only names existing cases;
-- a known failure that starts with `verdict:` really is only a wrong verdict, and any other one is
-  not.
+- every case folder is listed, and every case that is not standard has a description;
+- `not-applicable` only names standard cases, `known-failures` only names existing cases, and both
+  give a reason;
+- a case that is not a known failure passes, and a known failure fails.
 
 ### What this does not guarantee
 
@@ -319,28 +329,32 @@ that says what the tool does:
 
 ```yaml
 known-failures:
-  pattern/changed: "not detected: pattern is not compared"
-  description/changed: "reported on POST only; the response side is not seen"
-  example/added: "crashes with ClassCastException in SchemaDiff"
-  required/unset: "verdict: reported incompatible; making a request body optional is compatible"
+  pattern:
+    - changed: "not detected: pattern is not compared"
+  description:
+    - changed: reported on POST only; the response side is not seen
+  example:
+    - added: crashes with ClassCastException in SchemaDiff
+  required:
+    - unset: reported incompatible; making a request body optional is compatible
 ```
 
-Start the note with `verdict:` when the change is seen in the right place and only the
-classification differs. Never change `expected.yaml` to match the tool.
+The report works out on its own whether the change is missed or only gets the wrong verdict. Never
+change `expected.yaml` to match the tool.
 
 ### You found a bug or want to pin down a behaviour
 
 1. Find the folder of the object and the field: `fields/<object>/<field>/`. Use `other/` when the
    edit is not about one field.
-2. If it is a required case of the field, it already exists; look at it.
-3. Otherwise create the case folder with the three files, and describe it under `extra-cases` in the
-   object's checklist.
+2. If it is a standard case of the field, it already exists; look at it.
+3. Otherwise create the case folder with the three files, and list it with a description under `cases`
+   in the object's checklist.
 4. Run it. If the tool is wrong, list the case as a known failure and fix the tool in a separate
    change.
 
-### A required case makes no sense for a field
+### A standard case makes no sense for a field
 
-List it under `not-applicable` with the reason.
+Keep it under `cases`, and add it to `not-applicable` with the reason.
 
 ### A new version of the specification
 

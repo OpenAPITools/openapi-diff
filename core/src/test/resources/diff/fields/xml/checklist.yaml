@@ -1,24 +1,52 @@
 title: XML Object
-reference: "OAS 3.1.0 section 4.8.26"
+reference: OAS 3.1.0 section 4.8.26
 
-extra-cases:
-  attribute/false-explicit: "attribute: false written explicitly, must report no change"
-  wrapped/false-explicit: "wrapped: false written explicitly, must report no change"
+cases:
+  attribute:
+    - set
+    - unset
+    - false-explicit: "attribute: false written explicitly, must report no change"
+  name:
+    - added
+    - removed
+    - changed
+  namespace:
+    - added
+    - removed
+    - changed
+  prefix:
+    - added
+    - removed
+    - changed
+  wrapped:
+    - set
+    - unset
+    - false-explicit: "wrapped: false written explicitly, must report no change"
+  extension:
+    - added
+    - removed
+    - changed
 
 known-failures:
-  attribute/set: "not detected: the xml object is not compared"
-  attribute/unset: "not detected: the xml object is not compared"
-  extension/added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  extension/changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  extension/removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  name/added: "not detected: the xml object is not compared"
-  name/changed: "not detected: the xml object is not compared"
-  name/removed: "not detected: the xml object is not compared"
-  namespace/added: "not detected: the xml object is not compared"
-  namespace/changed: "not detected: the xml object is not compared"
-  namespace/removed: "not detected: the xml object is not compared"
-  prefix/added: "not detected: the xml object is not compared"
-  prefix/changed: "not detected: the xml object is not compared"
-  prefix/removed: "not detected: the xml object is not compared"
-  wrapped/set: "not detected: the xml object is not compared"
-  wrapped/unset: "not detected: the xml object is not compared"
+  attribute:
+    - set: "not detected: the xml object is not compared"
+    - unset: "not detected: the xml object is not compared"
+  name:
+    - added: "not detected: the xml object is not compared"
+    - removed: "not detected: the xml object is not compared"
+    - changed: "not detected: the xml object is not compared"
+  namespace:
+    - added: "not detected: the xml object is not compared"
+    - removed: "not detected: the xml object is not compared"
+    - changed: "not detected: the xml object is not compared"
+  prefix:
+    - added: "not detected: the xml object is not compared"
+    - removed: "not detected: the xml object is not compared"
+    - changed: "not detected: the xml object is not compared"
+  wrapped:
+    - set: "not detected: the xml object is not compared"
+    - unset: "not detected: the xml object is not compared"
+  extension:
+    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

@@ -1,14 +1,23 @@
 title: Paths Object
-reference: "OAS 3.1.0 section 4.8.8"
+reference: OAS 3.1.0 section 4.8.8
 
-extra-cases:
-  other/paths-reordered: "two paths swap places in the document: must report no change"
-  path/renamed: "a literal path segment renamed (/pets to /animals)"
-  path/template-parameter-renamed: "/pets/{petId} becomes /pets/{id}, parameter renamed with it: must report no change"
-  path/template-parameter-renamed-and-changed: "/pets/{petId} becomes /pets/{id} and the parameter type changes too"
-  path/trailing-slash-added: "/pets becomes /pets/ (a different path template)"
+cases:
+  path:
+    - added
+    - removed
+    - renamed: a literal path segment renamed (/pets to /animals)
+    - template-parameter-renamed: "/pets/{petId} becomes /pets/{id}, parameter renamed with it: must report no change"
+    - template-parameter-renamed-and-changed: /pets/{petId} becomes /pets/{id} and the parameter type changes too
+    - trailing-slash-added: /pets becomes /pets/ (a different path template)
+  extension:
+    - added
+    - removed
+    - changed
+  other:
+    - paths-reordered: "two paths swap places in the document: must report no change"
 
 known-failures:
-  extension/added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  extension/changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  extension/removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension:
+    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

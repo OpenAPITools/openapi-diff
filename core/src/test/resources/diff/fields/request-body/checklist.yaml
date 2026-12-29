@@ -1,12 +1,33 @@
 title: Request Body Object
-reference: "OAS 3.1.0 section 4.8.13"
+reference: OAS 3.1.0 section 4.8.13
+
+cases:
+  content:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+  description:
+    - added
+    - removed
+    - changed
+  required:
+    - set
+    - unset
+  extension:
+    - added
+    - removed
+    - changed
 
 not-applicable:
-  content/added: "content is REQUIRED; its entries are covered by content/entry-added"
-  content/removed: "content is REQUIRED; its entries are covered by content/entry-removed"
+  content:
+    - added: content is REQUIRED; its entries are covered by content/entry-added
+    - removed: content is REQUIRED; its entries are covered by content/entry-removed
 
 known-failures:
-  extension/added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  extension/changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  extension/removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  required/unset: "verdict: reported incompatible; making a request body optional is compatible (ChangedRequestBody ignores the direction of the change)"
+  required:
+    - unset: reported incompatible; making a request body optional is compatible (ChangedRequestBody ignores the direction of the change)
+  extension:
+    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

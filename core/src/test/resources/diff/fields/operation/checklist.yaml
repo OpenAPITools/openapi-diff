@@ -1,37 +1,99 @@
 title: Operation Object
-reference: "OAS 3.1.0 section 4.8.10"
+reference: OAS 3.1.0 section 4.8.10
+
+cases:
+  callbacks:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+  deprecated:
+    - set
+    - unset
+    - false-explicit: "deprecated: false written explicitly: must report no change"
+  description:
+    - added
+    - removed
+    - changed
+  externalDocs:
+    - added
+    - removed
+  operationId:
+    - added
+    - removed
+    - changed
+  parameters:
+    - added
+    - removed
+    - item-added
+    - item-removed
+    - reordered: "two parameters swap places: must report no change"
+  requestBody:
+    - added
+    - removed
+  responses:
+    - added
+    - removed
+  security:
+    - added
+    - removed
+    - item-added
+    - item-removed
+    - empty-overrides-root: "security: [] added, removing the root-level requirement"
+    - same-as-root: "operation-level security added that equals the root security: must report no change"
+  servers:
+    - added
+    - removed
+    - item-added
+    - item-removed
+    - same-as-root: "operation-level servers added that equal the root servers: must report no change"
+  summary:
+    - added
+    - removed
+    - changed
+  tags:
+    - added
+    - removed
+    - item-added
+    - item-removed
+  extension:
+    - added
+    - removed
+    - changed
 
 not-applicable:
-  responses: "responses is REQUIRED; its entries are in the responses folder"
-
-extra-cases:
-  deprecated/false-explicit: "deprecated: false written explicitly: must report no change"
-  parameters/reordered: "two parameters swap places: must report no change"
-  security/empty-overrides-root: "security: [] added, removing the root-level requirement"
-  security/same-as-root: "operation-level security added that equals the root security: must report no change"
-  servers/same-as-root: "operation-level servers added that equal the root servers: must report no change"
+  responses:
+    - added: responses is REQUIRED; its entries are in the responses folder
+    - removed: same as added
 
 known-failures:
-  callbacks/added: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
-  callbacks/entry-added: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
-  callbacks/entry-removed: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
-  callbacks/removed: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
-  deprecated/false-explicit: "reported as a change on GET /pets: OperationDiff compares deprecated with Objects.equals, so absent (null) differs from false"
-  deprecated/set: "verdict: reported compatible; deprecated is documentation only, so metadata (ChangedOperation.isCoreChanged returns COMPATIBLE for a deprecated change)"
-  deprecated/unset: "verdict: reported compatible; deprecated is documentation only, so metadata (ChangedOperation.isCoreChanged returns COMPATIBLE for a deprecated change)"
-  extension/added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  extension/changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  extension/removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  externalDocs/added: "not detected: OperationDiff ignores Operation.externalDocs"
-  externalDocs/removed: "not detected: OperationDiff ignores Operation.externalDocs"
-  security/added: "verdict: reported compatible; with no root security the operation was open, and now demands an API key, which is incompatible (the tool treats any added requirement as an extra alternative)"
-  security/empty-overrides-root: "verdict: reported incompatible via SECURITY_REQUIREMENTS_DECREASED; dropping the only requirement means no authentication is needed, which demands less of the client"
-  security/removed: "verdict: reported incompatible via SECURITY_REQUIREMENTS_DECREASED; with no root security the operation becomes open, which demands less of the client"
-  servers/added: "not detected: OperationDiff ignores Operation.servers"
-  servers/item-added: "not detected: OperationDiff ignores Operation.servers"
-  servers/item-removed: "not detected: OperationDiff ignores Operation.servers"
-  servers/removed: "not detected: OperationDiff ignores Operation.servers"
-  tags/added: "not detected: OperationDiff ignores Operation.tags"
-  tags/item-added: "not detected: OperationDiff ignores Operation.tags"
-  tags/item-removed: "not detected: OperationDiff ignores Operation.tags"
-  tags/removed: "not detected: OperationDiff ignores Operation.tags"
+  callbacks:
+    - added: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - removed: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - entry-added: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - entry-removed: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+  deprecated:
+    - set: reported compatible; deprecated is documentation only, so metadata (ChangedOperation.isCoreChanged returns COMPATIBLE for a deprecated change)
+    - unset: reported compatible; deprecated is documentation only, so metadata (ChangedOperation.isCoreChanged returns COMPATIBLE for a deprecated change)
+    - false-explicit: "reported as a change on GET /pets: OperationDiff compares deprecated with Objects.equals, so absent (null) differs from false"
+  externalDocs:
+    - added: "not detected: OperationDiff ignores Operation.externalDocs"
+    - removed: "not detected: OperationDiff ignores Operation.externalDocs"
+  security:
+    - added: reported compatible; with no root security the operation was open, and now demands an API key, which is incompatible (the tool treats any added requirement as an extra alternative)
+    - removed: reported incompatible via SECURITY_REQUIREMENTS_DECREASED; with no root security the operation becomes open, which demands less of the client
+    - empty-overrides-root: reported incompatible via SECURITY_REQUIREMENTS_DECREASED; dropping the only requirement means no authentication is needed, which demands less of the client
+  servers:
+    - added: "not detected: OperationDiff ignores Operation.servers"
+    - removed: "not detected: OperationDiff ignores Operation.servers"
+    - item-added: "not detected: OperationDiff ignores Operation.servers"
+    - item-removed: "not detected: OperationDiff ignores Operation.servers"
+  tags:
+    - added: "not detected: OperationDiff ignores Operation.tags"
+    - removed: "not detected: OperationDiff ignores Operation.tags"
+    - item-added: "not detected: OperationDiff ignores Operation.tags"
+    - item-removed: "not detected: OperationDiff ignores Operation.tags"
+  extension:
+    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

@@ -1,31 +1,60 @@
 title: Encoding Object
-reference: "OAS 3.1.0 section 4.8.15"
+reference: OAS 3.1.0 section 4.8.15
 
-extra-cases:
-  contentType/default-explicit: "contentType application/octet-stream written explicitly for a binary part (the default), no change"
-  contentType/item-added: "contentType image/png widened to the list image/png, image/jpeg"
-  explode/false-on-form: "explode: false added for style form (default for form is true)"
-  explode/true-explicit-on-form: "explode: true written explicitly for style form (the default), no change"
-  headers/content-type-entry-added: "a Content-Type entry added to headers (the spec says it SHALL be ignored), no change"
-  style/form-explicit: "style: form written explicitly (the default), no change"
+cases:
+  allowReserved:
+    - set
+    - unset
+  contentType:
+    - added
+    - removed
+    - changed
+    - default-explicit: contentType application/octet-stream written explicitly for a binary part (the default), no change
+    - item-added: contentType image/png widened to the list image/png, image/jpeg
+  explode:
+    - set
+    - unset
+    - false-on-form: "explode: false added for style form (default for form is true)"
+    - true-explicit-on-form: "explode: true written explicitly for style form (the default), no change"
+  headers:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - content-type-entry-added: a Content-Type entry added to headers (the spec says it SHALL be ignored), no change
+  style:
+    - added
+    - removed
+    - changed
+    - form-explicit: "style: form written explicitly (the default), no change"
+  extension:
+    - added
+    - removed
+    - changed
 
 known-failures:
-  allowReserved/set: "not detected: the encoding map of a media type is not compared"
-  allowReserved/unset: "not detected: the encoding map of a media type is not compared"
-  contentType/added: "not detected: the encoding map of a media type is not compared"
-  contentType/changed: "not detected: the encoding map of a media type is not compared"
-  contentType/item-added: "not detected: the encoding map of a media type is not compared"
-  contentType/removed: "not detected: the encoding map of a media type is not compared"
-  explode/false-on-form: "not detected: the encoding map of a media type is not compared"
-  explode/set: "not detected: the encoding map of a media type is not compared"
-  explode/unset: "not detected: the encoding map of a media type is not compared"
-  extension/added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  extension/changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  extension/removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  headers/added: "not detected: the encoding map of a media type is not compared"
-  headers/entry-added: "not detected: the encoding map of a media type is not compared"
-  headers/entry-removed: "not detected: the encoding map of a media type is not compared"
-  headers/removed: "not detected: the encoding map of a media type is not compared"
-  style/added: "not detected: the encoding map of a media type is not compared"
-  style/changed: "not detected: the encoding map of a media type is not compared"
-  style/removed: "not detected: the encoding map of a media type is not compared"
+  allowReserved:
+    - set: "not detected: the encoding map of a media type is not compared"
+    - unset: "not detected: the encoding map of a media type is not compared"
+  contentType:
+    - added: "not detected: the encoding map of a media type is not compared"
+    - removed: "not detected: the encoding map of a media type is not compared"
+    - changed: "not detected: the encoding map of a media type is not compared"
+    - item-added: "not detected: the encoding map of a media type is not compared"
+  explode:
+    - set: "not detected: the encoding map of a media type is not compared"
+    - unset: "not detected: the encoding map of a media type is not compared"
+    - false-on-form: "not detected: the encoding map of a media type is not compared"
+  headers:
+    - added: "not detected: the encoding map of a media type is not compared"
+    - removed: "not detected: the encoding map of a media type is not compared"
+    - entry-added: "not detected: the encoding map of a media type is not compared"
+    - entry-removed: "not detected: the encoding map of a media type is not compared"
+  style:
+    - added: "not detected: the encoding map of a media type is not compared"
+    - removed: "not detected: the encoding map of a media type is not compared"
+    - changed: "not detected: the encoding map of a media type is not compared"
+  extension:
+    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

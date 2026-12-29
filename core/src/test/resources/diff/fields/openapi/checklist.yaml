@@ -1,56 +1,111 @@
 title: OpenAPI Object
-reference: "OAS 3.1.0 section 4.8.1"
+reference: OAS 3.1.0 section 4.8.1
+
+cases:
+  components:
+    - added
+    - removed
+  externalDocs:
+    - added
+    - removed
+  info:
+    - added
+    - removed
+  jsonSchemaDialect:
+    - added
+    - removed
+    - changed
+    - default-written-no-change: "jsonSchemaDialect set to the OAS base dialect, which is the default: no change"
+  openapi:
+    - added
+    - removed
+    - changed
+    - patch-version-changed-no-change: "openapi 3.1.0 replaced by 3.1.1: same API, must report no change"
+  paths:
+    - added
+    - removed
+    - added-to-webhooks-only: a document with only webhooks gains paths with GET /pets
+    - empty-omitted-no-change: "paths: {} omitted in a document with only components: no change"
+    - empty-omitted-webhooks-only-no-change: "paths: {} omitted in a document with only webhooks: no change"
+    - removed-leaving-webhooks-only: paths with GET /pets removed, leaving a document with only webhooks
+  security:
+    - added
+    - removed
+    - item-added
+    - item-removed
+  servers:
+    - added
+    - removed
+    - item-added
+    - item-removed
+    - default-written-no-change: "absent servers replaced by the default [{url: /}]"
+    - empty-written-no-change: absent servers replaced by an empty array
+  tags:
+    - added
+    - removed
+    - item-added
+    - item-removed
+  webhooks:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - operation-added: a put operation added to an existing webhook
+    - operation-description-changed: the description of a webhook operation changes
+    - operation-removed: a put operation removed from an existing webhook
+    - ref-equivalent-inline: "an inline webhook replaced by a $ref to an identical components/pathItems entry: must report no change"
+    - ref-target-changed: "a webhook that is a $ref to components/pathItems: the referenced item's request body property changes type"
+    - reordered: "two webhooks swap places: must report no change"
+    - request-body-schema-type-changed: a property of the webhook request body changes from string to integer
+  extension:
+    - added
+    - removed
+    - changed
 
 not-applicable:
-  info: "required field"
-  openapi/added: "required field; a document without it is not OpenAPI"
-  openapi/changed: "the only valid values are 3.1.x patch levels, which mean the same; see openapi/patch-version-changed-no-change"
-  openapi/removed: "required field; a document without it is not OpenAPI"
-
-extra-cases:
-  jsonSchemaDialect/default-written-no-change: "jsonSchemaDialect set to the OAS base dialect, which is the default: no change"
-  openapi/patch-version-changed-no-change: "openapi 3.1.0 replaced by 3.1.1: same API, must report no change"
-  paths/added-to-webhooks-only: "a document with only webhooks gains paths with GET /pets"
-  paths/empty-omitted-no-change: "paths: {} omitted in a document with only components: no change"
-  paths/empty-omitted-webhooks-only-no-change: "paths: {} omitted in a document with only webhooks: no change"
-  paths/removed-leaving-webhooks-only: "paths with GET /pets removed, leaving a document with only webhooks"
-  servers/default-written-no-change: "absent servers replaced by the default [{url: /}]"
-  servers/empty-written-no-change: "absent servers replaced by an empty array"
-  webhooks/operation-added: "a put operation added to an existing webhook"
-  webhooks/operation-description-changed: "the description of a webhook operation changes"
-  webhooks/operation-removed: "a put operation removed from an existing webhook"
-  webhooks/ref-equivalent-inline: "an inline webhook replaced by a $ref to an identical components/pathItems entry: must report no change"
-  webhooks/ref-target-changed: "a webhook that is a $ref to components/pathItems: the referenced item's request body property changes type"
-  webhooks/reordered: "two webhooks swap places: must report no change"
-  webhooks/request-body-schema-type-changed: "a property of the webhook request body changes from string to integer"
+  info:
+    - added: required field
+    - removed: same as added
+  openapi:
+    - added: required field; a document without it is not OpenAPI
+    - removed: required field; a document without it is not OpenAPI
+    - changed: the only valid values are 3.1.x patch levels, which mean the same; see openapi/patch-version-changed-no-change
 
 known-failures:
-  components/added: "not detected: unused components are not compared"
-  components/removed: "not detected: unused components are not compared"
-  extension/added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  extension/changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  extension/removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-  externalDocs/added: "not detected: externalDocs is not compared"
-  externalDocs/removed: "not detected: externalDocs is not compared"
-  jsonSchemaDialect/added: "not detected: jsonSchemaDialect is not compared, so no operation is reported"
-  jsonSchemaDialect/changed: "not detected: jsonSchemaDialect is not compared, so no operation is reported"
-  jsonSchemaDialect/removed: "not detected: jsonSchemaDialect is not compared, so no operation is reported"
-  security/added: "verdict: reported compatible; the new requirement counts as an added alternative, but there was no requirement before, so anonymous access is lost"
-  security/removed: "verdict: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); removing all security makes the operation anonymous, which is compatible"
-  servers/added: "not detected: root servers are not compared"
-  servers/item-added: "not detected: root servers are not compared"
-  servers/item-removed: "not detected: root servers are not compared"
-  servers/removed: "not detected: root servers are not compared"
-  tags/added: "not detected: tags are not compared"
-  tags/item-added: "not detected: tags are not compared"
-  tags/item-removed: "not detected: tags are not compared"
-  tags/removed: "not detected: tags are not compared"
-  webhooks/added: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
-  webhooks/entry-added: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
-  webhooks/entry-removed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
-  webhooks/operation-added: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
-  webhooks/operation-description-changed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
-  webhooks/operation-removed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
-  webhooks/ref-target-changed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
-  webhooks/removed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
-  webhooks/request-body-schema-type-changed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+  components:
+    - added: "not detected: unused components are not compared"
+    - removed: "not detected: unused components are not compared"
+  externalDocs:
+    - added: "not detected: externalDocs is not compared"
+    - removed: "not detected: externalDocs is not compared"
+  jsonSchemaDialect:
+    - added: "not detected: jsonSchemaDialect is not compared, so no operation is reported"
+    - removed: "not detected: jsonSchemaDialect is not compared, so no operation is reported"
+    - changed: "not detected: jsonSchemaDialect is not compared, so no operation is reported"
+  security:
+    - added: reported compatible; the new requirement counts as an added alternative, but there was no requirement before, so anonymous access is lost
+    - removed: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); removing all security makes the operation anonymous, which is compatible
+  servers:
+    - added: "not detected: root servers are not compared"
+    - removed: "not detected: root servers are not compared"
+    - item-added: "not detected: root servers are not compared"
+    - item-removed: "not detected: root servers are not compared"
+  tags:
+    - added: "not detected: tags are not compared"
+    - removed: "not detected: tags are not compared"
+    - item-added: "not detected: tags are not compared"
+    - item-removed: "not detected: tags are not compared"
+  webhooks:
+    - added: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+    - removed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+    - entry-added: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+    - entry-removed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+    - operation-added: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+    - operation-description-changed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+    - operation-removed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+    - ref-target-changed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+    - request-body-schema-type-changed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+  extension:
+    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

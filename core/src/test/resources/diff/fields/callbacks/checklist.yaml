@@ -1,22 +1,32 @@
 title: Callback Object
-reference: "OAS 3.1.0 section 4.8.18"
+reference: OAS 3.1.0 section 4.8.18
 
-extra-cases:
-  expression/changed: "a callback moves to another expression"
-  expression/operation-added: "a second operation (put) added to the callback path item"
-  expression/operation-removed: "an operation (put) removed from the callback path item"
-  expression/operation-request-body-required-set: "the callback operation's request body becomes required"
-  expression/operation-request-body-schema-changed: "the request body schema of a callback operation changes type"
-  ref/equivalent-inline: "an inline callback replaced by a $ref to an identical components callback: must report no change"
+cases:
+  expression:
+    - added
+    - removed
+    - changed: a callback moves to another expression
+    - operation-added: a second operation (put) added to the callback path item
+    - operation-removed: an operation (put) removed from the callback path item
+    - operation-request-body-required-set: the callback operation's request body becomes required
+    - operation-request-body-schema-changed: the request body schema of a callback operation changes type
+  extension:
+    - added
+    - removed
+    - changed
+  ref:
+    - equivalent-inline: "an inline callback replaced by a $ref to an identical components callback: must report no change"
 
 known-failures:
-  expression/added: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
-  expression/changed: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
-  expression/operation-added: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
-  expression/operation-removed: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
-  expression/operation-request-body-required-set: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
-  expression/operation-request-body-schema-changed: "not detected: callbacks are not compared"
-  expression/removed: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
-  extension/added: "not compared: the parser rejects an x- field on a callback (is not of type object)"
-  extension/changed: "not compared: the parser rejects an x- field on a callback (is not of type object)"
-  extension/removed: "not compared: the parser rejects an x- field on a callback (is not of type object)"
+  expression:
+    - added: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - removed: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - changed: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - operation-added: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - operation-removed: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - operation-request-body-required-set: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - operation-request-body-schema-changed: "not detected: callbacks are not compared"
+  extension:
+    - added: "not compared: the parser rejects an x- field on a callback (is not of type object)"
+    - removed: "not compared: the parser rejects an x- field on a callback (is not of type object)"
+    - changed: "not compared: the parser rejects an x- field on a callback (is not of type object)"

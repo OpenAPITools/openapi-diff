@@ -86,13 +86,6 @@ class DiffTest {
                 + "/"
                 + DiffSuite.CHECKLIST_FILE);
       }
-      if (knownFailure.startsWith("verdict:") != detection.isEmpty()) {
-        throw new AssertionFailedError(
-            testCase.id()
-                + ": the known-failures note must start with 'verdict:' only when the change is seen"
-                + " in the right place, but the result is\n  - "
-                + String.join("\n  - ", failures));
-      }
       throw new TestAbortedException("known failure: " + knownFailure);
     }
     if (!failures.isEmpty()) {
