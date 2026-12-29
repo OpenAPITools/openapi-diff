@@ -66,19 +66,19 @@ not-applicable:
     - removed: a header only allows style simple, the default; see style/simple-explicit
     - changed: a header only allows style simple, the default; see style/simple-explicit
 
-known-failures:
+skipped:
   deprecated:
-    - set: reported compatible; deprecated is documentation only (metadata)
-    - unset: reported compatible; deprecated is documentation only (metadata)
+    - set: "bug: reported compatible; deprecated is documentation only (metadata)"
+    - unset: "bug: reported compatible; deprecated is documentation only (metadata)"
   required:
-    - set: reported incompatible (RESPONSE_HEADER_REQUIRED_INCREASED); a response header that is now guaranteed is compatible for clients
-    - false-explicit: "reported on GET /pets: required absent and required false are compared as different values"
+    - set: "bug: reported incompatible (RESPONSE_HEADER_REQUIRED_INCREASED); a response header that is now guaranteed is compatible for clients"
+    - false-explicit: "bug: reported on GET /pets: required absent and required false are compared as different values"
   schema:
-    - changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - changed: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
   extension:
-    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - added: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
   other:
-    - content-type-header-added: "reported on GET /pets: a response header named Content-Type is treated as a new header instead of being ignored"
-    - name-case-changed: "reported on GET /pets: response header names are compared case-sensitively (x-rate-limit seen as new, X-Rate-Limit as removed)"
+    - content-type-header-added: "bug: reported on GET /pets: a response header named Content-Type is treated as a new header instead of being ignored"
+    - name-case-changed: "bug: reported on GET /pets: response header names are compared case-sensitively (x-rate-limit seen as new, X-Rate-Limit as removed)"

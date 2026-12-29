@@ -41,30 +41,30 @@ not-applicable:
     - added: required field
     - removed: required field
 
-known-failures:
+skipped:
   contact:
-    - added: "not detected: the Info Object is not compared"
-    - removed: "not detected: the Info Object is not compared"
+    - added: "not covered yet: the Info Object is not compared"
+    - removed: "not covered yet: the Info Object is not compared"
   description:
-    - added: "not detected: the Info Object is not compared"
-    - removed: "not detected: the Info Object is not compared"
-    - changed: "not detected: the Info Object is not compared"
+    - added: "not covered yet: the Info Object is not compared"
+    - removed: "not covered yet: the Info Object is not compared"
+    - changed: "not covered yet: the Info Object is not compared"
   license:
-    - added: the parser rejects new.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either
-    - removed: the parser rejects old.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either
+    - added: "not covered yet: the parser rejects new.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"
+    - removed: "not covered yet: the parser rejects old.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"
   summary:
-    - added: "not detected: the Info Object is not compared"
-    - removed: "not detected: the Info Object is not compared"
-    - changed: "not detected: the Info Object is not compared"
+    - added: "not covered yet: the Info Object is not compared"
+    - removed: "not covered yet: the Info Object is not compared"
+    - changed: "not covered yet: the Info Object is not compared"
   termsOfService:
-    - added: "not detected: the Info Object is not compared"
-    - removed: "not detected: the Info Object is not compared"
-    - changed: "not detected: the Info Object is not compared"
+    - added: "not covered yet: the Info Object is not compared"
+    - removed: "not covered yet: the Info Object is not compared"
+    - changed: "not covered yet: the Info Object is not compared"
   title:
-    - changed: "not detected: the Info Object is not compared"
+    - changed: "not covered yet: the Info Object is not compared"
   version:
-    - changed: "not detected: the Info Object is not compared"
+    - changed: "not covered yet: the Info Object is not compared"
   extension:
-    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - added: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

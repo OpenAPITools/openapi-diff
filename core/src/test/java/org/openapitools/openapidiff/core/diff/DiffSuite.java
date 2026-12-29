@@ -44,12 +44,14 @@ final class DiffSuite {
   /** Allowed in every object: the case is about the {@code $ref} used in its place. */
   private static final String REF = "ref";
 
+  /** What we plan to do about a skipped case; its reason starts with one of these. */
+  static final List<String> SKIP_LABELS = Arrays.asList("not covered yet", "bug", "won't cover");
+
   static final OasSchema SCHEMA = OasSchema.load();
 
   private static final ObjectMapper YAML = new ObjectMapper(new YAMLFactory());
   private static final Set<String> CHECKLIST_KEYS =
-      new TreeSet<>(
-          Arrays.asList("title", "reference", "cases", "not-applicable", "known-failures"));
+      new TreeSet<>(Arrays.asList("title", "reference", "cases", "not-applicable", "skipped"));
   private static final Set<String> EXPECTED_KEYS =
       new TreeSet<>(Arrays.asList("changed", "operations", "added", "removed", "result", "note"));
 
@@ -151,11 +153,12 @@ final class DiffSuite {
         .forEach(field -> checkStandardCases(area, field, fields.get(field), new TreeMap<>()));
 
     byField(area, checklist, "not-applicable")
-        .forEach((field, cases) -> cases.forEach((n, why) -> area.skips.put(field + "/" + n, why)));
-    byField(area, checklist, "known-failures")
         .forEach(
             (field, cases) ->
-                cases.forEach((n, why) -> area.knownFailures.put(field + "/" + n, why)));
+                cases.forEach((n, why) -> area.notApplicable.put(field + "/" + n, why)));
+    byField(area, checklist, "skipped")
+        .forEach(
+            (field, cases) -> cases.forEach((n, why) -> area.skipped.put(field + "/" + n, why)));
 
     for (Path fieldDir : directories(dir)) {
       String field = fieldDir.getFileName().toString();
@@ -210,7 +213,7 @@ final class DiffSuite {
               }
               area.list(name, description);
             });
-    area.knownFailures.putAll(texts(area, checklist.path("known-failures"), "known-failures"));
+    area.skipped.putAll(texts(area, checklist.path("skipped"), "skipped"));
     for (Path caseDir : directories(dir)) {
       String name = caseDir.getFileName().toString();
       area.cases.put(name, loadCase(area, caseDir, name));
@@ -445,9 +448,9 @@ final class DiffSuite {
     /** The listed cases without a description. */
     final Set<String> standard = new TreeSet<>();
     /** Case name to the reason no case is needed. */
-    final Map<String, String> skips = new TreeMap<>();
-    /** Case name to a note on how the tool gets it wrong today. */
-    final Map<String, String> knownFailures = new TreeMap<>();
+    final Map<String, String> notApplicable = new TreeMap<>();
+    /** Case name to its label and the reason, see {@link DiffSuite#SKIP_LABELS}. */
+    final Map<String, String> skipped = new TreeMap<>();
 
     final Map<String, Case> cases = new TreeMap<>();
     final List<String> problems = new ArrayList<>();

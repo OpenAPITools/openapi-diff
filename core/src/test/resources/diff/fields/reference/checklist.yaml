@@ -25,10 +25,10 @@ not-applicable:
     - removed: same as added
     - changed: same as added
 
-known-failures:
+skipped:
   description:
-    - added: "not detected: the description next to the $ref is dropped, and the tool compares only the referenced component, which is unchanged"
-    - removed: "not detected: the description next to the $ref is dropped, and the tool compares only the referenced component, which is unchanged"
-    - changed: "not detected: the description next to the $ref is dropped, and the tool compares only the referenced component, which is unchanged"
-    - on-request-body-changed: "not detected: the description next to the $ref is dropped, and the tool compares only the referenced component, which is unchanged"
-    - on-response-changed: "not detected: the description next to the $ref is dropped, and the tool compares only the referenced component, which is unchanged"
+    - added: "not covered yet: the description next to the $ref is dropped, and the tool compares only the referenced component, which is unchanged"
+    - removed: "not covered yet: the description next to the $ref is dropped, and the tool compares only the referenced component, which is unchanged"
+    - changed: "not covered yet: the description next to the $ref is dropped, and the tool compares only the referenced component, which is unchanged"
+    - on-request-body-changed: "not covered yet: the description next to the $ref is dropped, and the tool compares only the referenced component, which is unchanged"
+    - on-response-changed: "not covered yet: the description next to the $ref is dropped, and the tool compares only the referenced component, which is unchanged"

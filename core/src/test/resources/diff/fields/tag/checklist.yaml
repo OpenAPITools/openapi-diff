@@ -23,17 +23,17 @@ not-applicable:
     - added: name is REQUIRED
     - removed: name is REQUIRED
 
-known-failures:
+skipped:
   description:
-    - added: "not detected: root tags are not compared"
-    - removed: "not detected: root tags are not compared"
-    - changed: "not detected: root tags are not compared"
+    - added: "not covered yet: root tags are not compared"
+    - removed: "not covered yet: root tags are not compared"
+    - changed: "not covered yet: root tags are not compared"
   externalDocs:
-    - added: "not detected: root tags are not compared"
-    - removed: "not detected: root tags are not compared"
+    - added: "not covered yet: root tags are not compared"
+    - removed: "not covered yet: root tags are not compared"
   name:
-    - changed: "not detected: root tags are not compared"
+    - changed: "not covered yet: root tags are not compared"
   extension:
-    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - added: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

@@ -63,7 +63,7 @@ class DiffMetaTest {
     List<String> missing = new ArrayList<>();
     for (Area area : DiffSuite.areas()) {
       for (String name : area.listed) {
-        if (!area.cases.containsKey(name) && !area.skips.containsKey(name)) {
+        if (!area.cases.containsKey(name) && !area.notApplicable.containsKey(name)) {
           missing.add(area.name + "/" + name);
         }
       }
@@ -79,11 +79,11 @@ class DiffMetaTest {
         if (!area.listed.contains(name)) {
           stray.add(area.name + "/" + name + ": not listed under cases");
         }
-        if (area.skips.containsKey(name)) {
+        if (area.notApplicable.containsKey(name)) {
           stray.add(area.name + "/" + name + ": has a folder and is also not-applicable");
         }
       }
-      area.skips.forEach(
+      area.notApplicable.forEach(
           (name, reason) -> {
             if (!area.standard.contains(name)) {
               stray.add(area.name + "/" + name + ": not-applicable is only for standard cases");
@@ -92,13 +92,18 @@ class DiffMetaTest {
               stray.add(area.name + "/" + name + ": not-applicable needs a reason");
             }
           });
-      area.knownFailures.forEach(
+      area.skipped.forEach(
           (name, reason) -> {
             if (!area.cases.containsKey(name)) {
-              stray.add(area.name + "/" + name + ": known failure has no case folder");
+              stray.add(area.name + "/" + name + ": skipped, but has no case folder");
             }
-            if (reason.isEmpty()) {
-              stray.add(area.name + "/" + name + ": known failure needs a reason");
+            if (DiffSuite.SKIP_LABELS.stream().noneMatch(label -> reason.matches(label + ": .+"))) {
+              stray.add(
+                  area.name
+                      + "/"
+                      + name
+                      + ": write a label and the reason, the labels are "
+                      + DiffSuite.SKIP_LABELS);
             }
           });
     }

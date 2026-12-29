@@ -30,12 +30,12 @@ cases:
     - operation-security-removed: operation security removed, no global security
     - requirement-order-changed-no-change: "alternatives listed in another order: no change"
 
-known-failures:
+skipped:
   scheme:
-    - removed: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); the requirement is seen as removed and replaced, but demanding fewer schemes is compatible
-    - removed-on-root: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); the requirement is seen as removed and replaced, but demanding fewer schemes is compatible
+    - removed: "bug: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); the requirement is seen as removed and replaced, but demanding fewer schemes is compatible"
+    - removed-on-root: "bug: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); the requirement is seen as removed and replaced, but demanding fewer schemes is compatible"
   other:
-    - operation-override-empty-added: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); opting out of global security makes the operation anonymous, which is compatible
-    - operation-security-added: reported compatible; the new requirement counts as an added alternative, but there was no requirement before, so anonymous access is lost
-    - operation-security-cleared: "reported incompatible (SECURITY_REQUIREMENTS_DECREASED); security: [] makes the operation anonymous, which is compatible"
-    - operation-security-removed: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); removing all security makes the operation anonymous, which is compatible
+    - operation-override-empty-added: "bug: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); opting out of global security makes the operation anonymous, which is compatible"
+    - operation-security-added: "bug: reported compatible; the new requirement counts as an added alternative, but there was no requirement before, so anonymous access is lost"
+    - operation-security-cleared: "bug: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); security: [] makes the operation anonymous, which is compatible"
+    - operation-security-removed: "bug: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); removing all security makes the operation anonymous, which is compatible"

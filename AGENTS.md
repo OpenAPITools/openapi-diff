@@ -145,7 +145,8 @@ java -jar cli/target/openapi-diff-cli-*-all.jar --help
   Do not add JUnit tests for diff behaviour; `TESTING.md` lists the few things a case cannot
   express.
 - Cases state what a correct tool reports. If the tool disagrees, list the case under
-  `known-failures` in the object's `checklist.yaml`; never bend `expected.yaml` to current behaviour.
+  `skipped` in the object's `checklist.yaml` with a label (`not covered yet` or `bug`; `won't cover` is
+  the maintainer's decision); never bend `expected.yaml` to current behaviour.
 - Plain unit tests are for code that is not diff behaviour (CLI, Maven plugin, utilities).
 
 ## Breaking changes

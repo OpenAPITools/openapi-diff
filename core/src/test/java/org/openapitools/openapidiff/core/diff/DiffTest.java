@@ -68,26 +68,26 @@ class DiffTest {
   }
 
   private static void run(Case testCase) {
-    String knownFailure = testCase.area.knownFailures.get(testCase.name);
+    String skipReason = testCase.area.skipped.get(testCase.name);
     List<String> failures = check(testCase);
     if (failures.isEmpty()) {
       failures = checkVerdict(testCase);
     }
-    Outcome outcome = new Outcome(failures, knownFailure);
+    Outcome outcome = new Outcome(failures, skipReason);
     synchronized (OUTCOMES) {
       OUTCOMES.put(testCase.id(), outcome);
     }
     System.out.println(line(testCase, outcome));
-    if (knownFailure != null) {
+    if (skipReason != null) {
       if (failures.isEmpty()) {
         throw new AssertionFailedError(
             testCase.id()
-                + " passes now: remove it from known-failures in "
+                + " passes now: remove it from skipped in "
                 + testCase.area.name
                 + "/"
                 + DiffSuite.CHECKLIST_FILE);
       }
-      throw new TestAbortedException("known failure: " + knownFailure);
+      throw new TestAbortedException("skipped, " + skipReason);
     }
     if (!failures.isEmpty()) {
       throw new AssertionFailedError(testCase.id() + "\n  - " + String.join("\n  - ", failures));
@@ -96,13 +96,13 @@ class DiffTest {
 
   /** One console line per case, so a Maven run shows each case and not only the class total. */
   private static String line(Case testCase, Outcome outcome) {
-    if (outcome.knownFailure == null) {
+    if (outcome.skipReason == null) {
       return (outcome.passed() ? "  PASS   " : "  FAIL   ") + testCase.id();
     }
     if (outcome.passed()) {
-      return "  FAIL   " + testCase.id() + "  (listed as a known failure, but passes)";
+      return "  FAIL   " + testCase.id() + "  (skipped, but passes now)";
     }
-    return "  KNOWN  " + testCase.id() + "  (" + outcome.knownFailure + ")";
+    return "  SKIP   " + testCase.id() + "  (" + outcome.skipReason + ")";
   }
 
   /** Returns every way the case fails; empty when it passes. */
@@ -212,11 +212,11 @@ class DiffTest {
   /** What happened when a case ran, kept for the report. */
   static final class Outcome {
     final List<String> failures;
-    final String knownFailure;
+    final String skipReason;
 
-    Outcome(List<String> failures, String knownFailure) {
+    Outcome(List<String> failures, String skipReason) {
       this.failures = failures;
-      this.knownFailure = knownFailure;
+      this.skipReason = skipReason;
     }
 
     boolean passed() {

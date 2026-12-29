@@ -28,18 +28,18 @@ cases:
     - removed
     - changed
 
-known-failures:
+skipped:
   encoding:
-    - added: "not detected: the encoding map of a media type is not compared"
-    - removed: "not detected: the encoding map of a media type is not compared"
-    - entry-added: "not detected: the encoding map of a media type is not compared"
-    - entry-removed: "not detected: the encoding map of a media type is not compared"
+    - added: "not covered yet: the encoding map of a media type is not compared"
+    - removed: "not covered yet: the encoding map of a media type is not compared"
+    - entry-added: "not covered yet: the encoding map of a media type is not compared"
+    - entry-removed: "not covered yet: the encoding map of a media type is not compared"
   schema:
-    - added: GET /pets reported incompatible; adding a schema to a response that had none only narrows what clients receive (compatible)
-    - removed: POST /pets reported incompatible; removing the schema from a request body means the API accepts anything (compatible)
-    - changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
-    - changed-in-multipart: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - added: "bug: GET /pets reported incompatible; adding a schema to a response that had none only narrows what clients receive (compatible)"
+    - removed: "bug: POST /pets reported incompatible; removing the schema from a request body means the API accepts anything (compatible)"
+    - changed: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - changed-in-multipart: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
   extension:
-    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - added: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

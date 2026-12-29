@@ -19,20 +19,20 @@ cases:
     - removed
     - changed
 
-known-failures:
+skipped:
   email:
-    - added: "not detected: the Info Object (and its contact) is not compared"
-    - removed: "not detected: the Info Object (and its contact) is not compared"
-    - changed: "not detected: the Info Object (and its contact) is not compared"
+    - added: "not covered yet: the Info Object (and its contact) is not compared"
+    - removed: "not covered yet: the Info Object (and its contact) is not compared"
+    - changed: "not covered yet: the Info Object (and its contact) is not compared"
   name:
-    - added: "not detected: the Info Object (and its contact) is not compared"
-    - removed: "not detected: the Info Object (and its contact) is not compared"
-    - changed: "not detected: the Info Object (and its contact) is not compared"
+    - added: "not covered yet: the Info Object (and its contact) is not compared"
+    - removed: "not covered yet: the Info Object (and its contact) is not compared"
+    - changed: "not covered yet: the Info Object (and its contact) is not compared"
   url:
-    - added: "not detected: the Info Object (and its contact) is not compared"
-    - removed: "not detected: the Info Object (and its contact) is not compared"
-    - changed: "not detected: the Info Object (and its contact) is not compared"
+    - added: "not covered yet: the Info Object (and its contact) is not compared"
+    - removed: "not covered yet: the Info Object (and its contact) is not compared"
+    - changed: "not covered yet: the Info Object (and its contact) is not compared"
   extension:
-    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - added: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

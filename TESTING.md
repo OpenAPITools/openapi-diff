@@ -29,7 +29,7 @@ The official JSON Schema of OpenAPI 3.1 decides that, and the build checks every
        ↓
 3. folders             every listed case must exist
        ↓
-4. running the cases   each one must pass, or be a known failure
+4. running the cases   each one must pass, or be skipped with a reason
 ```
 
 The same steps for one field, `required` of a Parameter:
@@ -43,7 +43,8 @@ If a step does not follow from the one before, the build fails. There are two ex
 a written reason:
 
 - **not applicable**: the case makes no sense for this field, so it has no folder;
-- **known failure**: the tool gets the case wrong today. These are the gaps in the tool.
+- **skipped**: the tool gets the case wrong today. The case still runs, and when it starts to pass, the
+  build fails until it is no longer listed as skipped.
 
 Two things do not come from the schema. **Extra cases** are added by hand when someone thinks an edit
 is worth testing. **Conversion cases** check that the same API written in two versions of OpenAPI is
@@ -56,9 +57,8 @@ reported as unchanged.
 ./mvnw -pl core -Dtest=DiffTest -Ddiff=fields/schema/ test    # cases whose path contains this text
 ```
 
-Each case prints `PASS`, `KNOWN` (a known failure, which Maven counts as skipped) or `FAIL`. So a green
-build with many skipped tests is normal. A full run writes all known failures to
-`core/target/diff-report.md`.
+Each case prints `PASS`, `SKIP` or `FAIL`. A green build with many skipped tests is normal. A full run
+writes all skipped cases to `core/target/diff-report.md`.
 
 ## Adding or changing a case
 
@@ -66,14 +66,22 @@ build with many skipped tests is normal. A full run writes all known failures to
 case for it, add the folder and list it in the object's `checklist.yaml` with a description. Use
 `other/` when the edit is not about one field.
 
-**The tool gets a case wrong.** Check the case first. If it is right, add it to `known-failures` and say
-what the tool does. Never change `expected.yaml` to match the tool.
+**The tool gets a case wrong.** Check the case first. If it is right, add it to `skipped` with a label
+that says what we plan to do, and the reason:
+
+| Label | Meaning |
+|---|---|
+| `not covered yet` | the tool does not support this; we add it |
+| `bug` | the tool supports this, but the answer is wrong; we fix it |
+| `won't cover` | we decided not to support this, and the reason says why |
+
+Never change `expected.yaml` to match the tool, not even for `won't cover`.
 
 **You fixed the tool.** Cases that pass now show as `FAIL` with "passes now". Remove them from
-`known-failures`.
+`skipped`.
 
-Add cases and fix the tool in separate changes: first the cases with their known failures, then the
-fix.
+Add cases and fix the tool in separate changes: first the cases, skipped where the tool is wrong, then
+the fix.
 
 ## Folders
 
@@ -140,13 +148,13 @@ not-applicable:                       # standard cases that make no sense here, 
   style:
     - changed: a header only allows style simple
 
-known-failures:                       # cases the tool gets wrong today, and how
+skipped:                              # cases the tool gets wrong today: label and reason
   required:
-    - false-explicit: "reported as changed: an explicit default is treated as a difference"
+    - false-explicit: "bug: an explicit default is treated as a difference"
 ```
 
 A case with a description is an extra case; one without is a standard case. A conversion has no fields,
-so its `cases` and `known-failures` are plain lists. The usual reason for `not-applicable` is that the
+so its `cases` and `skipped` are plain lists. The usual reason for `not-applicable` is that the
 field is REQUIRED, so a document without it is invalid.
 
 ## The files of a case

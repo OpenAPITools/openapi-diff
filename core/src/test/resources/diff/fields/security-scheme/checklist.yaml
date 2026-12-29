@@ -78,25 +78,25 @@ not-applicable:
     - added: required field
     - removed: required field
 
-known-failures:
+skipped:
   bearerFormat:
-    - added: reported incompatible (SECURITY_SCHEME_BEARER_FORMAT_CHANGED); bearerFormat is a documentation hint
-    - removed: reported incompatible (SECURITY_SCHEME_BEARER_FORMAT_CHANGED); bearerFormat is a documentation hint
-    - changed: reported incompatible (SECURITY_SCHEME_BEARER_FORMAT_CHANGED); bearerFormat is a documentation hint
+    - added: "bug: reported incompatible (SECURITY_SCHEME_BEARER_FORMAT_CHANGED); bearerFormat is a documentation hint"
+    - removed: "bug: reported incompatible (SECURITY_SCHEME_BEARER_FORMAT_CHANGED); bearerFormat is a documentation hint"
+    - changed: "bug: reported incompatible (SECURITY_SCHEME_BEARER_FORMAT_CHANGED); bearerFormat is a documentation hint"
   scheme:
-    - case-changed-no-change: "reports a change on GET /pets: scheme is compared case-sensitively, but HTTP auth scheme names are case-insensitive"
+    - case-changed-no-change: "bug: reports a change on GET /pets: scheme is compared case-sensitively, but HTTP auth scheme names are case-insensitive"
   extension:
-    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - added: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
   other:
-    - api-key-role-added: "not detected: the role list of a requirement is only compared for oauth2 schemes (SecuritySchemeDiff)"
-    - api-key-role-removed: "not detected: the role list of a requirement is only compared for oauth2 schemes (SecuritySchemeDiff)"
-    - api-key-role-replaced: "not detected: the role list of a requirement is only compared for oauth2 schemes (SecuritySchemeDiff)"
-    - api-key-second-role-added: "not detected: the role list of a requirement is only compared for oauth2 schemes (SecuritySchemeDiff)"
-    - http-role-added: "not detected: the role list of a requirement is only compared for oauth2 schemes (SecuritySchemeDiff)"
-    - mutual-tls-required-removed: reported incompatible; a used mutualTLS scheme never matches itself (SecurityRequirementDiff.contains has no MUTUALTLS branch), so the requirement looks replaced instead of relaxed
-    - mutual-tls-role-added: "both files compared with themselves report a difference: a used mutualTLS scheme never matches itself (SecurityRequirementDiff.contains has no MUTUALTLS branch), so every document whose operation requires mutualTLS reports GET /pets as changed and incompatible even against itself"
-    - mutual-tls-role-removed: "both files compared with themselves report a difference: a used mutualTLS scheme never matches itself (SecurityRequirementDiff.contains has no MUTUALTLS branch), so every document whose operation requires mutualTLS reports GET /pets as changed and incompatible even against itself"
-    - mutual-tls-scheme-added-unused: "not detected: unused security schemes are not compared"
-    - mutual-tls-scheme-removed-unused: "not detected: unused security schemes are not compared"
+    - api-key-role-added: "not covered yet: the role list of a requirement is only compared for oauth2 schemes (SecuritySchemeDiff)"
+    - api-key-role-removed: "not covered yet: the role list of a requirement is only compared for oauth2 schemes (SecuritySchemeDiff)"
+    - api-key-role-replaced: "not covered yet: the role list of a requirement is only compared for oauth2 schemes (SecuritySchemeDiff)"
+    - api-key-second-role-added: "not covered yet: the role list of a requirement is only compared for oauth2 schemes (SecuritySchemeDiff)"
+    - http-role-added: "not covered yet: the role list of a requirement is only compared for oauth2 schemes (SecuritySchemeDiff)"
+    - mutual-tls-required-removed: "bug: reported incompatible; a used mutualTLS scheme never matches itself (SecurityRequirementDiff.contains has no MUTUALTLS branch), so the requirement looks replaced instead of relaxed"
+    - mutual-tls-role-added: "bug: both files compared with themselves report a difference: a used mutualTLS scheme never matches itself (SecurityRequirementDiff.contains has no MUTUALTLS branch), so every document whose operation requires mutualTLS reports GET /pets as changed and incompatible even against itself"
+    - mutual-tls-role-removed: "bug: both files compared with themselves report a difference: a used mutualTLS scheme never matches itself (SecurityRequirementDiff.contains has no MUTUALTLS branch), so every document whose operation requires mutualTLS reports GET /pets as changed and incompatible even against itself"
+    - mutual-tls-scheme-added-unused: "not covered yet: unused security schemes are not compared"
+    - mutual-tls-scheme-removed-unused: "not covered yet: unused security schemes are not compared"

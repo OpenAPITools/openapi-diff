@@ -66,34 +66,34 @@ not-applicable:
     - added: responses is REQUIRED; its entries are in the responses folder
     - removed: same as added
 
-known-failures:
+skipped:
   callbacks:
-    - added: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
-    - removed: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
-    - entry-added: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
-    - entry-removed: "not detected: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - added: "not covered yet: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - removed: "not covered yet: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - entry-added: "not covered yet: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - entry-removed: "not covered yet: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
   deprecated:
-    - set: reported compatible; deprecated is documentation only, so metadata (ChangedOperation.isCoreChanged returns COMPATIBLE for a deprecated change)
-    - unset: reported compatible; deprecated is documentation only, so metadata (ChangedOperation.isCoreChanged returns COMPATIBLE for a deprecated change)
-    - false-explicit: "reported as a change on GET /pets: OperationDiff compares deprecated with Objects.equals, so absent (null) differs from false"
+    - set: "bug: reported compatible; deprecated is documentation only, so metadata (ChangedOperation.isCoreChanged returns COMPATIBLE for a deprecated change)"
+    - unset: "bug: reported compatible; deprecated is documentation only, so metadata (ChangedOperation.isCoreChanged returns COMPATIBLE for a deprecated change)"
+    - false-explicit: "bug: reported as a change on GET /pets: OperationDiff compares deprecated with Objects.equals, so absent (null) differs from false"
   externalDocs:
-    - added: "not detected: OperationDiff ignores Operation.externalDocs"
-    - removed: "not detected: OperationDiff ignores Operation.externalDocs"
+    - added: "not covered yet: OperationDiff ignores Operation.externalDocs"
+    - removed: "not covered yet: OperationDiff ignores Operation.externalDocs"
   security:
-    - added: reported compatible; with no root security the operation was open, and now demands an API key, which is incompatible (the tool treats any added requirement as an extra alternative)
-    - removed: reported incompatible via SECURITY_REQUIREMENTS_DECREASED; with no root security the operation becomes open, which demands less of the client
-    - empty-overrides-root: reported incompatible via SECURITY_REQUIREMENTS_DECREASED; dropping the only requirement means no authentication is needed, which demands less of the client
+    - added: "bug: reported compatible; with no root security the operation was open, and now demands an API key, which is incompatible (the tool treats any added requirement as an extra alternative)"
+    - removed: "bug: reported incompatible via SECURITY_REQUIREMENTS_DECREASED; with no root security the operation becomes open, which demands less of the client"
+    - empty-overrides-root: "bug: reported incompatible via SECURITY_REQUIREMENTS_DECREASED; dropping the only requirement means no authentication is needed, which demands less of the client"
   servers:
-    - added: "not detected: OperationDiff ignores Operation.servers"
-    - removed: "not detected: OperationDiff ignores Operation.servers"
-    - item-added: "not detected: OperationDiff ignores Operation.servers"
-    - item-removed: "not detected: OperationDiff ignores Operation.servers"
+    - added: "not covered yet: OperationDiff ignores Operation.servers"
+    - removed: "not covered yet: OperationDiff ignores Operation.servers"
+    - item-added: "not covered yet: OperationDiff ignores Operation.servers"
+    - item-removed: "not covered yet: OperationDiff ignores Operation.servers"
   tags:
-    - added: "not detected: OperationDiff ignores Operation.tags"
-    - removed: "not detected: OperationDiff ignores Operation.tags"
-    - item-added: "not detected: OperationDiff ignores Operation.tags"
-    - item-removed: "not detected: OperationDiff ignores Operation.tags"
+    - added: "not covered yet: OperationDiff ignores Operation.tags"
+    - removed: "not covered yet: OperationDiff ignores Operation.tags"
+    - item-added: "not covered yet: OperationDiff ignores Operation.tags"
+    - item-removed: "not covered yet: OperationDiff ignores Operation.tags"
   extension:
-    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - added: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

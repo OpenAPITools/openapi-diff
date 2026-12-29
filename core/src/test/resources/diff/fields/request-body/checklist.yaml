@@ -24,10 +24,10 @@ not-applicable:
     - added: content is REQUIRED; its entries are covered by content/entry-added
     - removed: content is REQUIRED; its entries are covered by content/entry-removed
 
-known-failures:
+skipped:
   required:
-    - unset: reported incompatible; making a request body optional is compatible (ChangedRequestBody ignores the direction of the change)
+    - unset: "bug: reported incompatible; making a request body optional is compatible (ChangedRequestBody ignores the direction of the change)"
   extension:
-    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - added: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

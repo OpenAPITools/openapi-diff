@@ -36,14 +36,14 @@ not-applicable:
     - added: required for password, clientCredentials and authorizationCode, not applicable to implicit
     - removed: required for password, clientCredentials and authorizationCode, not applicable to implicit
 
-known-failures:
+skipped:
   refreshUrl:
-    - added: reported incompatible (SECURITY_SCHEME_OAUTH2_REFRESH_URL_CHANGED); ChangedOAuthFlow does not tell added from changed or removed
+    - added: "bug: reported incompatible (SECURITY_SCHEME_OAUTH2_REFRESH_URL_CHANGED); ChangedOAuthFlow does not tell added from changed or removed"
   scopes:
-    - entry-added: "not detected: the scopes map of a flow is not compared (only the scopes an operation requires are)"
-    - entry-removed: "not detected: the scopes map of a flow is not compared (only the scopes an operation requires are)"
-    - description-changed: "not detected: the scopes map of a flow is not compared (only the scopes an operation requires are)"
+    - entry-added: "not covered yet: the scopes map of a flow is not compared (only the scopes an operation requires are)"
+    - entry-removed: "not covered yet: the scopes map of a flow is not compared (only the scopes an operation requires are)"
+    - description-changed: "not covered yet: the scopes map of a flow is not compared (only the scopes an operation requires are)"
   extension:
-    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - added: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

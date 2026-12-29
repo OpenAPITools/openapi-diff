@@ -22,38 +22,41 @@ final class DiffReport {
     StringBuilder summary = new StringBuilder();
     StringBuilder failures = new StringBuilder();
     summary.append("# Case suite report\n\n");
-    summary.append("| Area | Object | Cases | Pass | Known failures | New failures |\n");
-    summary.append("|---|---|---:|---:|---:|---:|\n");
-    int[] totals = new int[4];
+    summary.append(
+        "| Area | Object | Cases | Pass | Not covered yet | Bug | Won't cover | Failing |\n");
+    summary.append("|---|---|---:|---:|---:|---:|---:|---:|\n");
+    int[] totals = new int[6];
     for (Area area : areas) {
       int pass = 0;
-      int known = 0;
+      int[] skipped = new int[DiffSuite.SKIP_LABELS.size()];
       int failing = 0;
       StringBuilder areaFailures = new StringBuilder();
       for (Case testCase : area.cases.values()) {
         Outcome outcome = outcomes.get(testCase.id());
-        if (outcome == null || (outcome.passed() && outcome.knownFailure == null)) {
+        if (outcome == null || (outcome.passed() && outcome.skipReason == null)) {
           pass++;
           continue;
         }
-        if (outcome.knownFailure != null && !outcome.passed()) {
-          known++;
+        if (outcome.skipReason != null && !outcome.passed()) {
+          for (int i = 0; i < skipped.length; i++) {
+            skipped[i] += outcome.skipReason.startsWith(DiffSuite.SKIP_LABELS.get(i)) ? 1 : 0;
+          }
         } else {
           failing++;
         }
         areaFailures.append("- `").append(testCase.name).append("`");
         if (outcome.passed()) {
-          areaFailures.append(" passes now: remove it from known-failures");
-        } else if (outcome.knownFailure != null) {
-          areaFailures.append(": ").append(outcome.knownFailure);
+          areaFailures.append(" passes now: remove it from skipped");
+        } else if (outcome.skipReason != null) {
+          areaFailures.append(": ").append(outcome.skipReason);
         } else {
-          areaFailures.append(" (not listed as known)");
+          areaFailures.append(" fails, and is not listed under skipped");
         }
         areaFailures.append("\n");
         outcome.failures.forEach(
             failure -> areaFailures.append("  - ").append(failure).append("\n"));
       }
-      int[] row = {area.cases.size(), pass, known, failing};
+      int[] row = {area.cases.size(), pass, skipped[0], skipped[1], skipped[2], failing};
       summary.append("| ").append(area.name).append(" | ").append(area.object);
       for (int i = 0; i < row.length; i++) {
         summary.append(" | ").append(row[i]);
@@ -63,9 +66,9 @@ final class DiffReport {
       if (areaFailures.length() > 0) {
         failures.append("\n### ").append(area.name).append("\n\n").append(areaFailures);
       }
-      if (!area.skips.isEmpty()) {
+      if (!area.notApplicable.isEmpty()) {
         failures.append("\nNot applicable in ").append(area.name).append(":\n\n");
-        area.skips.forEach(
+        area.notApplicable.forEach(
             (name, reason) ->
                 failures.append("- `").append(name).append("`: ").append(reason).append("\n"));
       }
@@ -75,9 +78,8 @@ final class DiffReport {
       summary.append(" | ").append(total);
     }
     summary.append(" |\n\n");
-    summary.append(
-        "New failures are not listed in known-failures, or are listed but pass now.\n\n");
-    summary.append("## Known failures\n");
+    summary.append("Failing: wrong but not listed under skipped, or listed but passes now.\n\n");
+    summary.append("## Skipped\n");
     summary.append(failures);
 
     Path report = Paths.get("target", "diff-report.md");

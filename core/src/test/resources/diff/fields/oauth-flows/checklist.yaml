@@ -19,20 +19,20 @@ cases:
     - removed
     - changed
 
-known-failures:
+skipped:
   authorizationCode:
-    - added: "not detected: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
-    - removed: "not detected: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+    - added: "bug: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+    - removed: "bug: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
   clientCredentials:
-    - added: "not detected: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
-    - removed: "not detected: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+    - added: "bug: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+    - removed: "bug: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
   implicit:
-    - added: "not detected: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
-    - removed: "not detected: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+    - added: "bug: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+    - removed: "bug: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
   password:
-    - added: "not detected: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
-    - removed: "not detected: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+    - added: "bug: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+    - removed: "bug: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
   extension:
-    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - added: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

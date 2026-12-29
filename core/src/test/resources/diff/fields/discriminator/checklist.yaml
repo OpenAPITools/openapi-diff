@@ -24,16 +24,16 @@ not-applicable:
     - added: propertyName is REQUIRED; a discriminator without it is invalid, so adding it is schema/discriminator/added
     - removed: propertyName is REQUIRED; removing it is schema/discriminator/removed
 
-known-failures:
+skipped:
   mapping:
-    - added: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
-    - removed: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
-    - entry-added: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
-    - entry-removed: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
-    - entry-changed: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - added: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - removed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - entry-added: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - entry-removed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - entry-changed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
   propertyName:
-    - changed: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - changed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
   extension:
-    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - added: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

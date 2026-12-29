@@ -59,29 +59,29 @@ cases:
     - changed
     - equivalent-inline: "an inline path item replaced by a $ref to an identical one: must report no change"
 
-known-failures:
+skipped:
   description:
-    - added: "not detected: PathDiff compares only operations and extensions"
-    - removed: "not detected: PathDiff compares only operations and extensions"
-    - changed: "not detected: PathDiff compares only operations and extensions"
+    - added: "not covered yet: PathDiff compares only operations and extensions"
+    - removed: "not covered yet: PathDiff compares only operations and extensions"
+    - changed: "not covered yet: PathDiff compares only operations and extensions"
   parameters:
-    - added: "not detected: in 3.1 documents path-level parameters are not applied to the operations"
-    - removed: "not detected: in 3.1 documents path-level parameters are not applied to the operations"
-    - item-added: "not detected: in 3.1 documents path-level parameters are not applied to the operations"
-    - item-removed: "not detected: in 3.1 documents path-level parameters are not applied to the operations"
-    - apply-to-every-operation: "not detected: in 3.1 documents path-level parameters are not applied to the operations"
-    - item-schema-changed: "not detected: in 3.1 documents path-level parameters are not applied to the operations"
-    - moved-to-operation: "reported as a changed parameter: in 3.1 documents path-level parameters are not applied to the operations"
+    - added: "not covered yet: in 3.1 documents path-level parameters are not applied to the operations"
+    - removed: "not covered yet: in 3.1 documents path-level parameters are not applied to the operations"
+    - item-added: "not covered yet: in 3.1 documents path-level parameters are not applied to the operations"
+    - item-removed: "not covered yet: in 3.1 documents path-level parameters are not applied to the operations"
+    - apply-to-every-operation: "not covered yet: in 3.1 documents path-level parameters are not applied to the operations"
+    - item-schema-changed: "not covered yet: in 3.1 documents path-level parameters are not applied to the operations"
+    - moved-to-operation: "not covered yet: reported as a changed parameter: in 3.1 documents path-level parameters are not applied to the operations"
   servers:
-    - added: "not detected: PathDiff ignores PathItem.servers, and they are not pushed down to the operations"
-    - removed: "not detected: PathDiff ignores PathItem.servers, and they are not pushed down to the operations"
-    - item-added: "not detected: PathDiff ignores PathItem.servers, and they are not pushed down to the operations"
-    - item-removed: "not detected: PathDiff ignores PathItem.servers, and they are not pushed down to the operations"
+    - added: "not covered yet: PathDiff ignores PathItem.servers, and they are not pushed down to the operations"
+    - removed: "not covered yet: PathDiff ignores PathItem.servers, and they are not pushed down to the operations"
+    - item-added: "not covered yet: PathDiff ignores PathItem.servers, and they are not pushed down to the operations"
+    - item-removed: "not covered yet: PathDiff ignores PathItem.servers, and they are not pushed down to the operations"
   summary:
-    - added: "not detected: PathDiff compares only operations and extensions"
-    - removed: "not detected: PathDiff compares only operations and extensions"
-    - changed: "not detected: PathDiff compares only operations and extensions"
+    - added: "not covered yet: PathDiff compares only operations and extensions"
+    - removed: "not covered yet: PathDiff compares only operations and extensions"
+    - changed: "not covered yet: PathDiff compares only operations and extensions"
   extension:
-    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - added: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

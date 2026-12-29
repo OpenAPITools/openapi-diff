@@ -94,29 +94,29 @@ not-applicable:
     - added: a parameter MUST have exactly one of schema and content; see schema/replaced-by-content
     - removed: a parameter MUST have exactly one of schema and content; see content/replaced-by-schema
 
-known-failures:
+skipped:
   allowReserved:
-    - set: "not detected: allowReserved is not compared"
-    - unset: "not detected: allowReserved is not compared"
+    - set: "not covered yet: allowReserved is not compared"
+    - unset: "not covered yet: allowReserved is not compared"
   content:
-    - schema-changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - schema-changed: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
   deprecated:
-    - set: reported compatible; deprecated is documentation only (metadata)
-    - unset: reported compatible; deprecated is documentation only (metadata)
-    - false-explicit: "reported on GET /pets: deprecated absent and deprecated false are compared as different values"
+    - set: "bug: reported compatible; deprecated is documentation only (metadata)"
+    - unset: "bug: reported compatible; deprecated is documentation only (metadata)"
+    - false-explicit: "bug: reported on GET /pets: deprecated absent and deprecated false are compared as different values"
   schema:
-    - changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
-    - changed-in-cookie: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
-    - changed-in-header: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
-    - changed-in-path: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
-    - items-changed: "not detected: items is not compared in 3.1 documents (only an ArraySchema is, and the 3.1 parser does not create one)"
-    - ref-target-content-changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - changed: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - changed-in-cookie: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - changed-in-header: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - changed-in-path: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - items-changed: "not covered yet: items is not compared in 3.1 documents (only an ArraySchema is, and the 3.1 parser does not create one)"
+    - ref-target-content-changed: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
   extension:
-    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - added: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
   ref:
-    - target-schema-changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - target-schema-changed: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
   other:
-    - header-accept-added: "reported on GET /pets: a header parameter named Accept is treated as a new parameter instead of being ignored"
-    - moved-to-path-item: "reported as a changed parameter: in 3.1 documents path-level parameters are not applied to the operations"
+    - header-accept-added: "bug: reported on GET /pets: a header parameter named Accept is treated as a new parameter instead of being ignored"
+    - moved-to-path-item: "not covered yet: reported as a changed parameter: in 3.1 documents path-level parameters are not applied to the operations"

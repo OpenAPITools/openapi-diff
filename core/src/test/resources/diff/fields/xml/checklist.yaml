@@ -27,26 +27,26 @@ cases:
     - removed
     - changed
 
-known-failures:
+skipped:
   attribute:
-    - set: "not detected: the xml object is not compared"
-    - unset: "not detected: the xml object is not compared"
+    - set: "not covered yet: the xml object is not compared"
+    - unset: "not covered yet: the xml object is not compared"
   name:
-    - added: "not detected: the xml object is not compared"
-    - removed: "not detected: the xml object is not compared"
-    - changed: "not detected: the xml object is not compared"
+    - added: "not covered yet: the xml object is not compared"
+    - removed: "not covered yet: the xml object is not compared"
+    - changed: "not covered yet: the xml object is not compared"
   namespace:
-    - added: "not detected: the xml object is not compared"
-    - removed: "not detected: the xml object is not compared"
-    - changed: "not detected: the xml object is not compared"
+    - added: "not covered yet: the xml object is not compared"
+    - removed: "not covered yet: the xml object is not compared"
+    - changed: "not covered yet: the xml object is not compared"
   prefix:
-    - added: "not detected: the xml object is not compared"
-    - removed: "not detected: the xml object is not compared"
-    - changed: "not detected: the xml object is not compared"
+    - added: "not covered yet: the xml object is not compared"
+    - removed: "not covered yet: the xml object is not compared"
+    - changed: "not covered yet: the xml object is not compared"
   wrapped:
-    - set: "not detected: the xml object is not compared"
-    - unset: "not detected: the xml object is not compared"
+    - set: "not covered yet: the xml object is not compared"
+    - unset: "not covered yet: the xml object is not compared"
   extension:
-    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - added: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

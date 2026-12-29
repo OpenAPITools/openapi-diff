@@ -25,19 +25,19 @@ not-applicable:
     - added: required field
     - removed: required field
 
-known-failures:
+skipped:
   default:
-    - changed: "not detected: servers (and their variables) are not compared"
+    - changed: "not covered yet: servers (and their variables) are not compared"
   description:
-    - added: "not detected: servers (and their variables) are not compared"
-    - removed: "not detected: servers (and their variables) are not compared"
-    - changed: "not detected: servers (and their variables) are not compared"
+    - added: "not covered yet: servers (and their variables) are not compared"
+    - removed: "not covered yet: servers (and their variables) are not compared"
+    - changed: "not covered yet: servers (and their variables) are not compared"
   enum:
-    - added: "not detected: servers (and their variables) are not compared"
-    - removed: "not detected: servers (and their variables) are not compared"
-    - item-added: "not detected: servers (and their variables) are not compared"
-    - item-removed: "not detected: servers (and their variables) are not compared"
+    - added: "not covered yet: servers (and their variables) are not compared"
+    - removed: "not covered yet: servers (and their variables) are not compared"
+    - item-added: "not covered yet: servers (and their variables) are not compared"
+    - item-removed: "not covered yet: servers (and their variables) are not compared"
   extension:
-    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - added: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

@@ -71,41 +71,41 @@ not-applicable:
     - removed: required field; a document without it is not OpenAPI
     - changed: the only valid values are 3.1.x patch levels, which mean the same; see openapi/patch-version-changed-no-change
 
-known-failures:
+skipped:
   components:
-    - added: "not detected: unused components are not compared"
-    - removed: "not detected: unused components are not compared"
+    - added: "not covered yet: unused components are not compared"
+    - removed: "not covered yet: unused components are not compared"
   externalDocs:
-    - added: "not detected: externalDocs is not compared"
-    - removed: "not detected: externalDocs is not compared"
+    - added: "not covered yet: externalDocs is not compared"
+    - removed: "not covered yet: externalDocs is not compared"
   jsonSchemaDialect:
-    - added: "not detected: jsonSchemaDialect is not compared, so no operation is reported"
-    - removed: "not detected: jsonSchemaDialect is not compared, so no operation is reported"
-    - changed: "not detected: jsonSchemaDialect is not compared, so no operation is reported"
+    - added: "not covered yet: jsonSchemaDialect is not compared, so no operation is reported"
+    - removed: "not covered yet: jsonSchemaDialect is not compared, so no operation is reported"
+    - changed: "not covered yet: jsonSchemaDialect is not compared, so no operation is reported"
   security:
-    - added: reported compatible; the new requirement counts as an added alternative, but there was no requirement before, so anonymous access is lost
-    - removed: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); removing all security makes the operation anonymous, which is compatible
+    - added: "bug: reported compatible; the new requirement counts as an added alternative, but there was no requirement before, so anonymous access is lost"
+    - removed: "bug: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); removing all security makes the operation anonymous, which is compatible"
   servers:
-    - added: "not detected: root servers are not compared"
-    - removed: "not detected: root servers are not compared"
-    - item-added: "not detected: root servers are not compared"
-    - item-removed: "not detected: root servers are not compared"
+    - added: "not covered yet: root servers are not compared"
+    - removed: "not covered yet: root servers are not compared"
+    - item-added: "not covered yet: root servers are not compared"
+    - item-removed: "not covered yet: root servers are not compared"
   tags:
-    - added: "not detected: tags are not compared"
-    - removed: "not detected: tags are not compared"
-    - item-added: "not detected: tags are not compared"
-    - item-removed: "not detected: tags are not compared"
+    - added: "not covered yet: tags are not compared"
+    - removed: "not covered yet: tags are not compared"
+    - item-added: "not covered yet: tags are not compared"
+    - item-removed: "not covered yet: tags are not compared"
   webhooks:
-    - added: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
-    - removed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
-    - entry-added: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
-    - entry-removed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
-    - operation-added: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
-    - operation-description-changed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
-    - operation-removed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
-    - ref-target-changed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
-    - request-body-schema-type-changed: "not detected: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+    - added: "not covered yet: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+    - removed: "not covered yet: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+    - entry-added: "not covered yet: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+    - entry-removed: "not covered yet: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+    - operation-added: "not covered yet: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+    - operation-description-changed: "not covered yet: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+    - operation-removed: "not covered yet: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+    - ref-target-changed: "not covered yet: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
+    - request-body-schema-type-changed: "not covered yet: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
   extension:
-    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - added: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

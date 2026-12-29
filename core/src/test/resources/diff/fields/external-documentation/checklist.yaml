@@ -23,17 +23,17 @@ not-applicable:
     - added: url is REQUIRED
     - removed: url is REQUIRED
 
-known-failures:
+skipped:
   description:
-    - added: "not detected: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
-    - removed: "not detected: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
-    - changed: "not detected: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
+    - added: "not covered yet: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
+    - removed: "not covered yet: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
+    - changed: "not covered yet: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
   url:
-    - changed: "not detected: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
-    - changed-on-root: "not detected: External Documentation Objects are not compared (the document-level externalDocs is ignored)"
-    - changed-on-schema: "not detected: External Documentation Objects are not compared (SchemaDiff ignores Schema.externalDocs)"
-    - changed-on-tag: "not detected: External Documentation Objects are not compared (root tags are not compared)"
+    - changed: "not covered yet: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
+    - changed-on-root: "not covered yet: External Documentation Objects are not compared (the document-level externalDocs is ignored)"
+    - changed-on-schema: "not covered yet: External Documentation Objects are not compared (SchemaDiff ignores Schema.externalDocs)"
+    - changed-on-tag: "not covered yet: External Documentation Objects are not compared (root tags are not compared)"
   extension:
-    - added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - added: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - removed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - changed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
