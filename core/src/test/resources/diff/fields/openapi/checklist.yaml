@@ -106,6 +106,6 @@ skipped:
     - ref-target-changed: "not covered yet: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
     - request-body-schema-type-changed: "not covered yet: webhooks are not compared at all (ChangedOpenApi only diffs paths, so nothing is reported)"
   extension:
-    - added: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - removed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - changed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"

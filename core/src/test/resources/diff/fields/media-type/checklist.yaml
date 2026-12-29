@@ -40,6 +40,6 @@ skipped:
     - changed: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
     - changed-in-multipart: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
   extension:
-    - added: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - removed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - changed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"

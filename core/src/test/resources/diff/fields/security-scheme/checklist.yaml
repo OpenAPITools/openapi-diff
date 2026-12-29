@@ -86,9 +86,9 @@ skipped:
   scheme:
     - case-changed-no-change: "bug: reports a change on GET /pets: scheme is compared case-sensitively, but HTTP auth scheme names are case-insensitive"
   extension:
-    - added: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - removed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
-    - changed: "not covered yet: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"
   other:
     - api-key-role-added: "not covered yet: the role list of a requirement is only compared for oauth2 schemes (SecuritySchemeDiff)"
     - api-key-role-removed: "not covered yet: the role list of a requirement is only compared for oauth2 schemes (SecuritySchemeDiff)"
