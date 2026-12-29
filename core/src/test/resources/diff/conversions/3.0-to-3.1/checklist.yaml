@@ -1,7 +1,7 @@
 title: OpenAPI 3.0 spellings and their OpenAPI 3.1 equivalents
 reference: OAS 3.1.0 appendix on changes from 3.0
 
-checks:
+cases:
   base64-request-body: "a text/plain body with format: base64 is contentEncoding: base64"
   binary-request-body: an octet-stream body with schema type string, format binary is the media type without a schema
   binary-request-body-image: an image/png body with schema type string, format binary is the media type without a schema

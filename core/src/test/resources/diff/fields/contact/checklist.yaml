@@ -1,0 +1,16 @@
+title: Contact Object
+reference: "OAS 3.1.0 section 4.8.3"
+
+known-failures:
+  email/added: "not detected: the Info Object (and its contact) is not compared"
+  email/changed: "not detected: the Info Object (and its contact) is not compared"
+  email/removed: "not detected: the Info Object (and its contact) is not compared"
+  extension/added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension/changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension/removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  name/added: "not detected: the Info Object (and its contact) is not compared"
+  name/changed: "not detected: the Info Object (and its contact) is not compared"
+  name/removed: "not detected: the Info Object (and its contact) is not compared"
+  url/added: "not detected: the Info Object (and its contact) is not compared"
+  url/changed: "not detected: the Info Object (and its contact) is not compared"
+  url/removed: "not detected: the Info Object (and its contact) is not compared"

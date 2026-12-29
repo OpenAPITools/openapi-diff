@@ -1,0 +1,26 @@
+title: Example Object
+reference: "OAS 3.1.0 section 4.8.19"
+
+extra-cases:
+  ref/inlined: "request-side example given via $ref replaced by the identical inline example, no change"
+  value/keys-reordered: "value object written with its keys in another order (same JSON value), no change"
+  value/replaced-by-external-value: "inline value replaced by an externalValue URL"
+
+known-failures:
+  description/added: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  description/changed: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  description/removed: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  extension/added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension/changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension/removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  externalValue/added: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  externalValue/changed: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  externalValue/removed: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  ref/inlined: "reported on POST /pets: the request-side $ref entry is compared unresolved with the inline example and seen as different"
+  summary/added: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  summary/changed: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  summary/removed: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  value/added: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  value/changed: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  value/removed: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  value/replaced-by-external-value: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"

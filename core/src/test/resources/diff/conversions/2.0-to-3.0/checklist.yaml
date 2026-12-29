@@ -1,7 +1,7 @@
 title: Swagger 2.0 spellings and their OpenAPI 3.0 equivalents
 reference: Swagger 2.0 specification
 
-checks:
+cases:
   base-path-only: basePath without host is a relative server url
   body-parameter: "an in: body parameter is requestBody (its name has no counterpart)"
   body-parameter-required-description: required and description of a body parameter are requestBody required and description

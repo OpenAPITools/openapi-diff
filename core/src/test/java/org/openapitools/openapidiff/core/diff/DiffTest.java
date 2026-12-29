@@ -37,7 +37,7 @@ import org.opentest4j.TestAbortedException;
  * <p>Phase 1 (detection): every case states whether the tool must report a difference, and which
  * operations and endpoints it must report it on. Verdicts (compatible or not) are phase 2.
  *
- * <p>Run a subset with {@code -Ddiff=schema/} (substring of {@code <area>/<case>}).
+ * <p>Run a subset with {@code -Ddiff=parameter/required/} (part of the case folder).
  */
 class DiffTest {
 

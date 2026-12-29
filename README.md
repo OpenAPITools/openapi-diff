@@ -511,8 +511,8 @@ tool does today.
 unless:
 
 - every object in the official schema is covered;
-- every field of each object is listed, and nothing is listed that the schema does not have;
-- every field has the full set of standard checks for its type (for example added, removed and
+- every field of each object is covered, and there are no cases for fields the schema does not have;
+- every field has the full set of required cases for its type (for example added, removed and
   changed for a value), each with a case or a written reason why it does not apply.
 
 So a missing object, field or check cannot go unnoticed. To test new behaviour you add a case.
@@ -525,7 +525,7 @@ The JUnit tests that used to assert on diff results have been removed.
   from 3.0 does not exist yet, and today the tool treats 3.0 and 3.1 documents differently.
 - *One list is not checked for completeness:* the cases that compare the same API written in two
   specification versions.
-- *Checks beyond the standard ones* exist only where someone thought of them.
+- *Cases beyond the required ones* exist only where someone thought of them.
 - *A case can be wrong.* The build proves that a case exists, not that its documents or its
   expectation are right, and the cases have not all been reviewed by a person.
 - *Some verdicts rest on conventions that are still open,* for example whether a changed

@@ -25,8 +25,11 @@ final class OasSchema {
   /** The name used for the document root, which the schema does not list under {@code $defs}. */
   static final String ROOT = "openapi";
 
-  /** The pseudo-field for an object whose entries are all free-form names. */
-  static final String ANY_NAME = "*";
+  /** Stands for an object whose entries can all have any name. */
+  private static final String ANY_NAME = "*";
+
+  /** The schema describes each OAuth flow separately; the specification has one object for all. */
+  private static final String OAUTH_FLOW = "oauth-flow";
 
   private static final String SCHEMA_OBJECT = "schema";
   private static final String OAUTH_FLOWS = "oauth-flows";
@@ -53,7 +56,7 @@ final class OasSchema {
           "json-schema-meta-data",
           "oas-3.1-meta");
 
-  /** Object name to its fields, each with its shape. */
+  /** Object name to the folder names of its fields, each with its shape. */
   private final Map<String, Map<String, String>> fields = new TreeMap<>();
   /** Object name to its patterned fields, written as the schema writes them. */
   private final Map<String, Set<String>> patterns = new TreeMap<>();
@@ -75,7 +78,7 @@ final class OasSchema {
         .path(OAUTH_FLOWS)
         .path("$defs")
         .fields()
-        .forEachRemaining(flow -> schema.collect(flow.getKey(), flow.getValue(), oas));
+        .forEachRemaining(flow -> schema.collect(OAUTH_FLOW, flow.getValue(), oas));
 
     for (String file : KEYWORD_FILES) {
       JsonNode keywords = read(file);
@@ -87,7 +90,28 @@ final class OasSchema {
     }
     // the schema describes this rule in words only
     schema.patterns.get(SCHEMA_OBJECT).add("^x-");
+    schema.patterns.forEach(
+        (object, names) -> names.forEach(pattern -> schema.nameFreeField(object, pattern)));
     return schema;
+  }
+
+  /** Fields whose name is up to the author have no name in the schema, so we give them one. */
+  private void nameFreeField(String object, String pattern) {
+    Map<String, String> objectFields = fields.get(object);
+    if (pattern.equals("^x-")) {
+      objectFields.put("extension", "scalar");
+    } else if (object.equals("paths")) {
+      objectFields.put("path", "object");
+    } else if (object.equals("responses")) {
+      objectFields.put("status-code", "object");
+    } else if (object.equals("callbacks")) {
+      objectFields.put("expression", "object");
+    } else if (object.equals("security-requirement")) {
+      objectFields.put("scheme", "array");
+    } else {
+      throw new IllegalStateException(
+          "Give the free-form field " + pattern + " of " + object + " a folder name");
+    }
   }
 
   Set<String> objects() {
@@ -95,17 +119,13 @@ final class OasSchema {
   }
 
   /**
-   * Field name to shape: {@code boolean}, {@code array}, {@code map}, {@code object}, {@code
-   * scalar}, {@code scalar or array}, or for a field that holds schemas {@code schema}, {@code
-   * array of schemas} or {@code map of schemas}.
+   * Folder name of each field to its shape. The folder name is the field name without {@code $}.
+   * The shape is {@code boolean}, {@code array}, {@code map}, {@code object}, {@code scalar},
+   * {@code scalar or array}, or for a field that holds schemas {@code schema}, {@code array of
+   * schemas} or {@code map of schemas}.
    */
   Map<String, String> fields(String object) {
     return fields.getOrDefault(object, Collections.emptyMap());
-  }
-
-  /** The patterned fields of an object, plus {@link #ANY_NAME} when every name is allowed. */
-  Set<String> patterns(String object) {
-    return patterns.getOrDefault(object, Collections.emptySet());
   }
 
   /** Adds the fields of {@code node}, and of every part of the schema that extends it. */
@@ -115,7 +135,9 @@ final class OasSchema {
     node.path("properties")
         .fields()
         .forEachRemaining(
-            field -> objectFields.putIfAbsent(field.getKey(), shape(field.getValue(), file)));
+            field ->
+                objectFields.putIfAbsent(
+                    field.getKey().replace("$", ""), shape(field.getValue(), file)));
     node.path("patternProperties")
         .fieldNames()
         .forEachRemaining(

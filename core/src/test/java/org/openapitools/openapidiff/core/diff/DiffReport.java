@@ -23,7 +23,7 @@ final class DiffReport {
     StringBuilder gaps = new StringBuilder();
     summary.append("# Case suite report\n\n");
     summary.append(
-        "| Area | Object | Rows | Skipped | Cases | Pass | Not detected | Wrong verdict | Failing |\n");
+        "| Area | Object | Expected | Not applicable | Cases | Pass | Not detected | Wrong verdict | Failing |\n");
     summary.append("|---|---|---:|---:|---:|---:|---:|---:|---:|\n");
     int[] totals = new int[7];
     for (Area area : areas) {

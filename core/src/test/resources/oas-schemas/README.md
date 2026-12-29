@@ -1,6 +1,6 @@
 # Official JSON Schemas of OpenAPI 3.1
 
-Used by `DiffMetaTest` to check that the checklists under `diff/fields/` cover every object and
+Used by `DiffMetaTest` to check that the folders under `diff/fields/` cover every object and
 field of the specification. They are not used to validate documents.
 
 | File | Describes | Source | Licence |

@@ -1,0 +1,20 @@
+title: Media Type Object
+reference: "OAS 3.1.0 section 4.8.14"
+
+extra-cases:
+  example/keys-reordered: "example object written with its keys in another order (same JSON value), no change"
+  schema/changed-in-multipart: "the schema of a multipart/form-data body changes"
+  schema/ref-inlined: "schema given via $ref replaced by the identical inline schema, no change"
+
+known-failures:
+  encoding/added: "not detected: the encoding map of a media type is not compared"
+  encoding/entry-added: "not detected: the encoding map of a media type is not compared"
+  encoding/entry-removed: "not detected: the encoding map of a media type is not compared"
+  encoding/removed: "not detected: the encoding map of a media type is not compared"
+  extension/added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension/changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension/removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  schema/added: "verdict: GET /pets reported incompatible; adding a schema to a response that had none only narrows what clients receive (compatible)"
+  schema/changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+  schema/changed-in-multipart: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+  schema/removed: "verdict: POST /pets reported incompatible; removing the schema from a request body means the API accepts anything (compatible)"

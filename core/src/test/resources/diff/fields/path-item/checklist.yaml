@@ -1,0 +1,32 @@
+title: Path Item Object
+reference: "OAS 3.1.0 section 4.8.9"
+
+extra-cases:
+  parameters/apply-to-every-operation: "a path-level parameter added on a path with two operations"
+  parameters/item-schema-changed: "the schema of a path-level parameter changes type"
+  parameters/moved-to-operation: "a path-level parameter moved into its only operation: must report no change"
+  parameters/overridden-by-operation: "a path-level parameter added that the operation overrides (same name and location): must report no change"
+  ref/equivalent-inline: "an inline path item replaced by a $ref to an identical one: must report no change"
+  servers/same-as-root: "path-level servers added that equal the root servers: must report no change"
+
+known-failures:
+  description/added: "not detected: PathDiff compares only operations and extensions"
+  description/changed: "not detected: PathDiff compares only operations and extensions"
+  description/removed: "not detected: PathDiff compares only operations and extensions"
+  extension/added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension/changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension/removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  parameters/added: "not detected: in 3.1 documents path-level parameters are not applied to the operations"
+  parameters/apply-to-every-operation: "not detected: in 3.1 documents path-level parameters are not applied to the operations"
+  parameters/item-added: "not detected: in 3.1 documents path-level parameters are not applied to the operations"
+  parameters/item-removed: "not detected: in 3.1 documents path-level parameters are not applied to the operations"
+  parameters/item-schema-changed: "not detected: in 3.1 documents path-level parameters are not applied to the operations"
+  parameters/moved-to-operation: "reported as a changed parameter: in 3.1 documents path-level parameters are not applied to the operations"
+  parameters/removed: "not detected: in 3.1 documents path-level parameters are not applied to the operations"
+  servers/added: "not detected: PathDiff ignores PathItem.servers, and they are not pushed down to the operations"
+  servers/item-added: "not detected: PathDiff ignores PathItem.servers, and they are not pushed down to the operations"
+  servers/item-removed: "not detected: PathDiff ignores PathItem.servers, and they are not pushed down to the operations"
+  servers/removed: "not detected: PathDiff ignores PathItem.servers, and they are not pushed down to the operations"
+  summary/added: "not detected: PathDiff compares only operations and extensions"
+  summary/changed: "not detected: PathDiff compares only operations and extensions"
+  summary/removed: "not detected: PathDiff compares only operations and extensions"

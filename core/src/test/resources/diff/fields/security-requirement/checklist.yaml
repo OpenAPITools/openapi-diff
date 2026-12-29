@@ -1,0 +1,33 @@
+title: Security Requirement Object
+reference: "OAS 3.1.0 section 4.8.30 (patterned fields only)"
+
+extra-cases:
+  other/global-empty-requirement-added: "global security: an empty requirement makes authentication optional"
+  other/global-empty-requirement-removed: "global security: removing the empty requirement makes authentication mandatory"
+  other/global-moved-to-operation-no-change: "global security moved onto the only operation: no change"
+  other/global-requirement-added: "global security: an alternative requirement is added"
+  other/global-requirement-removed: "global security: an alternative requirement is removed"
+  other/operation-empty-list-written-no-change: "absent operation security written as []: no change"
+  other/operation-empty-requirement-added: "operation security: an empty requirement makes authentication optional"
+  other/operation-empty-requirement-removed: "operation security: removing the empty requirement makes authentication mandatory"
+  other/operation-override-empty-added: "operation opts out of global security with []"
+  other/operation-override-same-as-global-no-change: "operation repeats the inherited global security: no change"
+  other/operation-requirement-added: "operation security: an alternative requirement is added"
+  other/operation-requirement-removed: "operation security: an alternative requirement is removed"
+  other/operation-security-added: "operation security added, no global security"
+  other/operation-security-cleared: "operation security replaced by an empty list"
+  other/operation-security-removed: "operation security removed, no global security"
+  other/requirement-order-changed-no-change: "alternatives listed in another order: no change"
+  scheme/added-on-root: "global security: a second scheme is required together with the first"
+  scheme/item-added-on-root: "global security: a required scope is added"
+  scheme/item-removed-on-root: "global security: a required scope is removed"
+  scheme/items-reordered-no-change: "scopes listed in another order: no change"
+  scheme/removed-on-root: "global security: one of two schemes required together is dropped"
+
+known-failures:
+  other/operation-override-empty-added: "verdict: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); opting out of global security makes the operation anonymous, which is compatible"
+  other/operation-security-added: "verdict: reported compatible; the new requirement counts as an added alternative, but there was no requirement before, so anonymous access is lost"
+  other/operation-security-cleared: "verdict: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); security: [] makes the operation anonymous, which is compatible"
+  other/operation-security-removed: "verdict: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); removing all security makes the operation anonymous, which is compatible"
+  scheme/removed: "verdict: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); the requirement is seen as removed and replaced, but demanding fewer schemes is compatible"
+  scheme/removed-on-root: "verdict: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); the requirement is seen as removed and replaced, but demanding fewer schemes is compatible"

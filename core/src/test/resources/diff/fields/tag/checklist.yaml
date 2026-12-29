@@ -1,0 +1,17 @@
+title: Tag Object
+reference: "OAS 3.1.0 section 4.8.22"
+
+not-applicable:
+  name/added: "name is REQUIRED"
+  name/removed: "name is REQUIRED"
+
+known-failures:
+  description/added: "not detected: root tags are not compared"
+  description/changed: "not detected: root tags are not compared"
+  description/removed: "not detected: root tags are not compared"
+  extension/added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension/changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension/removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  externalDocs/added: "not detected: root tags are not compared"
+  externalDocs/removed: "not detected: root tags are not compared"
+  name/changed: "not detected: root tags are not compared"

@@ -2,6 +2,7 @@ package org.openapitools.openapidiff.core.diff;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.MissingNode;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import java.io.IOException;
 import java.net.URISyntaxException;
@@ -11,9 +12,6 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -33,39 +31,27 @@ import org.openapitools.openapidiff.core.model.DiffResult;
 final class DiffSuite {
 
   static final String CHECKLIST_FILE = "checklist.yaml";
-  static final String KNOWN_FAILURES_FILE = "known-failures.yaml";
   static final String OLD_FILE = "old.yaml";
   static final String NEW_FILE = "new.yaml";
   static final String EXPECTED_FILE = "expected.yaml";
 
   private static final List<String> CASE_FILES = Arrays.asList(OLD_FILE, NEW_FILE, EXPECTED_FILE);
 
-  /** The standard checks of a field: its list must be exactly one of these. */
-  static final List<List<String>> STANDARD_CHECKS =
-      Collections.unmodifiableList(
-          Arrays.asList(
-              Arrays.asList("added", "removed"),
-              Arrays.asList("added", "removed", "changed"),
-              Arrays.asList("added", "removed", "increased", "decreased"),
-              Arrays.asList("set", "unset"),
-              Arrays.asList("added", "removed", "item-added", "item-removed"),
-              Arrays.asList("added", "removed", "item-added", "item-removed", "item-changed"),
-              Arrays.asList("added", "removed", "entry-added", "entry-removed"),
-              Arrays.asList("added", "removed", "entry-added", "entry-removed", "entry-changed")));
+  /** The folder for cases that are not about one field. */
+  static final String OTHER = "other";
+
+  /** Allowed in every object: the case is about the {@code $ref} used in its place. */
+  private static final String REF = "ref";
+
+  static final OasSchema SCHEMA = OasSchema.load();
 
   private static final ObjectMapper YAML = new ObjectMapper(new YAMLFactory());
-  private static final Set<String> CHECKLIST_KEYS =
+  private static final Set<String> OBJECT_KEYS =
       new TreeSet<>(
           Arrays.asList(
-              "covers",
-              "title",
-              "reference",
-              "fields",
-              "checks",
-              "not-applicable",
-              "known-failures"));
-  private static final Set<String> FIELD_KEYS =
-      new TreeSet<>(Arrays.asList("standard-checks", "extra-checks", "covered-by", "case-prefix"));
+              "title", "reference", "limits", "not-applicable", "extra-cases", "known-failures"));
+  private static final Set<String> CONVERSION_KEYS =
+      new TreeSet<>(Arrays.asList("title", "reference", "cases", "known-failures"));
   private static final Set<String> EXPECTED_KEYS =
       new TreeSet<>(Arrays.asList("changed", "operations", "added", "removed", "result", "note"));
 
@@ -99,37 +85,39 @@ final class DiffSuite {
   /** The version all field cases are written in. */
   static final String VERSION = "3.1";
 
-  /**
-   * One object per area, one edit per case. The folders are nested like an OpenAPI document: {@code
-   * fields/info/contact/<case>}.
-   */
+  /** One edit to one field: {@code fields/<object>/<field>/<case>}. */
   static final String FIELDS = "fields";
 
   /** Folder for conversion cases: {@code conversions/<old>-to-<new>/<case>}. */
   static final String CONVERSIONS = "conversions";
 
   static List<Area> areas() {
-    List<Path> dirs = new ArrayList<>();
-    directories(root().resolve(FIELDS)).forEach(dir -> collectAreas(dir, dirs));
-    dirs.addAll(directories(root().resolve(CONVERSIONS)));
-    return dirs.stream().map(DiffSuite::loadArea).collect(Collectors.toList());
+    List<Area> areas = new ArrayList<>();
+    directories(root().resolve(FIELDS)).forEach(dir -> areas.add(loadObject(dir)));
+    directories(root().resolve(CONVERSIONS)).forEach(dir -> areas.add(loadConversion(dir)));
+    return areas;
   }
 
-  /** Adds {@code dir} if it is an area, and every area below it. */
-  private static void collectAreas(Path dir, List<Path> areas) {
-    List<Path> children = directories(dir);
-    // a folder without a checklist may only group areas, as the schema folder does
-    if (Files.isRegularFile(dir.resolve(CHECKLIST_FILE))
-        || children.isEmpty()
-        || children.stream().anyMatch(DiffSuite::isCase)) {
-      areas.add(dir);
+  /** The cases every field must have, by the kind of value the schema says it holds. */
+  static List<String> requiredCases(String shape, boolean limit) {
+    switch (shape) {
+      case "boolean":
+        return Arrays.asList("set", "unset");
+      case "object":
+        return Arrays.asList("added", "removed");
+      case "array":
+        return Arrays.asList("added", "removed", "item-added", "item-removed");
+      case "array of schemas":
+        return Arrays.asList("added", "removed", "item-added", "item-removed", "item-changed");
+      case "map":
+        return Arrays.asList("added", "removed", "entry-added", "entry-removed");
+      case "map of schemas":
+        return Arrays.asList("added", "removed", "entry-added", "entry-removed", "entry-changed");
+      default:
+        return limit
+            ? Arrays.asList("added", "removed", "increased", "decreased")
+            : Arrays.asList("added", "removed", "changed");
     }
-    children.stream().filter(child -> !isCase(child)).forEach(child -> collectAreas(child, areas));
-  }
-
-  /** A case folder holds only files, and no checklist; any other folder is an area or a group. */
-  private static boolean isCase(Path dir) {
-    return directories(dir).isEmpty() && !Files.isRegularFile(dir.resolve(CHECKLIST_FILE));
   }
 
   /** The first line a document of the given version must start with. */
@@ -137,114 +125,120 @@ final class DiffSuite {
     return "2.0".equals(version) ? "swagger: \"2.0\"" : "openapi: " + version + ".";
   }
 
-  /** {@code maxLength} to {@code max-length}, {@code $ref} to {@code ref}. */
-  static String kebab(String field) {
-    String cleaned = field.replace("$", "");
-    StringBuilder out = new StringBuilder();
-    for (char c : cleaned.toCharArray()) {
-      if (Character.isUpperCase(c)) {
-        if (out.length() > 0 && out.charAt(out.length() - 1) != '-') {
-          out.append('-');
-        }
-        out.append(Character.toLowerCase(c));
-      } else {
-        out.append(c);
+  private static Area loadObject(Path dir) {
+    Area area = new Area(dir);
+    JsonNode checklist = readChecklist(area, OBJECT_KEYS);
+    Map<String, String> fields = SCHEMA.fields(dir.getFileName().toString());
+
+    Set<String> limits = new TreeSet<>();
+    checklist.path("limits").forEach(limit -> limits.add(limit.asText()));
+    for (String limit : limits) {
+      if (!"scalar".equals(fields.get(limit))) {
+        area.problems.add("limits: " + limit + " is not a field with a single value");
       }
     }
-    return out.toString();
-  }
+    fields.forEach(
+        (field, shape) ->
+            requiredCases(shape, limits.contains(field))
+                .forEach(name -> area.required.add(field + "/" + name)));
+    area.rows.addAll(area.required);
 
-  private static Area loadArea(Path dir) {
-    Area area = new Area(dir);
-    Path checklist = dir.resolve(CHECKLIST_FILE);
-    if (!Files.isRegularFile(checklist)) {
-      area.problems.add("missing " + CHECKLIST_FILE);
-    } else {
-      loadChecklist(area, readYaml(checklist));
-    }
-    if (Files.isRegularFile(dir.resolve(KNOWN_FAILURES_FILE))) {
-      area.problems.add(
-          KNOWN_FAILURES_FILE + " belongs in " + CHECKLIST_FILE + " as known-failures");
-    }
-    for (Path caseDir : directories(dir)) {
-      if (isCase(caseDir)) {
-        area.cases.put(caseDir.getFileName().toString(), loadCase(area, caseDir));
+    area.extras.putAll(stringMap(area, checklist, "extra-cases"));
+    area.extras.forEach(
+        (name, description) -> {
+          String field = name.replaceFirst("/.*", "");
+          if (!name.matches("[^/]+/[^/]+")) {
+            area.problems.add("extra-cases: " + name + " must be <field>/<case>");
+          } else if (!isFieldFolder(fields, field)) {
+            area.problems.add("extra-cases: " + field + " is not a field of this object");
+          } else if (area.required.contains(name)) {
+            area.problems.add("extra-cases: " + name + " is required anyway, do not list it");
+          } else if (description.isEmpty()) {
+            area.problems.add("extra-cases: " + name + " needs a description");
+          }
+          area.rows.add(name);
+        });
+
+    stringMap(area, checklist, "not-applicable")
+        .forEach(
+            (name, reason) -> {
+              if (fields.containsKey(name)) {
+                // the reason is for the whole field
+                area.required.stream()
+                    .filter(row -> row.startsWith(name + "/"))
+                    .forEach(row -> area.skips.put(row, reason));
+              } else {
+                area.skips.put(name, reason);
+              }
+            });
+
+    for (Path fieldDir : directories(dir)) {
+      String field = fieldDir.getFileName().toString();
+      if (!isFieldFolder(fields, field)) {
+        area.problems.add(field + " is not a field of this object");
+      }
+      onlyFolders(area, fieldDir);
+      for (Path caseDir : directories(fieldDir)) {
+        String name = field + "/" + caseDir.getFileName();
+        area.cases.put(name, loadCase(area, caseDir, name));
       }
     }
     return area;
   }
 
-  private static void loadChecklist(Area area, JsonNode node) {
+  private static boolean isFieldFolder(Map<String, String> fields, String name) {
+    return fields.containsKey(name) || name.equals(REF) || name.equals(OTHER);
+  }
+
+  private static Area loadConversion(Path dir) {
+    Area area = new Area(dir);
+    JsonNode checklist = readChecklist(area, CONVERSION_KEYS);
+    area.extras.putAll(stringMap(area, checklist, "cases"));
+    area.rows.addAll(area.extras.keySet());
+    for (Path caseDir : directories(dir)) {
+      String name = caseDir.getFileName().toString();
+      area.cases.put(name, loadCase(area, caseDir, name));
+    }
+    return area;
+  }
+
+  /** Reads what both kinds of checklist share, and returns the rest for the caller to read. */
+  private static JsonNode readChecklist(Area area, Set<String> keys) {
+    onlyFolders(area, area.dir);
+    Path file = area.dir.resolve(CHECKLIST_FILE);
+    if (!Files.isRegularFile(file)) {
+      area.problems.add("missing " + CHECKLIST_FILE);
+      return MissingNode.getInstance();
+    }
+    JsonNode node = readYaml(file);
     if (node == null || !node.isObject()) {
       area.problems.add(CHECKLIST_FILE + " must be a mapping");
-      return;
+      return MissingNode.getInstance();
     }
-    unknownKeys(node, CHECKLIST_KEYS)
+    unknownKeys(node, keys)
         .forEach(key -> area.problems.add(CHECKLIST_FILE + ": unknown key '" + key + "'"));
     area.object = node.path("title").asText("");
     if (area.object.isEmpty()) {
       area.problems.add(CHECKLIST_FILE + ": 'title' is required");
     }
-    node.path("covers").forEach(definition -> area.covers.add(definition.asText()));
-    Iterator<Map.Entry<String, JsonNode>> fields = node.path("fields").fields();
-    while (fields.hasNext()) {
-      Map.Entry<String, JsonNode> field = fields.next();
-      loadField(area, field.getKey(), field.getValue());
-    }
-    stringMap(area, node.path("checks"), CHECKLIST_FILE + " checks")
-        .forEach((name, description) -> addRow(area, name, description));
-    area.skips.putAll(
-        stringMap(area, node.path("not-applicable"), CHECKLIST_FILE + " not-applicable"));
-    area.knownFailures.putAll(
-        stringMap(area, node.path("known-failures"), CHECKLIST_FILE + " known-failures"));
+    area.knownFailures.putAll(stringMap(area, node, "known-failures"));
+    return node;
   }
 
-  private static void loadField(Area area, String name, JsonNode node) {
-    String where = CHECKLIST_FILE + ": field '" + name + "'";
-    Field field = new Field(name);
-    area.fieldChecks.put(name, field);
-    if (!node.isObject()) {
-      area.problems.add(where + " must be a mapping");
-      return;
-    }
-    unknownKeys(node, FIELD_KEYS)
-        .forEach(key -> area.problems.add(where + ": unknown key '" + key + "'"));
-    field.coveredBy = node.path("covered-by").asText(null);
-    if (field.coveredBy != null) {
-      if (node.size() > 1) {
-        area.problems.add(where + ": covered-by stands alone");
-      }
-      return;
-    }
-    String prefix = node.path("case-prefix").asText(kebab(name));
-    if (!prefix.matches("[a-z0-9]+(-[a-z0-9]+)*")) {
-      area.problems.add(where + " needs a case-prefix: its name cannot start a folder name");
-      return;
-    }
-    node.path("standard-checks").forEach(check -> field.standard.add(check.asText()));
-    if (!field.standard.isEmpty() && !STANDARD_CHECKS.contains(field.standard)) {
-      area.problems.add(
-          where + ": standard-checks " + field.standard + " is not one of " + STANDARD_CHECKS);
-    }
-    for (String check : field.standard) {
-      addRow(area, prefix + "-" + check, name + " " + check);
-      area.standardRows.add(prefix + "-" + check);
-    }
-    stringMap(area, node.path("extra-checks"), where + " extra-checks")
-        .forEach((check, description) -> addRow(area, prefix + "-" + check, description));
-    if (field.standard.isEmpty() && !node.has("extra-checks")) {
-      area.problems.add(where + " has no checks and no covered-by");
+  /** Reports files that are not a checklist or part of a case. */
+  private static void onlyFolders(Area area, Path dir) {
+    try (Stream<Path> children = Files.list(dir)) {
+      children
+          .filter(child -> !Files.isDirectory(child))
+          .filter(child -> !child.equals(area.dir.resolve(CHECKLIST_FILE)))
+          .forEach(child -> area.problems.add("unexpected " + area.dir.relativize(child)));
+    } catch (IOException e) {
+      throw new IllegalStateException(e);
     }
   }
 
-  private static void addRow(Area area, String name, String description) {
-    if (area.rows.put(name, description) != null) {
-      area.problems.add(CHECKLIST_FILE + ": row '" + name + "' is defined twice");
-    }
-  }
-
-  private static Case loadCase(Area area, Path dir) {
-    Case testCase = new Case(area, dir);
+  private static Case loadCase(Area area, Path dir, String name) {
+    Case testCase = new Case(area, dir, name);
     for (String file : CASE_FILES) {
       if (!Files.isRegularFile(dir.resolve(file))) {
         testCase.problems.add("missing " + file);
@@ -343,13 +337,14 @@ final class DiffSuite {
     return unknown;
   }
 
-  private static Map<String, String> stringMap(Area area, JsonNode node, String where) {
+  private static Map<String, String> stringMap(Area area, JsonNode checklist, String key) {
     Map<String, String> result = new TreeMap<>();
-    if (node == null || node.isMissingNode() || node.isNull()) {
+    JsonNode node = checklist.path(key);
+    if (node.isMissingNode()) {
       return result;
     }
     if (!node.isObject()) {
-      area.problems.add(where + " must be a mapping of name to text");
+      area.problems.add(CHECKLIST_FILE + ": " + key + " must be a mapping of name to text");
       return result;
     }
     node.fields()
@@ -394,13 +389,17 @@ final class DiffSuite {
     }
   }
 
-  /** One folder under {@code diff/}: normally one OpenAPI specification object. */
+  /** A folder with a checklist: one object of the specification, or one conversion. */
   static final class Area {
     final Path dir;
     final String name;
     String object = "";
-    /** Case name to description, for every edit the checklist requires. */
-    final Map<String, String> rows = new TreeMap<>();
+    /** Every case this area should have. */
+    final Set<String> rows = new TreeSet<>();
+    /** The cases the schema asks for; only these can be not applicable. */
+    final Set<String> required = new TreeSet<>();
+    /** The cases someone added by hand, with a description. */
+    final Map<String, String> extras = new TreeMap<>();
     /** Case name to the reason no case is needed. */
     final Map<String, String> skips = new TreeMap<>();
     /** Case name to a note on how the tool gets it wrong today. */
@@ -409,16 +408,8 @@ final class DiffSuite {
     final Map<String, Case> cases = new TreeMap<>();
     final List<String> problems = new ArrayList<>();
 
-    /** The objects this area covers, named as in the official schema; empty when it covers none. */
-    final List<String> covers = new ArrayList<>();
-    /** Field name, as the schema writes it, to what the checklist says about it. */
-    final Map<String, Field> fieldChecks = new LinkedHashMap<>();
-    /** The rows that come from standard checks; only these can be not applicable. */
-    final Set<String> standardRows = new TreeSet<>();
     /** A conversion area holds one API in two versions; every case expects no change. */
     final boolean conversion;
-    /** A field area covers one specification object. */
-    final boolean fields;
     /** What the first line of every old.yaml in this area starts with. */
     final String oldFirstLine;
     /** What the first line of every new.yaml in this area starts with. */
@@ -429,7 +420,6 @@ final class DiffSuite {
       this.name = root().relativize(dir).toString().replace('\\', '/');
       String folder = dir.getFileName().toString();
       this.conversion = name.startsWith(CONVERSIONS + "/");
-      this.fields = name.startsWith(FIELDS + "/");
       if (conversion) {
         String[] versions = folder.split("-to-");
         this.oldFirstLine = firstLine(versions[0]);
@@ -444,24 +434,13 @@ final class DiffSuite {
     }
   }
 
-  /** What a checklist says about one field of an object. */
-  static final class Field {
-    final String name;
-    /** Exactly one of {@link #STANDARD_CHECKS}, or empty. */
-    final List<String> standard = new ArrayList<>();
-    /** The area that tests this field instead, when it is not tested here. */
-    String coveredBy;
-
-    Field(String name) {
-      this.name = name;
-    }
-  }
-
   /** One {@code old.yaml} / {@code new.yaml} pair with its expectation. */
   static final class Case {
     final Area area;
     final Path dir;
+    /** {@code <field>/<case>}, or only the case for a conversion. */
     final String name;
+
     boolean changed;
     Set<String> operations = new TreeSet<>();
     Set<String> added = new TreeSet<>();
@@ -473,10 +452,10 @@ final class DiffSuite {
 
     final List<String> problems = new ArrayList<>();
 
-    Case(Area area, Path dir) {
+    Case(Area area, Path dir, String name) {
       this.area = area;
       this.dir = dir;
-      this.name = dir.getFileName().toString();
+      this.name = name;
     }
 
     boolean hasVerdict() {

@@ -9,9 +9,8 @@ to do when you add or change something. A short summary is in the Testing sectio
    and the result a correct tool must report.
 2. The cases follow the OpenAPI specification, not the code: every object, every field of it, and
    every standard kind of edit to that field has a case.
-3. Each group of cases has a **checklist** that names them all, and the build compares the
-   checklists with the official OpenAPI 3.1 schema, so a forgotten object, field or check fails the
-   build.
+3. The folders are named after the objects and fields of the official OpenAPI 3.1 schema. The build
+   compares the two, so a forgotten object, field or case fails the build.
 4. A case says what is **right**. When the tool disagrees, the case is listed as a **known
    failure**; the list of known failures is the list of gaps in the tool.
 5. To test new behaviour you add a case, not a JUnit class. The JUnit tests that asserted on diff
@@ -21,7 +20,7 @@ to do when you add or change something. A short summary is in the Testing sectio
 
 ```bash
 ./mvnw -pl core -Dtest='Diff*' test                                # everything, writes the report
-./mvnw -pl core -Dtest=DiffTest -Ddiff=/content/schema/ test     # only cases whose path contains this text
+./mvnw -pl core -Dtest=DiffTest -Ddiff=fields/schema/ test     # only cases whose path contains this text
 ```
 
 Each case prints one line while it runs:
@@ -34,7 +33,7 @@ Each case prints one line while it runs:
 
 So a green build with many skipped tests is normal. It means there is no *new* disagreement.
 
-A full run writes `core/target/diff-report.md`: one row per area with the number of cases,
+A full run writes `core/target/diff-report.md`: one row per object with the number of cases,
 passes and known failures, followed by every known failure with its note. Known failures are
 split into "not detected" (the change is not seen, is seen in the wrong place, or the tool
 crashes) and "wrong verdict" (seen in the right place, classified differently).
@@ -71,65 +70,32 @@ case is a convention.
 ```
 core/src/test/resources/diff/
   fields/                       What does an edit to this field of this object mean?
-    ...                         both documents are OpenAPI 3.1; the folders are listed below
+    parameter/                  the object, named as in the official schema
+      checklist.yaml
+      required/                 the field
+        set/                    the case: what changed
+        unset/
+        false-explicit/
+      other/                    cases that are not about one field
   conversions/                  Is this the same API, written in two versions?
     2.0-to-3.0/                 Swagger 2.0 against OpenAPI 3.0.3
+      checklist.yaml
+      body-parameter/           the case
     3.0-to-3.1/                 OpenAPI 3.0.3 against OpenAPI 3.1.0
 ```
 
-An **area** is a folder with one `checklist.yaml` and one sub-folder per case. Under `fields/`
-an area is one object of the specification, and the areas are nested like an OpenAPI document:
+Under `fields/` every level has one meaning, **object / field / case**. So
+`parameter/required/set` reads as "parameter: `required` was set".
 
-```
-fields/
-  openapi/                      the fields of the document root
-  info/
-    contact/
-    license/
-  servers/
-    variables/
-  paths/
-    path-item/                  /pets
-      operation/                get, post, ...
-        parameters/
-        requestBody/
-          content/              the Media Type Object
-            schema/             split by kind of keyword:
-                                types, numbers, strings, arrays, objects, composition,
-                                conditional, references, discriminator, xml
-            examples/
-            encoding/
-        responses/
-          response/             200, 404, default, ...
-            headers/
-            links/
-        callbacks/
-  webhooks/
-  components/                   entries added, removed, unused, or changed behind a $ref
-    securitySchemes/            can only be defined here
-      flows/
-        flow/                   implicit, password, ...
-  security/
-  tags/
-  externalDocs/
-  reference/                    $ref, which can be in many places
-```
-
-Things to know about this layout:
-
-- A folder is named after the field that holds the object. Where the document has a free name or
-  several names, the folder is named after the object: `path-item`, `operation`, `response`, `flow`.
-- **Objects are where an operation uses them, not under `components`.** `components` and `$ref` are
-  only a way to write a document: the tool compares what the operation ends up with. A case may
-  still use `$ref`, for example to change one schema in a request and a response at once.
-- **An object that can be in many places has one folder.** `schema` and `content` are under
-  `requestBody`, but their cases cover responses too, and `parameters` covers path-level ones.
-- An area folder can hold cases and other areas side by side: `info/` has the case `title-changed/`
-  and the area `contact/`. The folder with a `checklist.yaml` is the area.
-- The build checks that every folder is named after a field of the object above it.
-- Field cases are written in OpenAPI 3.1; the name of a conversion folder says which
-  two versions it compares. The build checks the first line of every
-  `old.yaml` and `new.yaml` against the folder it is in.
+- **An object has one folder, wherever a document uses it.** `parameter` has the cases for a
+  parameter written in an operation, on a path, or under `components`. The folder `components` is
+  only about the Components Object itself: its entries added, removed or changed.
+- **A field folder is the field name** without `$`: `$ref` is `ref`. Fields without a fixed name have
+  the folders `path`, `status-code`, `expression` (callbacks), `scheme` (security requirement) and
+  `extension` (`x-` fields).
+- `ref` is allowed in every object, for cases about a `$ref` used in its place.
+- Field cases are written in OpenAPI 3.1; the name of a conversion folder says which two versions
+  it compares. The build checks the first line of every `old.yaml` and `new.yaml`.
 - Nothing else may be in these folders.
 
 ## A case
@@ -137,7 +103,7 @@ Things to know about this layout:
 A case is a folder with exactly three files.
 
 ```
-fields/paths/path-item/operation/requestBody/required-set/
+fields/request-body/required/set/
   old.yaml         a complete, valid document
   new.yaml         the same document with exactly one edit
   expected.yaml    what a correct tool reports
@@ -159,7 +125,7 @@ note: optional free text
 - The lists are compared exactly, so a change reported on the wrong operation fails the case.
 - Verdicts are `metadata`, `compatible`, `incompatible` or `unknown`.
 - `result` is the worst verdict of anything the change touches. It is required when `changed` is
-  `true` (the build allows leaving it out only while no case of the area states one).
+  `true` (the build allows leaving it out only while no case of the same object states one).
 - Verdicts are checked with the default configuration only. Which configuration property
   controls a verdict is not tested.
 - A case that expects no change is just `changed: false`.
@@ -220,7 +186,7 @@ operation, and `incompatible` overall.
 2. `new.yaml` is `old.yaml` with **one** edit. Nothing else may differ, not even formatting. The
    build cannot check this, so look at it in review.
 3. The edit must change the meaning of the document. Writing a default value explicitly is not
-   an edit; it can be an extra check that expects no change.
+   an edit; it can be an extra case that expects no change.
 4. Something used on both the request and the response side (a schema, for example) is tested on
    both in one case. Define it once under `components`, reference it from the request body of
    `POST /pets` and from the `200` response of `GET /pets`, and expect both operations.
@@ -235,10 +201,10 @@ one edit to one field. Everything above describes them.
 A schema can appear in many places: in a body, a parameter, a header, the `items` of an array. Two
 kinds of field case cover this together:
 
-- the cases under `content/schema/` test what each change means, mostly in a body:
-  `max-length-decreased`, `enum-item-removed`;
+- the cases under `schema/` test what each change means, mostly in a body:
+  `schema/maxLength/decreased`, `schema/enum/item-removed`;
 - every field that holds a schema has a `changed` case, which shows that the tool looks inside
-  that field: `schema-changed` of a parameter, `items-changed` of an array. One simple edit is
+  that field: `parameter/schema/changed`, `schema/items/changed`. One simple edit is
   enough, usually another `type`.
 
 Not every change is repeated in every place.
@@ -263,106 +229,76 @@ everything an older version writes differently needs a conversion case.
 directly, and some 3.0 changes are seen that the same change in 3.1 is not (a changed `type`, for
 example). The suite says nothing about how two 3.0 documents compare today.
 
+## Which cases a field needs
+
+The official schema says what kind of value a field holds, and that decides which cases must exist.
+You do not list them anywhere.
+
+| The field is | Required cases | Meaning |
+|---|---|---|
+| a boolean | `set`, `unset` | absent to true; true to absent |
+| a value | `added`, `removed`, `changed` | applies to documentation and `x-` fields too |
+| a limit (`maximum`, `minLength`, ...) | `added`, `removed`, `increased`, `decreased` | |
+| a list | `added`, `removed`, `item-added`, `item-removed` | the whole list appears or disappears; one item more or fewer |
+| a map of named entries | `added`, `removed`, `entry-added`, `entry-removed` | the same for a map |
+| a nested object | `added`, `removed` | what is inside it belongs to that object's own folder |
+| a schema (`schema`, `items`, `not`, ...) | `added`, `removed`, `changed` | `changed`: something inside the schema changes |
+| a list of schemas (`allOf`, ...) | those of a list and `item-changed` | something inside one schema of the list changes |
+| a map of schemas (`properties`, ...) | those of a map and `entry-changed` | something inside one schema of the map changes |
+
+Everything else is an **extra case**: someone thought it is worth testing.
+
 ## The checklist
 
-Every area has one `checklist.yaml`. It names every case of the area, so one file tells you what
-is tested, what was deliberately left out, and what the tool gets wrong today.
+Every object has one `checklist.yaml`. It holds only what the schema cannot tell.
 
 ```yaml
-covers: [header]                      # the objects this area covers, as the schema names them
 title: Header Object                  # shown in the report
 reference: OAS 3.1.0 section 4.8.21   # optional
 
-fields:                               # every field of the object, named as in the specification
-  required:
-    standard-checks: [set, unset]     # the standard list for this kind of field (table below)
-    extra-checks:                     # anything else worth testing about this field
-      false-explicit: "required: false written explicitly, no change"
-  style:
-    standard-checks: [added, removed, changed]
-  schema:
-    standard-checks: [added, removed, changed]
-  "^x-":                              # a patterned field, written as the schema writes it
-    case-prefix: extension            # the cases are extension-added, extension-removed, ...
-    standard-checks: [added, removed, changed]
+not-applicable:                       # a required case that makes no sense here, and why
+  style/changed: a header only allows style simple
 
-checks:                               # cases that are not about one field
-  name-case-changed: header X-Rate respelled x-rate, no change
-
-not-applicable:                       # a standard check that makes no sense here, and why
-  style-changed: a header only allows style simple
+extra-cases:                          # cases the schema does not ask for, and what they test
+  required/false-explicit: "required: false written explicitly, no change"
+  other/name-case-changed: header X-Rate respelled x-rate, no change
 
 known-failures:                       # cases the tool gets wrong today, and what it does
-  required-false-explicit: "reported as changed: an explicit default is treated as a difference"
+  required/false-explicit: "reported as changed: an explicit default is treated as a difference"
 ```
 
-**Case folder names** are the field in kebab-case, a dash, and the check: `required` + `set` is
-`required-set`, `maxLength` + `decreased` is `max-length-decreased`, `$ref` + `inlined` is
-`ref-inlined`. A patterned field cannot start a folder name, so it adds a `case-prefix`.
-`not-applicable` and `known-failures` use these full folder names.
+- Names are `<field>/<case>`, the same as the folders. `not-applicable` can also name a whole field.
+- `limits: [maxLength, ...]` lists the fields that are limits. Only the Schema Object has them.
+- A conversion folder has only `title`, `cases` (every case with a description) and
+  `known-failures`.
 
-A field that is tested in another area has only `covered-by: fields/...` (the path of that area) and no checks.
-
-Conversion areas have no fields. Their checklist is only `title`, `checks` and `known-failures`.
-
-### Standard checks
-
-Every field gets the list that fits what it is. Copy the list as it stands; the build rejects any
-other.
-
-| The field is | `standard-checks` | Meaning |
-|---|---|---|
-| a boolean | `[set, unset]` | absent to true; true to absent |
-| a value | `[added, removed, changed]` | applies to documentation too |
-| a limit (`maximum`, `minLength`, ...) | `[added, removed, increased, decreased]` | |
-| a list | `[added, removed, item-added, item-removed]` | the whole list appears or disappears; one item more or fewer |
-| a map of named entries | `[added, removed, entry-added, entry-removed]` | the whole map appears or disappears; one entry more or fewer |
-| a nested object | `[added, removed]` | what is inside it belongs to that object's own area |
-| a schema (`schema`, `items`, `not`, ...) | `[added, removed, changed]` | `changed`: something inside the schema changes |
-| a list of schemas (`allOf`, ...) | the list checks and `item-changed` | something inside one schema of the list changes |
-| a map of schemas (`properties`, ...) | the map checks and `entry-changed` | something inside one schema of the map changes |
-| an `x-` field | `[added, removed, changed]` | |
-
-When a standard check cannot be done, list it under `not-applicable` with the reason. The usual
-reason is that the field is REQUIRED, so a document without it is invalid.
+The usual reason for `not-applicable` is that the field is REQUIRED, so a document without it is
+invalid.
 
 ## How completeness is checked
 
-`DiffMetaTest` runs on every build and compares the checklists with the official OpenAPI schema.
-It answers three questions.
+`DiffMetaTest` runs on every build and compares the folders with the official OpenAPI schema, one
+level at a time.
 
-**1. Is every object of the specification covered?**
-The schema lists every object. Each checklist names the objects it covers under `covers`. The
-build fails when an object has no checklist.
-
-**2. Is every field of the object in the checklist?**
-The schema lists the fields of each object, including patterned ones such as `^x-`. The build
-fails when a field is missing from `fields`, and when `fields` names something the specification
-does not have (`$ref` is always allowed). An object split over several areas, like the Schema
-Object, is checked across all of them.
-
-**3. Does every field have all its standard checks?**
-The schema says what each field is: a boolean, a list, a map, a schema, a nested object or a plain
-value.
-The build fails when a field uses a list that does not fit, and when a check from the list has
-neither a case folder nor a reason under `not-applicable`.
+| Level | The build fails when |
+|---|---|
+| object | the schema has an object without a folder, or a folder is not an object of the schema |
+| field | a folder is not a field of that object |
+| case | a required case has neither a folder nor a reason under `not-applicable`; so a new field fails until it has its cases |
 
 A few more checks keep the files in step:
 
-- every case folder is named in a checklist, and every name in a checklist has a case folder;
-- `not-applicable` only names standard checks, and `known-failures` only names existing cases;
+- every other case is described under `extra-cases`, and everything listed there exists;
+- `not-applicable` only names required cases, and `known-failures` only names existing cases;
 - a known failure that starts with `verdict:` really is only a wrong verdict, and any other one is
   not.
 
 ### What this does not guarantee
 
-- **`covered-by` is only checked for an area that exists.** Nothing proves that the area really
-  tests the field.
-- **Objects other than schemas have no `changed` check.** A server, for example, can be on the
-  root, a path or an operation; cases for each place are extra checks.
 - **A person decides whether a number is a limit.** The schema cannot tell that `maximum` needs
   `increased` and `decreased` where `multipleOf` needs `changed`.
-- **Extra checks exist only if someone thought of them.**
+- **Extra cases exist only if someone thought of them.** That includes the places an object can be
+  in: a server, for example, can be on the root, a path or an operation.
 - **Conversion checklists are plain lists.** Nothing proves that every spelling is in them.
 - **A case can be wrong.** The build proves that a case exists, not that its documents or its
   expectation are right.
@@ -372,7 +308,7 @@ A few more checks keep the files in step:
 ### You fixed something in the tool
 
 Run the suite. Every known failure that now passes shows as `FAIL` with the message "passes now".
-Remove those lines from `known-failures` in the area's checklist. Never leave them: a stale entry
+Remove those lines from `known-failures` in the object's checklist. Never leave them: a stale entry
 fails the build on purpose, so the list stays true.
 
 ### The tool gets a case wrong
@@ -383,10 +319,10 @@ that says what the tool does:
 
 ```yaml
 known-failures:
-  pattern-changed: "not detected: pattern is not compared"
-  description-changed: "reported on POST only; the response side is not seen"
-  example-added: "crashes with ClassCastException in SchemaDiff"
-  required-unset: "verdict: reported incompatible; making a request body optional is compatible"
+  pattern/changed: "not detected: pattern is not compared"
+  description/changed: "reported on POST only; the response side is not seen"
+  example/added: "crashes with ClassCastException in SchemaDiff"
+  required/unset: "verdict: reported incompatible; making a request body optional is compatible"
 ```
 
 Start the note with `verdict:` when the change is seen in the right place and only the
@@ -394,21 +330,17 @@ classification differs. Never change `expected.yaml` to match the tool.
 
 ### You found a bug or want to pin down a behaviour
 
-1. Find the area of the object the edit is about.
-2. If it is a standard check of a field, the case already exists; look at it.
-3. Otherwise add an entry under that field's `extra-checks` (or under `checks` if it is not about
-   one field), and create the case folder with the three files.
-4. Run the area. If the tool is wrong, list the case as a known failure and fix the tool in a
-   separate change.
+1. Find the folder of the object and the field: `fields/<object>/<field>/`. Use `other/` when the
+   edit is not about one field.
+2. If it is a required case of the field, it already exists; look at it.
+3. Otherwise create the case folder with the three files, and describe it under `extra-cases` in the
+   object's checklist.
+4. Run it. If the tool is wrong, list the case as a known failure and fix the tool in a separate
+   change.
 
-### A field is missing, or the specification gained one
+### A required case makes no sense for a field
 
-Add the field under `fields` with the standard list for its kind, and write a case for each
-check. The build tells you which case folders are missing.
-
-### A check makes no sense for a field
-
-List it under `not-applicable` with the reason. Do not shorten the standard list.
+List it under `not-applicable` with the reason.
 
 ### A new version of the specification
 

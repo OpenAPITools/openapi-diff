@@ -1,0 +1,28 @@
+title: Server Object
+reference: "OAS 3.1.0 section 4.8.5"
+
+not-applicable:
+  url/added: "required field"
+  url/removed: "required field"
+
+extra-cases:
+  url/changed-in-operation: "url of an operation level server changed"
+  url/changed-in-path-item: "url of a path item level server changed"
+  url/changed-operation-overrides: "root server url changed; one operation overrides servers"
+  url/single-value-variable-inlined-no-change: "a single-value templated url replaced by the same literal url: no change"
+
+known-failures:
+  description/added: "not detected: root servers are not compared"
+  description/changed: "not detected: root servers are not compared"
+  description/removed: "not detected: root servers are not compared"
+  extension/added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension/changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension/removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  url/changed: "not detected: root servers are not compared"
+  url/changed-in-operation: "not detected: path item and operation servers are not compared"
+  url/changed-in-path-item: "not detected: path item and operation servers are not compared"
+  url/changed-operation-overrides: "not detected: root servers are not compared"
+  variables/added: "not detected: root servers are not compared"
+  variables/entry-added: "not detected: root servers are not compared"
+  variables/entry-removed: "not detected: root servers are not compared"
+  variables/removed: "not detected: root servers are not compared"

@@ -1,0 +1,22 @@
+title: Discriminator Object
+reference: "OAS 3.1.0 section 4.8.25"
+
+not-applicable:
+  propertyName/added: "propertyName is REQUIRED; a discriminator without it is invalid, so adding it is schema/discriminator/added"
+  propertyName/removed: "propertyName is REQUIRED; removing it is schema/discriminator/removed"
+
+extra-cases:
+  mapping/entry-changed: "a mapping value points at a different schema"
+  mapping/implicit-explicit: "explicit mapping equal to the implicit one, must report no change"
+  mapping/value-name-form: "mapping value written as schema name instead of reference, must report no change"
+
+known-failures:
+  extension/added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension/changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension/removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  mapping/added: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+  mapping/entry-added: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+  mapping/entry-changed: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+  mapping/entry-removed: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+  mapping/removed: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+  propertyName/changed: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"

@@ -1,0 +1,15 @@
+title: Responses Object
+reference: "OAS 3.1.0 section 4.8.16"
+
+extra-cases:
+  other/responses-reordered: "two responses swap places: must report no change"
+  status-code/changed: "a response moves to another status code"
+  status-code/range-added: "a 4XX range response added"
+  status-code/range-removed: "a 4XX range response removed"
+  status-code/replaced-by-range: "the 200 response becomes 2XX (same content)"
+  status-code/unquoted: "status code key 200 written as an unquoted YAML integer: must report no change"
+
+known-failures:
+  extension/added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension/changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension/removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

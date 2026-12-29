@@ -1,0 +1,19 @@
+title: Server Variable Object
+reference: "OAS 3.1.0 section 4.8.6"
+
+not-applicable:
+  default/added: "required field"
+  default/removed: "required field"
+
+known-failures:
+  default/changed: "not detected: servers (and their variables) are not compared"
+  description/added: "not detected: servers (and their variables) are not compared"
+  description/changed: "not detected: servers (and their variables) are not compared"
+  description/removed: "not detected: servers (and their variables) are not compared"
+  enum/added: "not detected: servers (and their variables) are not compared"
+  enum/item-added: "not detected: servers (and their variables) are not compared"
+  enum/item-removed: "not detected: servers (and their variables) are not compared"
+  enum/removed: "not detected: servers (and their variables) are not compared"
+  extension/added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension/changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension/removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
