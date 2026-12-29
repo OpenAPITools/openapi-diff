@@ -511,7 +511,8 @@ tool does today.
 unless:
 
 - every object in the official schema is covered;
-- every field of each object is covered, and there are no cases for fields the schema does not have;
+- every field of each object is covered, and a case folder is a field from the schema, `ref` (a
+  `$ref` used in place of the object) or `other` (not about one field);
 - every field has the full set of standard cases for its type (for example added, removed and
   changed for a value), each with a case or a written reason why it does not apply.
 
