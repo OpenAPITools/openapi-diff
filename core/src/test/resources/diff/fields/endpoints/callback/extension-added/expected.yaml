@@ -1,0 +1,4 @@
+changed: true
+operations:
+  POST /subscriptions: metadata
+result: metadata

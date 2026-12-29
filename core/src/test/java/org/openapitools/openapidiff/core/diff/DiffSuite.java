@@ -49,7 +49,9 @@ final class DiffSuite {
               Arrays.asList("added", "removed", "increased", "decreased"),
               Arrays.asList("set", "unset"),
               Arrays.asList("added", "removed", "item-added", "item-removed"),
-              Arrays.asList("added", "removed", "entry-added", "entry-removed")));
+              Arrays.asList("added", "removed", "item-added", "item-removed", "item-changed"),
+              Arrays.asList("added", "removed", "entry-added", "entry-removed"),
+              Arrays.asList("added", "removed", "entry-added", "entry-removed", "entry-changed")));
 
   private static final ObjectMapper YAML = new ObjectMapper(new YAMLFactory());
   private static final Set<String> CHECKLIST_KEYS =
@@ -94,14 +96,11 @@ final class DiffSuite {
     }
   }
 
-  /** The version all field and location cases are written in. */
+  /** The version all field cases are written in. */
   static final String VERSION = "3.1";
 
   /** One object per area, one edit per case: {@code fields/<group>/<area>/<case>}. */
   static final String FIELDS = "fields";
-
-  /** One edit at every place a thing can appear: {@code locations/<area>/<case>}. */
-  static final String LOCATIONS = "locations";
 
   /** Folder for conversion cases: {@code conversions/<old>-to-<new>/<case>}. */
   static final String CONVERSIONS = "conversions";
@@ -117,7 +116,6 @@ final class DiffSuite {
     for (Path group : directories(root().resolve(FIELDS))) {
       dirs.addAll(directories(group));
     }
-    dirs.addAll(directories(root().resolve(LOCATIONS)));
     dirs.addAll(directories(root().resolve(CONVERSIONS)));
     return dirs.stream().map(DiffSuite::loadArea).collect(Collectors.toList());
   }

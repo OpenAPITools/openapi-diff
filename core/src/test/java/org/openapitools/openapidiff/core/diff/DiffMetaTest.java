@@ -23,7 +23,7 @@ import org.openapitools.openapidiff.core.diff.DiffSuite.Area;
 class DiffMetaTest {
 
   @Test
-  void theSuiteHoldsOnlyFieldsLocationsAndConversions() throws IOException {
+  void theSuiteHoldsOnlyFieldsAndConversions() throws IOException {
     List<String> folders;
     try (Stream<Path> children = Files.list(DiffSuite.root())) {
       folders =
@@ -33,8 +33,7 @@ class DiffMetaTest {
               .sorted()
               .collect(Collectors.toList());
     }
-    assertThat(folders)
-        .containsExactly(DiffSuite.CONVERSIONS, DiffSuite.FIELDS, DiffSuite.LOCATIONS);
+    assertThat(folders).containsExactly(DiffSuite.CONVERSIONS, DiffSuite.FIELDS);
   }
 
   @Test
@@ -117,6 +116,15 @@ class DiffMetaTest {
         return Collections.singletonList(Arrays.asList("set", "unset"));
       case "array":
         return Collections.singletonList(list);
+      case "array of schemas":
+        return Collections.singletonList(
+            Arrays.asList("added", "removed", "item-added", "item-removed", "item-changed"));
+      case "map of schemas":
+        return Collections.singletonList(
+            Arrays.asList("added", "removed", "entry-added", "entry-removed", "entry-changed"));
+      case "schema":
+      case "extension":
+        return Collections.singletonList(value);
       case "map":
         return Collections.singletonList(
             Arrays.asList("added", "removed", "entry-added", "entry-removed"));
@@ -176,18 +184,20 @@ class DiffMetaTest {
       }
       for (DiffSuite.Field field : area.fieldChecks.values()) {
         String where = area.name + ": field '" + field.name + "'";
-        if (patterns.contains(field.name) || "$ref".equals(field.name)) {
+        boolean extension = "^x-".equals(field.name) && patterns.contains(field.name);
+        if (!extension && (patterns.contains(field.name) || "$ref".equals(field.name))) {
           continue;
         }
-        String shape = shapes.get(field.name);
+        String shape = extension ? "extension" : shapes.get(field.name);
         if (shape == null) {
           problems.add(where + " is not a field of " + area.covers);
-        } else if (field.coveredBy == null && !fitting(shape).contains(field.standard)) {
+        } else if ((field.coveredBy == null || extension)
+            && !fitting(shape).contains(field.standard)) {
           problems.add(
               where
-                  + " is a "
+                  + " ("
                   + shape
-                  + ": standard-checks must be one of "
+                  + "): standard-checks must be one of "
                   + fitting(shape)
                   + ", not "
                   + field.standard);
@@ -215,8 +225,8 @@ class DiffMetaTest {
   }
 
   /**
-   * Field and location cases are written in OpenAPI 3.1. Under {@code conversions/<old>-to-<new>/}
-   * a case is one API written in two versions and expects no change.
+   * Field cases are written in OpenAPI 3.1. Under {@code conversions/<old>-to-<new>/} a case is one
+   * API written in two versions and expects no change.
    */
   @Test
   void everyCaseIsWrittenInTheVersionsOfItsArea() throws IOException {

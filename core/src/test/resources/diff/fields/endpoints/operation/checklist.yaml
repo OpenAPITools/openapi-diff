@@ -37,7 +37,8 @@ fields:
     extra-checks:
       same-as-root: "operation-level servers added that equal the root servers: must report no change"
   "^x-":
-    covered-by: locations/extensions
+    case-prefix: extension
+    standard-checks: [added, removed, changed]
 
 not-applicable:
   responses-added: "responses is REQUIRED; its entries are covered by area responses"
@@ -51,6 +52,9 @@ known-failures:
   deprecated-false-explicit: "reported as a change on GET /pets: OperationDiff compares deprecated with Objects.equals, so absent (null) differs from false"
   deprecated-set: "verdict: reported compatible; deprecated is documentation only, so metadata (ChangedOperation.isCoreChanged returns COMPATIBLE for a deprecated change)"
   deprecated-unset: "verdict: reported compatible; deprecated is documentation only, so metadata (ChangedOperation.isCoreChanged returns COMPATIBLE for a deprecated change)"
+  extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
   external-docs-added: "not detected: OperationDiff ignores Operation.externalDocs"
   external-docs-removed: "not detected: OperationDiff ignores Operation.externalDocs"
   security-added: "verdict: reported compatible; with no root security the operation was open, and now demands an API key, which is incompatible (the tool treats any added requirement as an extra alternative)"

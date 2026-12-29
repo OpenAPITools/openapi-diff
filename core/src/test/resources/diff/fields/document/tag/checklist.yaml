@@ -10,7 +10,8 @@ fields:
   externalDocs:
     standard-checks: [added, removed]
   "^x-":
-    covered-by: locations/extensions
+    case-prefix: extension
+    standard-checks: [added, removed, changed]
 
 not-applicable:
   name-added: name is REQUIRED
@@ -20,6 +21,9 @@ known-failures:
   description-added: "not detected: root tags are not compared"
   description-changed: "not detected: root tags are not compared"
   description-removed: "not detected: root tags are not compared"
+  extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
   external-docs-added: "not detected: root tags are not compared"
   external-docs-removed: "not detected: root tags are not compared"
   name-changed: "not detected: root tags are not compared"

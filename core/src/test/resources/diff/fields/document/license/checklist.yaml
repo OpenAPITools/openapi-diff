@@ -12,7 +12,8 @@ fields:
     extra-checks:
       replaced-by-url-same-license-no-change: "identifier MIT replaced by url https://spdx.org/licenses/MIT.html: no change"
   "^x-":
-    covered-by: locations/extensions
+    case-prefix: extension
+    standard-checks: [added, removed, changed]
 
 checks:
   url-replaced-by-identifier-same-license-no-change: "url https://spdx.org/licenses/MIT.html replaced by identifier MIT: no change"
@@ -23,6 +24,9 @@ not-applicable:
   name-removed: required field
 
 known-failures:
+  extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
   identifier-added: "the parser rejects old.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"
   identifier-changed: "not detected: the License Object is not compared"
   identifier-removed: "the parser rejects new.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"

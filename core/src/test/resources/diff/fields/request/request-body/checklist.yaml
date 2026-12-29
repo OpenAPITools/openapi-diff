@@ -10,11 +10,15 @@ fields:
   required:
     standard-checks: [set, unset]
   "^x-":
-    covered-by: locations/extensions
+    case-prefix: extension
+    standard-checks: [added, removed, changed]
 
 not-applicable:
   content-added: "content is REQUIRED; its entries are covered by content-entry-added"
   content-removed: "content is REQUIRED; its entries are covered by content-entry-removed"
 
 known-failures:
+  extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
   required-unset: "verdict: reported incompatible; making a request body optional is compatible (ChangedRequestBody ignores the direction of the change)"

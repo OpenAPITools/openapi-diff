@@ -4,9 +4,8 @@ reference: OAS 3.1.0 section 4.8.24
 
 fields:
   items:
-    standard-checks: [added, removed]
+    standard-checks: [added, removed, changed]
     extra-checks:
-      type-changed: the items schema changes type from string to integer
       constraint-added: the items schema gains a constraint (maxLength)
       property-added: an object items schema gains a property
   maxItems:
@@ -20,15 +19,12 @@ fields:
     extra-checks:
       false-explicit: "uniqueItems: false written explicitly, must report no change"
   prefixItems:
-    standard-checks: [added, removed, item-added, item-removed]
+    standard-checks: [added, removed, item-added, item-removed, item-changed]
     extra-checks:
-      item-changed: one tuple position changes type
       reordered: tuple positions swapped (prefixItems is ordered, so this is a change)
       redundant-added: prefixItems equal to items added, must report no change
   contains:
-    standard-checks: [added, removed]
-    extra-checks:
-      changed: the contains schema changes
+    standard-checks: [added, removed, changed]
   maxContains:
     standard-checks: [added, removed, increased, decreased]
   minContains:
@@ -37,7 +33,7 @@ fields:
       one-explicit: "minContains: 1 written explicitly, must report no change"
       zero-added: "minContains: 0 added (contains always passes)"
   unevaluatedItems:
-    standard-checks: [added, removed]
+    standard-checks: [added, removed, changed]
     extra-checks:
       false-set: "unevaluatedItems: false added (boolean form)"
       false-unset: "unevaluatedItems: false removed (boolean form)"
@@ -56,12 +52,12 @@ known-failures:
   items-added: "not detected: items is not compared in 3.1 documents (only an ArraySchema is, and the 3.1 parser does not create one)"
   items-after-prefix-items-added: "not detected: items next to prefixItems is not compared"
   items-after-prefix-items-removed: "not detected: items next to prefixItems is not compared"
+  items-changed: "not detected: items is not compared in 3.1 documents (only an ArraySchema is, and the 3.1 parser does not create one)"
   items-constraint-added: "not detected: items is not compared in 3.1 documents (only an ArraySchema is, and the 3.1 parser does not create one)"
   items-false-added: "not detected: items: false is not compared"
   items-false-removed: "not detected: items: false is not compared"
   items-property-added: "not detected: items is not compared in 3.1 documents (only an ArraySchema is, and the 3.1 parser does not create one)"
   items-removed: "not detected: items is not compared in 3.1 documents (only an ArraySchema is, and the 3.1 parser does not create one)"
-  items-type-changed: "not detected: items is not compared in 3.1 documents (only an ArraySchema is, and the 3.1 parser does not create one)"
   max-contains-added: "not detected: maxContains is not compared"
   max-contains-decreased: "not detected: maxContains is not compared"
   max-contains-increased: "not detected: maxContains is not compared"
@@ -87,6 +83,7 @@ known-failures:
   prefix-items-removed: "not detected: prefixItems is not compared"
   prefix-items-reordered: "not detected: prefixItems is not compared"
   unevaluated-items-added: "not detected: unevaluatedItems is not compared"
+  unevaluated-items-changed: "not detected: unevaluatedItems is not compared"
   unevaluated-items-false-set: "not detected: unevaluatedItems is not compared"
   unevaluated-items-false-unset: "not detected: unevaluatedItems is not compared"
   unevaluated-items-removed: "not detected: unevaluatedItems is not compared"

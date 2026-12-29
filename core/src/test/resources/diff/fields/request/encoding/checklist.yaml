@@ -22,7 +22,8 @@ fields:
   allowReserved:
     standard-checks: [set, unset]
   "^x-":
-    covered-by: locations/extensions
+    case-prefix: extension
+    standard-checks: [added, removed, changed]
 
 checks:
   headers-content-type-entry-added: a Content-Type entry added to headers (the spec says it SHALL be ignored), no change
@@ -37,6 +38,9 @@ known-failures:
   explode-false-on-form: "not detected: the encoding map of a media type is not compared"
   explode-set: "not detected: the encoding map of a media type is not compared"
   explode-unset: "not detected: the encoding map of a media type is not compared"
+  extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
   headers-added: "not detected: the encoding map of a media type is not compared"
   headers-entry-added: "not detected: the encoding map of a media type is not compared"
   headers-entry-removed: "not detected: the encoding map of a media type is not compared"

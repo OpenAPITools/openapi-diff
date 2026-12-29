@@ -8,7 +8,8 @@ fields:
   url:
     standard-checks: [added, removed, changed]
   "^x-":
-    covered-by: locations/extensions
+    case-prefix: extension
+    standard-checks: [added, removed, changed]
 
 checks:
   on-root-url-changed: url changed on the document-level externalDocs
@@ -23,6 +24,9 @@ known-failures:
   description-added: "not detected: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
   description-changed: "not detected: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
   description-removed: "not detected: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
+  extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
   on-root-url-changed: "not detected: External Documentation Objects are not compared (the document-level externalDocs is ignored)"
   on-schema-url-changed: "not detected: External Documentation Objects are not compared (SchemaDiff ignores Schema.externalDocs)"
   on-tag-url-changed: "not detected: External Documentation Objects are not compared (root tags are not compared)"

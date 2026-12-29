@@ -96,7 +96,8 @@ final class OasSchema {
 
   /**
    * Field name to shape: {@code boolean}, {@code array}, {@code map}, {@code object}, {@code
-   * scalar}, or {@code scalar or array}.
+   * scalar}, {@code scalar or array}, or for a field that holds schemas {@code schema}, {@code
+   * array of schemas} or {@code map of schemas}.
    */
   Map<String, String> fields(String object) {
     return fields.getOrDefault(object, Collections.emptyMap());
@@ -142,7 +143,7 @@ final class OasSchema {
 
   private static String shape(JsonNode field, JsonNode file) {
     if (field.has("$dynamicRef")) {
-      return "object";
+      return "schema"; // the only thing the official files refer to this way
     }
     if (field.has("$ref")) {
       String ref = field.path("$ref").asText();
@@ -154,10 +155,16 @@ final class OasSchema {
       return "scalar or array";
     }
     String type = field.path("type").asText("");
-    if ("boolean".equals(type) || "array".equals(type)) {
+    if ("boolean".equals(type)) {
       return type;
     }
+    if ("array".equals(type)) {
+      return field.path("items").has("$dynamicRef") ? "array of schemas" : type;
+    }
     if ("object".equals(type)) {
+      if (field.path("additionalProperties").has("$dynamicRef")) {
+        return "map of schemas";
+      }
       return field.has("additionalProperties") || field.has("patternProperties") ? "map" : "object";
     }
     return "scalar";

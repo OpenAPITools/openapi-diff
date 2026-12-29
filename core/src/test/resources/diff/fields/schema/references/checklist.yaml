@@ -24,9 +24,7 @@ fields:
   "$dynamicAnchor":
     standard-checks: [added, removed, changed]
   "$defs":
-    standard-checks: [added, removed, entry-added, entry-removed]
-    extra-checks:
-      entry-changed: "a $defs entry that a property references changes type"
+    standard-checks: [added, removed, entry-added, entry-removed, entry-changed]
   "$comment":
     standard-checks: [added, removed, changed]
 

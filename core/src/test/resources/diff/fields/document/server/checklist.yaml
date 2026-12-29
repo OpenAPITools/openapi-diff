@@ -15,7 +15,8 @@ fields:
   variables:
     standard-checks: [added, removed, entry-added, entry-removed]
   "^x-":
-    covered-by: locations/extensions
+    case-prefix: extension
+    standard-checks: [added, removed, changed]
 
 not-applicable:
   url-added: required field
@@ -25,6 +26,9 @@ known-failures:
   description-added: "not detected: root servers are not compared"
   description-changed: "not detected: root servers are not compared"
   description-removed: "not detected: root servers are not compared"
+  extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
   url-changed: "not detected: root servers are not compared"
   url-changed-in-operation: "not detected: path item and operation servers are not compared"
   url-changed-in-path-item: "not detected: path item and operation servers are not compared"

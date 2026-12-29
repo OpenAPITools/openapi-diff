@@ -55,7 +55,8 @@ fields:
   examples:
     standard-checks: [added, removed, item-added, item-removed]
   "^x-":
-    covered-by: locations/extensions
+    case-prefix: extension
+    standard-checks: [added, removed, changed]
 
 known-failures:
   const-added: "not detected: const is not compared"
@@ -78,6 +79,9 @@ known-failures:
   examples-item-added: "verdict: reported compatible on both operations instead of metadata"
   examples-item-removed: "verdict: reported compatible on both operations instead of metadata"
   examples-removed: "verdict: reported compatible on both operations instead of metadata"
+  extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
   external-docs-added: "not detected: Schema externalDocs is not compared"
   external-docs-removed: "not detected: Schema externalDocs is not compared"
   format-added: "verdict: incompatible on both operations; any format change is treated as a type change regardless of direction"

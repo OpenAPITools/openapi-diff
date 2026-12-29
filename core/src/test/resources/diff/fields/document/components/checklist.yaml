@@ -4,12 +4,11 @@ reference: OAS 3.1.0 section 4.8.7
 
 fields:
   schemas:
-    standard-checks: [added, removed, entry-added, entry-removed]
+    standard-checks: [added, removed, entry-added, entry-removed, entry-changed]
     extra-checks:
       entry-added-unused: a schemas entry that nothing uses is added
       entry-removed-unused: a schemas entry that nothing uses is removed
       entry-changed-unused: an unreferenced schema changes type
-      entry-changed-used: "a schemas entry referenced via $ref changes"
       ref-inlined-no-change: "a $ref to a schema replaced by the same schema inline: no change"
       entry-removed-inlined: "a schema component is removed and the same schema is written inline at its only use: no change"
       entry-added-extracted: "an inline schema is moved into a new component and referenced from the same place: no change"
@@ -73,7 +72,8 @@ fields:
       ref-retargeted: "/pets changes its $ref from AllPets to SomePets, which has no limit parameter"
       ref-retargeted-identical: "/pets changes its $ref to another, identical component: must report no change"
   "^x-":
-    covered-by: locations/extensions
+    case-prefix: extension
+    standard-checks: [added, removed, changed]
 
 not-applicable:
   schemas-added: "the schemas map appears with its first entry and disappears with its last; see schemas-entry-added-unused"
@@ -120,6 +120,9 @@ known-failures:
   examples-entry-added-unused: "not detected: unused components are not compared"
   examples-entry-changed-used: "not detected: media type examples are compared as raw objects without resolving $ref; the $ref string is unchanged"
   examples-entry-removed-unused: "not detected: unused components are not compared"
+  extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
   headers-entry-added-unused: "not detected: unused components are not compared"
   headers-entry-changed-used: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
   headers-entry-removed-unused: "not detected: unused components are not compared"
@@ -145,8 +148,8 @@ known-failures:
   responses-entry-changed-used: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
   responses-entry-removed-unused: "not detected: unused components are not compared"
   schemas-entry-added-unused: "not detected: unused components are not compared"
+  schemas-entry-changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
   schemas-entry-changed-unused: "not detected: unused components are not compared"
-  schemas-entry-changed-used: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
   schemas-entry-removed-unused: "not detected: unused components are not compared"
   security-schemes-entry-added-unused: "not detected: unused components are not compared"
   security-schemes-entry-removed-unused: "not detected: unused components are not compared"

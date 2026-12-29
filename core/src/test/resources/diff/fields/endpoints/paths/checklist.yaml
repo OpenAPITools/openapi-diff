@@ -12,7 +12,13 @@ fields:
       template-parameter-renamed: "/pets/{petId} becomes /pets/{id}, parameter renamed with it: must report no change"
       template-parameter-renamed-and-changed: "/pets/{petId} becomes /pets/{id} and the parameter type changes too"
   "^x-":
-    covered-by: locations/extensions
+    case-prefix: extension
+    standard-checks: [added, removed, changed]
 
 checks:
   paths-reordered: "two paths swap places in the document: must report no change"
+
+known-failures:
+  extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

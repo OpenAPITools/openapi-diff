@@ -10,7 +10,8 @@ fields:
   description:
     standard-checks: [added, removed, changed]
   "^x-":
-    covered-by: locations/extensions
+    case-prefix: extension
+    standard-checks: [added, removed, changed]
 
 not-applicable:
   default-added: required field
@@ -25,3 +26,6 @@ known-failures:
   enum-item-added: "not detected: servers (and their variables) are not compared"
   enum-item-removed: "not detected: servers (and their variables) are not compared"
   enum-removed: "not detected: servers (and their variables) are not compared"
+  extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

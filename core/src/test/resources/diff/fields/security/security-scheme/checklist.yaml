@@ -24,7 +24,8 @@ fields:
   openIdConnectUrl:
     standard-checks: [added, removed, changed]
   "^x-":
-    covered-by: locations/extensions
+    case-prefix: extension
+    standard-checks: [added, removed, changed]
 
 checks:
   type-changed-to-mutual-tls: a used http basic scheme becomes type mutualTLS
@@ -67,6 +68,9 @@ known-failures:
   bearer-format-added: "verdict: reported incompatible (SECURITY_SCHEME_BEARER_FORMAT_CHANGED); bearerFormat is a documentation hint"
   bearer-format-changed: "verdict: reported incompatible (SECURITY_SCHEME_BEARER_FORMAT_CHANGED); bearerFormat is a documentation hint"
   bearer-format-removed: "verdict: reported incompatible (SECURITY_SCHEME_BEARER_FORMAT_CHANGED); bearerFormat is a documentation hint"
+  extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
   http-role-added: "not detected: the role list of a requirement is only compared for oauth2 schemes (SecuritySchemeDiff)"
   mutual-tls-required-removed: "verdict: reported incompatible; a used mutualTLS scheme never matches itself (SecurityRequirementDiff.contains has no MUTUALTLS branch), so the requirement looks replaced instead of relaxed"
   mutual-tls-role-added: "both files compared with themselves report a difference: a used mutualTLS scheme never matches itself (SecurityRequirementDiff.contains has no MUTUALTLS branch), so every document whose operation requires mutualTLS reports GET /pets as changed and incompatible even against itself"

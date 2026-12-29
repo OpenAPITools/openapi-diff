@@ -18,7 +18,7 @@ fields:
   explode:
     standard-checks: [set, unset]
   schema:
-    standard-checks: [added, removed]
+    standard-checks: [added, removed, changed]
     extra-checks:
       replaced-by-content: schema replaced by content application/json with the same schema
   example:
@@ -34,7 +34,8 @@ fields:
     extra-checks:
       inlined: "header given via $ref to components/headers replaced by the identical inline header, no change"
   "^x-":
-    covered-by: locations/extensions
+    case-prefix: extension
+    standard-checks: [added, removed, changed]
 
 checks:
   name-case-changed: response header X-Rate-Limit respelled x-rate-limit (header names are case-insensitive), no change
@@ -55,6 +56,10 @@ known-failures:
   content-type-header-added: "reported on GET /pets: a response header named Content-Type is treated as a new header instead of being ignored"
   deprecated-set: "verdict: reported compatible; deprecated is documentation only (metadata)"
   deprecated-unset: "verdict: reported compatible; deprecated is documentation only (metadata)"
+  extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
   name-case-changed: "reported on GET /pets: response header names are compared case-sensitively (x-rate-limit seen as new, X-Rate-Limit as removed)"
   required-false-explicit: "reported on GET /pets: required absent and required false are compared as different values"
   required-set: "verdict: reported incompatible (RESPONSE_HEADER_REQUIRED_INCREASED); a response header that is now guaranteed is compatible for clients"
+  schema-changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"

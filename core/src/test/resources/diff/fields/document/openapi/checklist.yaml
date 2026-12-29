@@ -36,7 +36,8 @@ fields:
   webhooks:
     covered-by: fields/endpoints/webhooks
   "^x-":
-    covered-by: locations/extensions
+    case-prefix: extension
+    standard-checks: [added, removed, changed]
 
 not-applicable:
   openapi-added: "required field; a document without it is not OpenAPI"
@@ -48,6 +49,9 @@ not-applicable:
 known-failures:
   components-added: "not detected: unused components are not compared"
   components-removed: "not detected: unused components are not compared"
+  extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
   external-docs-added: "not detected: externalDocs is not compared"
   external-docs-removed: "not detected: externalDocs is not compared"
   json-schema-dialect-added: "not detected: jsonSchemaDialect is not compared, so no operation is reported"

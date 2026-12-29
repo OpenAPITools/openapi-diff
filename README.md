@@ -523,9 +523,8 @@ The JUnit tests that used to assert on diff results have been removed.
 - *How two 3.0 documents compare is not tested.* The plan is to convert older versions to 3.1
   before comparing. The suite tests the 3.1 comparison and the conversions, but the conversion
   from 3.0 does not exist yet, and today the tool treats 3.0 and 3.1 documents differently.
-- *`x-` fields* have cases on 14 of the objects that allow them.
-- *Some lists are not checked for completeness:* the cases that repeat one edit at every place it
-  can occur, and the cases that compare the same API written in two specification versions.
+- *One list is not checked for completeness:* the cases that compare the same API written in two
+  specification versions.
 - *Checks beyond the standard ones* exist only where someone thought of them.
 - *A case can be wrong.* The build proves that a case exists, not that its documents or its
   expectation are right, and the cases have not all been reviewed by a person.

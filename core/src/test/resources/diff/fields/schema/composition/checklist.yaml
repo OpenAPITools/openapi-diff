@@ -4,9 +4,9 @@ reference: OAS 3.1.0 section 4.8.24
 
 fields:
   allOf:
-    standard-checks: [added, removed, item-added, item-removed]
+    standard-checks: [added, removed, item-added, item-removed, item-changed]
     extra-checks:
-      item-changed: "an allOf member (via $ref) gains a property"
+      item-type-changed: an allOf member changes type
       reordered: allOf members reordered, must report no change
       single-wrap: a schema wrapped in a one-member allOf, must report no change
       wraps-array: "an array schema wrapped in a single-member allOf (issue 920), no change"
@@ -14,26 +14,25 @@ fields:
       member-one-of-item-added: "an alternative is added to a oneOf inside an allOf member"
       member-discriminator-changed: "the discriminator property of a oneOf inside an allOf member changes"
   oneOf:
-    standard-checks: [added, removed, item-added, item-removed]
+    standard-checks: [added, removed, item-added, item-removed, item-changed]
     extra-checks:
-      item-changed: "a oneOf alternative (via $ref) gains a property"
+      item-type-changed: a oneOf alternative changes type
       reordered: oneOf alternatives reordered, must report no change
       to-any-of: oneOf replaced by anyOf with the same alternatives
   anyOf:
-    standard-checks: [added, removed, item-added, item-removed]
+    standard-checks: [added, removed, item-added, item-removed, item-changed]
     extra-checks:
-      item-changed: "an anyOf alternative (via $ref) gains a property"
+      item-type-changed: an anyOf alternative changes type
       reordered: anyOf alternatives reordered, must report no change
   not:
-    standard-checks: [added, removed]
-    extra-checks:
-      changed: the not schema changes
+    standard-checks: [added, removed, changed]
   discriminator:
     standard-checks: [added, removed]
   "$ref":
     extra-checks:
       target-changed: "a $ref points at a different schema"
       target-content-changed: "the schema behind a $ref changes"
+      chain-target-content-changed: "the schema behind a $ref to another $ref changes type"
       inlined: "a $ref replaced by an identical inline schema, must report no change"
 
 known-failures:
@@ -41,6 +40,7 @@ known-failures:
   all-of-item-added: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
   all-of-item-changed: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
   all-of-item-removed: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+  all-of-item-type-changed: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
   all-of-member-discriminator-changed: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
   all-of-member-items-changed: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
   all-of-member-one-of-item-added: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
@@ -50,6 +50,7 @@ known-failures:
   any-of-item-added: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
   any-of-item-changed: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
   any-of-item-removed: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+  any-of-item-type-changed: "not detected: anyOf members are not compared"
   any-of-removed: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
   discriminator-added: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
   discriminator-removed: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
@@ -60,5 +61,7 @@ known-failures:
   one-of-item-added: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
   one-of-item-changed: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
   one-of-item-removed: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+  one-of-item-type-changed: "not detected: oneOf members without a discriminator are not compared"
   one-of-removed: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
   one-of-to-any-of: "not detected: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+  ref-chain-target-content-changed: "not detected: a $ref to a schema that is itself a $ref is resolved one level only"

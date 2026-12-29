@@ -18,7 +18,7 @@ fields:
     extra-checks:
       case-respelling: application/json written as Application/JSON must report no change
   contentSchema:
-    standard-checks: [added, removed]
+    standard-checks: [added, removed, changed]
 
 known-failures:
   content-encoding-added: "not detected: contentEncoding is not compared"
@@ -28,6 +28,7 @@ known-failures:
   content-media-type-changed: "not detected: contentMediaType is not compared"
   content-media-type-removed: "not detected: contentMediaType is not compared"
   content-schema-added: "not detected: contentSchema is not compared"
+  content-schema-changed: "not detected: contentSchema is not compared"
   content-schema-removed: "not detected: contentSchema is not compared"
   min-length-decreased: "verdict: reported compatible; ChangedMinLength never flags a lower minimum on the response side"
   min-length-removed: "verdict: reported compatible; ChangedMinLength never flags a lower minimum on the response side"

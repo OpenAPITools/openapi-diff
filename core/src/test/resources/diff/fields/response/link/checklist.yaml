@@ -21,7 +21,8 @@ fields:
     extra-checks:
       equivalent-inline: "an inline link replaced by a $ref to an identical components link: must report no change"
   "^x-":
-    covered-by: locations/extensions
+    case-prefix: extension
+    standard-checks: [added, removed, changed]
 
 not-applicable:
   operation-ref-added: "a link needs exactly one of operationRef/operationId, so neither can be added alone; see operation-ref-replaced-by-operation-id"
@@ -33,6 +34,9 @@ known-failures:
   description-added: "not detected: links are not compared (ResponseDiff ignores ApiResponse.links)"
   description-changed: "not detected: links are not compared (ResponseDiff ignores ApiResponse.links)"
   description-removed: "not detected: links are not compared (ResponseDiff ignores ApiResponse.links)"
+  extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
   operation-id-changed: "not detected: links are not compared (ResponseDiff ignores ApiResponse.links)"
   operation-ref-changed: "not detected: links are not compared (ResponseDiff ignores ApiResponse.links)"
   parameters-added: "not detected: links are not compared (ResponseDiff ignores ApiResponse.links)"

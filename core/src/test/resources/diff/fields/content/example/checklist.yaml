@@ -18,12 +18,16 @@ fields:
     extra-checks:
       inlined: "request-side example given via $ref replaced by the identical inline example, no change"
   "^x-":
-    covered-by: locations/extensions
+    case-prefix: extension
+    standard-checks: [added, removed, changed]
 
 known-failures:
   description-added: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
   description-changed: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
   description-removed: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
+  extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
   external-value-added: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
   external-value-changed: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"
   external-value-removed: "not detected: examples are compared as written, so two identical $ref entries look equal and the component example they point to is never compared"

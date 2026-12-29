@@ -72,9 +72,6 @@ case is a convention.
 core/src/test/resources/diff/
   fields/                       What does an edit to this field of this object mean?
     <group>/<area>/             both documents are OpenAPI 3.1
-  locations/                    Is the same edit seen at every place the thing can occur?
-    schema/                     one type change at places a schema can live
-    extensions/                 an x- field at objects that allow one
   conversions/                  Is this the same API, written in two versions?
     2.0-to-3.0/                 Swagger 2.0 against OpenAPI 3.0.3
     3.0-to-3.1/                 OpenAPI 3.0.3 against OpenAPI 3.1.0
@@ -100,7 +97,7 @@ Things to know about this layout:
 - `header` is under `response` because request headers are parameters. `encoding` is under
   `request` because the specification applies it to request bodies. `media-type` and `example`
   are under `content` because both sides use them.
-- Field and location cases are written in OpenAPI 3.1; the name of a conversion folder says which
+- Field cases are written in OpenAPI 3.1; the name of a conversion folder says which
   two versions it compares. The build checks the first line of every
   `old.yaml` and `new.yaml` against the folder it is in.
 - Nothing else may be in these folders.
@@ -200,14 +197,21 @@ operation, and `incompatible` overall.
 5. Block-style YAML, two-space indent, no anchors, no comments. Flow style only for empty values
    (`{}`, `[]`).
 
-## The three kinds of case
+## The two kinds of case
 
 **Field cases** (`fields/`) are the bulk. Both documents are OpenAPI 3.1 and differ by
 one edit to one field. Everything above describes them.
 
-**Location cases** (`locations/`) repeat one fixed edit at every place something can occur, to
-show the tool reaches each place. They are written like field cases; only their checklist is a
-plain list.
+A schema can appear in many places: in a body, a parameter, a header, the `items` of an array. Two
+kinds of field case cover this together:
+
+- `fields/schema/` tests what each change means, mostly in a body: `max-length-decreased`,
+  `enum-item-removed`;
+- every field that holds a schema has a `changed` case, which shows that the tool looks inside
+  that field: `schema-changed` of a parameter, `items-changed` of an array. One simple edit is
+  enough, usually another `type`.
+
+Not every change is repeated in every place.
 
 **Conversion cases** (`conversions/`) are different: `old.yaml` and `new.yaml` are the *same API*
 in two versions of the specification, and `expected.yaml` is always `changed: false`. There is
@@ -246,8 +250,11 @@ fields:                               # every field of the object, named as in t
       false-explicit: "required: false written explicitly, no change"
   style:
     standard-checks: [added, removed, changed]
+  schema:
+    standard-checks: [added, removed, changed]
   "^x-":                              # a patterned field, written as the schema writes it
-    covered-by: locations/extensions  # tested in another area, so no checks here
+    case-prefix: extension            # the cases are extension-added, extension-removed, ...
+    standard-checks: [added, removed, changed]
 
 checks:                               # cases that are not about one field
   name-case-changed: header X-Rate respelled x-rate, no change
@@ -264,8 +271,9 @@ known-failures:                       # cases the tool gets wrong today, and wha
 `ref-inlined`. A patterned field cannot start a folder name, so it adds a `case-prefix`.
 `not-applicable` and `known-failures` use these full folder names.
 
-Location and conversion areas have no fields. Their checklist is only `title`, `checks` and
-`known-failures`.
+A field that is tested in another area has only `covered-by: fields/<group>/<area>` and no checks.
+
+Conversion areas have no fields. Their checklist is only `title`, `checks` and `known-failures`.
 
 ### Standard checks
 
@@ -280,6 +288,10 @@ other.
 | a list | `[added, removed, item-added, item-removed]` | the whole list appears or disappears; one item more or fewer |
 | a map of named entries | `[added, removed, entry-added, entry-removed]` | the whole map appears or disappears; one entry more or fewer |
 | a nested object | `[added, removed]` | what is inside it belongs to that object's own area |
+| a schema (`schema`, `items`, `not`, ...) | `[added, removed, changed]` | `changed`: something inside the schema changes |
+| a list of schemas (`allOf`, ...) | the list checks and `item-changed` | something inside one schema of the list changes |
+| a map of schemas (`properties`, ...) | the map checks and `entry-changed` | something inside one schema of the map changes |
+| an `x-` field | `[added, removed, changed]` | |
 
 When a standard check cannot be done, list it under `not-applicable` with the reason. The usual
 reason is that the field is REQUIRED, so a document without it is invalid.
@@ -300,7 +312,8 @@ does not have (`$ref` is always allowed). An object split over several areas, li
 Object, is checked across all of them.
 
 **3. Does every field have all its standard checks?**
-The schema says what each field is: a boolean, a list, a map, a nested object or a plain value.
+The schema says what each field is: a boolean, a list, a map, a schema, a nested object or a plain
+value.
 The build fails when a field uses a list that does not fit, and when a check from the list has
 neither a case folder nor a reason under `not-applicable`.
 
@@ -314,12 +327,13 @@ A few more checks keep the files in step:
 ### What this does not guarantee
 
 - **`covered-by` is only checked for an area that exists.** Nothing proves that the area really
-  tests the field. Today `x-` fields have cases on 14 objects; the others that allow them have none.
+  tests the field.
+- **Objects other than schemas have no `changed` check.** A server, for example, can be on the
+  root, a path or an operation; cases for each place are extra checks.
 - **A person decides whether a number is a limit.** The schema cannot tell that `maximum` needs
   `increased` and `decreased` where `multipleOf` needs `changed`.
 - **Extra checks exist only if someone thought of them.**
-- **Location and conversion checklists are plain lists.** Nothing proves that every place or
-  every spelling is in them.
+- **Conversion checklists are plain lists.** Nothing proves that every spelling is in them.
 - **A case can be wrong.** The build proves that a case exists, not that its documents or its
   expectation are right.
 
@@ -370,7 +384,7 @@ List it under `not-applicable` with the reason. Do not shorten the standard list
 
 1. Replace the files in `core/src/test/resources/oas-schemas/` with the schema of the new version
    and adjust `OasSchema` if the schema is organised differently.
-2. Rewrite the field and location cases to the new version, and change `DiffSuite.VERSION`. The
+2. Rewrite the field cases to the new version, and change `DiffSuite.VERSION`. The
    build then lists every new object and field that has no case.
 3. Add a `conversions/<old>-to-<new>/` folder with a case for everything that is spelled
    differently.

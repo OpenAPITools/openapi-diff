@@ -17,13 +17,17 @@ fields:
     extra-checks:
       equivalent-inline: "an inline response replaced by a $ref to an identical components response: must report no change"
   "^x-":
-    covered-by: locations/extensions
+    case-prefix: extension
+    standard-checks: [added, removed, changed]
 
 not-applicable:
   description-added: "description is REQUIRED, so it cannot be added or removed"
   description-removed: "description is REQUIRED, so it cannot be added or removed"
 
 known-failures:
+  extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
   links-added: "not detected: ResponseDiff ignores ApiResponse.links"
   links-entry-added: "not detected: ResponseDiff ignores ApiResponse.links"
   links-entry-removed: "not detected: ResponseDiff ignores ApiResponse.links"

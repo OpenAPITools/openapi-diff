@@ -18,7 +18,8 @@ fields:
   summary:
     standard-checks: [added, removed, changed]
   "^x-":
-    covered-by: locations/extensions
+    case-prefix: extension
+    standard-checks: [added, removed, changed]
 
 not-applicable:
   version-added: required field
@@ -32,6 +33,9 @@ known-failures:
   description-added: "not detected: the Info Object is not compared"
   description-changed: "not detected: the Info Object is not compared"
   description-removed: "not detected: the Info Object is not compared"
+  extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
   license-added: "the parser rejects new.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"
   license-removed: "the parser rejects old.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"
   summary-added: "not detected: the Info Object is not compared"

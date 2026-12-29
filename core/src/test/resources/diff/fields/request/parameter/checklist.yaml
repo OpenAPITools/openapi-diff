@@ -32,8 +32,13 @@ fields:
   allowReserved:
     standard-checks: [set, unset]
   schema:
-    standard-checks: [added, removed]
+    standard-checks: [added, removed, changed]
     extra-checks:
+      changed-in-path: the schema of a path parameter changes type
+      changed-in-header: the schema of a header parameter changes type
+      changed-in-cookie: the schema of a cookie parameter changes type
+      items-changed: the items of an array parameter change type
+      ref-target-content-changed: "the component schema a parameter references via $ref changes type"
       replaced-by-content: schema replaced by content application/json with the same schema
   example:
     standard-checks: [added, removed, changed]
@@ -43,12 +48,15 @@ fields:
     standard-checks: [added, removed, entry-added, entry-removed]
     extra-checks:
       replaced-by-schema: content application/json replaced by schema with the same schema
+      schema-changed: the schema inside content changes type
       media-type-changed: the single content entry application/json replaced by application/xml
   "$ref":
     extra-checks:
+      target-schema-changed: "the schema of a parameter referenced via $ref changes type"
       inlined: "parameter given via $ref to components/parameters replaced by the identical inline parameter, no change"
   "^x-":
-    covered-by: locations/extensions
+    case-prefix: extension
+    standard-checks: [added, removed, changed]
 
 checks:
   header-accept-added: header parameter named Accept added (the spec says it SHALL be ignored), no change
@@ -70,8 +78,19 @@ not-applicable:
 known-failures:
   allow-reserved-set: "not detected: allowReserved is not compared"
   allow-reserved-unset: "not detected: allowReserved is not compared"
+  content-schema-changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
   deprecated-false-explicit: "reported on GET /pets: deprecated absent and deprecated false are compared as different values"
   deprecated-set: "verdict: reported compatible; deprecated is documentation only (metadata)"
   deprecated-unset: "verdict: reported compatible; deprecated is documentation only (metadata)"
+  extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
   header-accept-added: "reported on GET /pets: a header parameter named Accept is treated as a new parameter instead of being ignored"
   moved-to-path-item: "reported as a changed parameter: in 3.1 documents path-level parameters are not applied to the operations"
+  ref-target-schema-changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+  schema-changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+  schema-changed-in-cookie: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+  schema-changed-in-header: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+  schema-changed-in-path: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+  schema-items-changed: "not detected: items is not compared in 3.1 documents (only an ArraySchema is, and the 3.1 parser does not create one)"
+  schema-ref-target-content-changed: "not detected: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"

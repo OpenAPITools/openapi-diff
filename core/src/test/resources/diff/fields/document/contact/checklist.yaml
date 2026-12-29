@@ -10,12 +10,16 @@ fields:
   email:
     standard-checks: [added, removed, changed]
   "^x-":
-    covered-by: locations/extensions
+    case-prefix: extension
+    standard-checks: [added, removed, changed]
 
 known-failures:
   email-added: "not detected: the Info Object (and its contact) is not compared"
   email-changed: "not detected: the Info Object (and its contact) is not compared"
   email-removed: "not detected: the Info Object (and its contact) is not compared"
+  extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-changed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
+  extension-removed: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"
   name-added: "not detected: the Info Object (and its contact) is not compared"
   name-changed: "not detected: the Info Object (and its contact) is not compared"
   name-removed: "not detected: the Info Object (and its contact) is not compared"
