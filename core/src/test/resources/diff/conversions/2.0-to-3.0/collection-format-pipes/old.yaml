@@ -1,0 +1,18 @@
+swagger: "2.0"
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      parameters:
+        - name: tags
+          in: query
+          type: array
+          collectionFormat: pipes
+          items:
+            type: string
+      responses:
+        "200":
+          description: OK

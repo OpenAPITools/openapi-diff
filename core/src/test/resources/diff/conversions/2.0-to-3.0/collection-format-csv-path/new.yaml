@@ -1,0 +1,21 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets/{ids}:
+    get:
+      operationId: listPets
+      parameters:
+        - name: ids
+          in: path
+          required: true
+          style: simple
+          explode: false
+          schema:
+            type: array
+            items:
+              type: integer
+      responses:
+        "200":
+          description: OK

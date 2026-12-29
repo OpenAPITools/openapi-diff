@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: incompatible
+result: incompatible
+note: "http basic replaced by mutualTLS; clients sending basic credentials without a client certificate are refused"

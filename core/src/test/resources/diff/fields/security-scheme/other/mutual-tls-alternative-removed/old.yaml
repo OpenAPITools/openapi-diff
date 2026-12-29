@@ -1,0 +1,22 @@
+openapi: 3.1.0
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      security:
+        - key: []
+        - mtls: []
+      responses:
+        "200":
+          description: OK
+components:
+  securitySchemes:
+    key:
+      type: apiKey
+      name: X-API-Key
+      in: header
+    mtls:
+      type: mutualTLS

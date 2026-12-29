@@ -1,0 +1,50 @@
+title: Server Object
+reference: OAS 3.1.0 section 4.8.5
+
+cases:
+  description:
+    - added
+    - removed
+    - changed
+  url:
+    - added
+    - removed
+    - changed
+    - changed-in-operation: url of an operation level server changed
+    - changed-in-path-item: url of a path item level server changed
+    - changed-operation-overrides: root server url changed; one operation overrides servers
+    - single-value-variable-inlined-no-change: "a single-value templated url replaced by the same literal url: no change"
+  variables:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+  extension:
+    - added
+    - removed
+    - changed
+
+not-applicable:
+  url:
+    - added: required field
+    - removed: required field
+
+skipped:
+  description:
+    - added: "not covered yet: root servers are not compared"
+    - removed: "not covered yet: root servers are not compared"
+    - changed: "not covered yet: root servers are not compared"
+  url:
+    - changed: "not covered yet: root servers are not compared"
+    - changed-in-operation: "not covered yet: path item and operation servers are not compared"
+    - changed-in-path-item: "not covered yet: path item and operation servers are not compared"
+    - changed-operation-overrides: "not covered yet: root servers are not compared"
+  variables:
+    - added: "not covered yet: root servers are not compared"
+    - removed: "not covered yet: root servers are not compared"
+    - entry-added: "not covered yet: root servers are not compared"
+    - entry-removed: "not covered yet: root servers are not compared"
+  extension:
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"

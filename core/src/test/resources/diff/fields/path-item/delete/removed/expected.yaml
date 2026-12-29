@@ -1,0 +1,3 @@
+changed: true
+removed: [DELETE /pets]
+result: incompatible

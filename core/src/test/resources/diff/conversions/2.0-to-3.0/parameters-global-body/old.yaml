@@ -1,0 +1,25 @@
+swagger: "2.0"
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    post:
+      operationId: createPet
+      consumes:
+        - application/json
+      parameters:
+        - $ref: "#/parameters/PetBody"
+      responses:
+        "204":
+          description: created
+parameters:
+  PetBody:
+    name: pet
+    in: body
+    required: true
+    schema:
+      type: object
+      properties:
+        name:
+          type: string

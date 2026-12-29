@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: compatible
+result: compatible
+note: undocumented statuses could already occur; their shape is now documented

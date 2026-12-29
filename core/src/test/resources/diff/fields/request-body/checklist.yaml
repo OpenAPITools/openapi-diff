@@ -1,0 +1,33 @@
+title: Request Body Object
+reference: OAS 3.1.0 section 4.8.13
+
+cases:
+  content:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+  description:
+    - added
+    - removed
+    - changed
+  required:
+    - set
+    - unset
+  extension:
+    - added
+    - removed
+    - changed
+
+not-applicable:
+  content:
+    - added: content is REQUIRED; its entries are covered by content/entry-added
+    - removed: content is REQUIRED; its entries are covered by content/entry-removed
+
+skipped:
+  required:
+    - unset: "bug: reported incompatible; making a request body optional is compatible (ChangedRequestBody ignores the direction of the change)"
+  extension:
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"

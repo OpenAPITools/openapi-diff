@@ -15,7 +15,8 @@ public class AsciidocRenderTest {
     ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
     OutputStreamWriter outputStreamWriter = new OutputStreamWriter(outputStream);
     ChangedOpenApi diff =
-        OpenApiCompare.fromLocations("missing_property_1.yaml", "missing_property_2.yaml");
+        OpenApiCompare.fromLocations(
+            "render/missing_property_1.yaml", "render/missing_property_2.yaml");
     render.render(diff, outputStreamWriter);
     assertThat(outputStream.toString()).isNotBlank();
   }
@@ -25,7 +26,8 @@ public class AsciidocRenderTest {
     AsciidocRender render = new AsciidocRender();
     ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
     OutputStreamWriter outputStreamWriter = new OutputStreamWriter(outputStream);
-    ChangedOpenApi diff = OpenApiCompare.fromLocations("recursive_old.yaml", "recursive_new.yaml");
+    ChangedOpenApi diff =
+        OpenApiCompare.fromLocations("render/recursive_old.yaml", "render/recursive_new.yaml");
     render.render(diff, outputStreamWriter);
     assertThat(outputStream.toString()).isNotBlank();
   }
@@ -36,7 +38,8 @@ public class AsciidocRenderTest {
     ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
     OutputStreamWriter outputStreamWriter = new OutputStreamWriter(outputStream);
     ChangedOpenApi diff =
-        OpenApiCompare.fromLocations("range_statuscode_1.yaml", "range_statuscode_2.yaml");
+        OpenApiCompare.fromLocations(
+            "render/range_statuscode_1.yaml", "render/range_statuscode_2.yaml");
     render.render(diff, outputStreamWriter);
     assertThat(outputStream.toString()).isNotBlank();
   }
@@ -47,7 +50,8 @@ public class AsciidocRenderTest {
     ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
     OutputStreamWriter outputStreamWriter = new OutputStreamWriter(outputStream);
     ChangedOpenApi diff =
-        OpenApiCompare.fromLocations("missing_property_1.yaml", "missing_property_2.yaml");
+        OpenApiCompare.fromLocations(
+            "render/missing_property_1.yaml", "render/missing_property_2.yaml");
     render.render(diff, outputStreamWriter);
     assertThat(outputStream.toString())
         .isEqualToNormalizingNewlines(
@@ -75,7 +79,8 @@ public class AsciidocRenderTest {
     ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
     OutputStreamWriter outputStreamWriter = new OutputStreamWriter(outputStream);
     ChangedOpenApi diff =
-        OpenApiCompare.fromLocations("range_statuscode_1.yaml", "range_statuscode_2.yaml");
+        OpenApiCompare.fromLocations(
+            "render/range_statuscode_1.yaml", "render/range_statuscode_2.yaml");
     render.render(diff, outputStreamWriter);
     assertThat(outputStream.toString())
         .isEqualToNormalizingNewlines(
@@ -101,7 +106,7 @@ public class AsciidocRenderTest {
     OutputStreamWriter outputStreamWriter = new OutputStreamWriter(outputStream);
     ChangedOpenApi diff =
         OpenApiCompare.fromLocations(
-            "issue-865-null-schema-1.yaml", "issue-865-null-schema-2.yaml");
+            "render/issue-865-null-schema-1.yaml", "render/issue-865-null-schema-2.yaml");
     render.render(diff, outputStreamWriter);
     assertThat(outputStream.toString()).isNotBlank();
   }

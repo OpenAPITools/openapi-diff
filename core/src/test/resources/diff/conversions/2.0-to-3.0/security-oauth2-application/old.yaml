@@ -1,0 +1,21 @@
+swagger: "2.0"
+info:
+  title: pets
+  version: "1"
+security:
+  - auth:
+      - read
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      responses:
+        "200":
+          description: OK
+securityDefinitions:
+  auth:
+    type: oauth2
+    flow: application
+    tokenUrl: https://example.com/token
+    scopes:
+      read: read pets

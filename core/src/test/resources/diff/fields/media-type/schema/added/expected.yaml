@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: compatible
+  POST /pets: incompatible
+result: incompatible
+note: the same edit is made to the media type of the POST request body and of the GET 200 response

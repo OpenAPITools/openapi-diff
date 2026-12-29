@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: incompatible
+  POST /pets: incompatible
+result: incompatible
+note: "owner now resolves to Company (requires vatId) instead of Person (requires name)"

@@ -1,0 +1,17 @@
+swagger: "2.0"
+info:
+  title: pets
+  version: "1"
+host: api.example.com
+basePath: /v1
+schemes:
+  - https
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      schemes:
+        - http
+      responses:
+        "200":
+          description: OK

@@ -1,0 +1,60 @@
+title: Encoding Object
+reference: OAS 3.1.0 section 4.8.15
+
+cases:
+  allowReserved:
+    - set
+    - unset
+  contentType:
+    - added
+    - removed
+    - changed
+    - default-explicit: contentType application/octet-stream written explicitly for a binary part (the default), no change
+    - item-added: contentType image/png widened to the list image/png, image/jpeg
+  explode:
+    - set
+    - unset
+    - false-on-form: "explode: false added for style form (default for form is true)"
+    - true-explicit-on-form: "explode: true written explicitly for style form (the default), no change"
+  headers:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - content-type-entry-added: a Content-Type entry added to headers (the spec says it SHALL be ignored), no change
+  style:
+    - added
+    - removed
+    - changed
+    - form-explicit: "style: form written explicitly (the default), no change"
+  extension:
+    - added
+    - removed
+    - changed
+
+skipped:
+  allowReserved:
+    - set: "not covered yet: the encoding map of a media type is not compared"
+    - unset: "not covered yet: the encoding map of a media type is not compared"
+  contentType:
+    - added: "not covered yet: the encoding map of a media type is not compared"
+    - removed: "not covered yet: the encoding map of a media type is not compared"
+    - changed: "not covered yet: the encoding map of a media type is not compared"
+    - item-added: "not covered yet: the encoding map of a media type is not compared"
+  explode:
+    - set: "not covered yet: the encoding map of a media type is not compared"
+    - unset: "not covered yet: the encoding map of a media type is not compared"
+    - false-on-form: "not covered yet: the encoding map of a media type is not compared"
+  headers:
+    - added: "not covered yet: the encoding map of a media type is not compared"
+    - removed: "not covered yet: the encoding map of a media type is not compared"
+    - entry-added: "not covered yet: the encoding map of a media type is not compared"
+    - entry-removed: "not covered yet: the encoding map of a media type is not compared"
+  style:
+    - added: "not covered yet: the encoding map of a media type is not compared"
+    - removed: "not covered yet: the encoding map of a media type is not compared"
+    - changed: "not covered yet: the encoding map of a media type is not compared"
+  extension:
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"

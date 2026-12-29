@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: incompatible
+result: incompatible
+note: "the entry is referenced via $ref; the change shows on the referencing operations. the apiKey header is renamed: requests with X-API-Key are no longer authenticated"

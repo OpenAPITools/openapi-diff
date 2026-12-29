@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: metadata
+  POST /pets: metadata
+result: metadata
+note: "the entry is referenced via $ref; the change shows on the referencing operations"

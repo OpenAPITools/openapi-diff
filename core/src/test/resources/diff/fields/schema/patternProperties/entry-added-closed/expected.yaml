@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: incompatible
+  POST /pets: compatible
+result: incompatible
+note: "additionalProperties does not apply to properties matched by patternProperties, so x- strings are now allowed"

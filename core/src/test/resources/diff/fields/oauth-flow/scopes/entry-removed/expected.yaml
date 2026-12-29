@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: incompatible
+result: incompatible
+note: "the scheme used by the operation loses a scope the operation does not require. the authorization server no longer offers the write scope; clients requesting it may be refused. No rule covers it"

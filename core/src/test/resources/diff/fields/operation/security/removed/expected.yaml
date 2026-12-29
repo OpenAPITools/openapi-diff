@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: compatible
+result: compatible
+note: there is no root security, so the operation no longer demands an API key

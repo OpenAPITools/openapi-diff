@@ -1,0 +1,18 @@
+swagger: "2.0"
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets/photo:
+    post:
+      operationId: uploadPhoto
+      consumes:
+        - multipart/form-data
+      parameters:
+        - name: photo
+          in: formData
+          required: true
+          type: file
+      responses:
+        "204":
+          description: uploaded

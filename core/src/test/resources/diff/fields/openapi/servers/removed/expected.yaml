@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: incompatible
+result: incompatible
+note: "without servers the API is served at /, relative to the document, instead of https://a.example.com. root servers are the servers of every operation that does not override them; no rule covers servers"

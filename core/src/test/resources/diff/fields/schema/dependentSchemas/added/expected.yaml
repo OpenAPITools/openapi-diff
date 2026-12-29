@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: compatible
+  POST /pets: incompatible
+result: incompatible
+note: "a pet with bark now needs owner"

@@ -1,0 +1,15 @@
+swagger: "2.0"
+info:
+  title: pets
+  version: "1"
+produces:
+  - application/json
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string

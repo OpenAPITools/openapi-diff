@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: incompatible
+result: incompatible
+note: "the url loses its only variable {env} (default api); the url and the variable are one edit. root servers are the servers of every operation that does not override them. urls with an env other than api are no longer served; no rule covers servers"

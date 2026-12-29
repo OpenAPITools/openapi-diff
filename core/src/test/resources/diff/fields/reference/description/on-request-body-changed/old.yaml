@@ -1,0 +1,21 @@
+openapi: 3.1.0
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    post:
+      operationId: createPet
+      requestBody:
+        $ref: "#/components/requestBodies/NewPet"
+        description: a pet
+      responses:
+        "204":
+          description: created
+components:
+  requestBodies:
+    NewPet:
+      content:
+        application/json:
+          schema:
+            type: object

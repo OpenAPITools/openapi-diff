@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: incompatible
+result: incompatible
+note: "the variable goes from any value to api or test. root servers are the servers of every operation that does not override them. only api and test remain allowed; no rule covers servers"

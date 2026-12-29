@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: compatible
+  POST /pets: compatible
+result: compatible
+note: "Tagged, one of the allOf members, gains a property"

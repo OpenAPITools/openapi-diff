@@ -15,7 +15,8 @@ public class ConsoleRenderTest {
     ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
     OutputStreamWriter outputStreamWriter = new OutputStreamWriter(outputStream);
     ChangedOpenApi diff =
-        OpenApiCompare.fromLocations("missing_property_1.yaml", "missing_property_2.yaml");
+        OpenApiCompare.fromLocations(
+            "render/missing_property_1.yaml", "render/missing_property_2.yaml");
     render.render(diff, outputStreamWriter);
     assertThat(outputStream.toString()).isNotBlank();
   }
@@ -26,7 +27,8 @@ public class ConsoleRenderTest {
     ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
     OutputStreamWriter outputStreamWriter = new OutputStreamWriter(outputStream);
     ChangedOpenApi diff =
-        OpenApiCompare.fromLocations("range_statuscode_1.yaml", "range_statuscode_2.yaml");
+        OpenApiCompare.fromLocations(
+            "render/range_statuscode_1.yaml", "render/range_statuscode_2.yaml");
     render.render(diff, outputStreamWriter);
     assertThat(outputStream.toString()).isNotBlank();
   }
@@ -37,7 +39,8 @@ public class ConsoleRenderTest {
     ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
     OutputStreamWriter outputStreamWriter = new OutputStreamWriter(outputStream);
     ChangedOpenApi diff =
-        OpenApiCompare.fromLocations("delete_endpoint_1.yaml", "delete_endpoint_2.yaml");
+        OpenApiCompare.fromLocations(
+            "render/delete_endpoint_1.yaml", "render/delete_endpoint_2.yaml");
     render.render(diff, outputStreamWriter);
     assertThat(outputStream.toString()).contains("What's Deleted");
   }
@@ -48,7 +51,7 @@ public class ConsoleRenderTest {
     ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
     OutputStreamWriter outputStreamWriter = new OutputStreamWriter(outputStream);
     ChangedOpenApi diff =
-        OpenApiCompare.fromLocations("add_endpoint_1.yaml", "add_endpoint_2.yaml");
+        OpenApiCompare.fromLocations("render/add_endpoint_1.yaml", "render/add_endpoint_2.yaml");
     render.render(diff, outputStreamWriter);
     assertThat(outputStream.toString()).contains("What's New");
   }
@@ -59,7 +62,8 @@ public class ConsoleRenderTest {
     ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
     OutputStreamWriter outputStreamWriter = new OutputStreamWriter(outputStream);
     ChangedOpenApi diff =
-        OpenApiCompare.fromLocations("deprecate_endpoint_1.yaml", "deprecate_endpoint_2.yaml");
+        OpenApiCompare.fromLocations(
+            "render/deprecate_endpoint_1.yaml", "render/deprecate_endpoint_2.yaml");
     render.render(diff, outputStreamWriter);
     assertThat(outputStream.toString()).contains("What's Deprecated");
   }
@@ -70,7 +74,8 @@ public class ConsoleRenderTest {
     ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
     OutputStreamWriter outputStreamWriter = new OutputStreamWriter(outputStream);
     ChangedOpenApi diff =
-        OpenApiCompare.fromLocations("change_endpoint_1.yaml", "change_endpoint_2.yaml");
+        OpenApiCompare.fromLocations(
+            "render/change_endpoint_1.yaml", "render/change_endpoint_2.yaml");
     render.render(diff, outputStreamWriter);
     assertThat(outputStream.toString())
         .contains("What's Changed")
@@ -84,7 +89,7 @@ public class ConsoleRenderTest {
     OutputStreamWriter outputStreamWriter = new OutputStreamWriter(outputStream);
     ChangedOpenApi diff =
         OpenApiCompare.fromLocations(
-            "issue-865-null-schema-1.yaml", "issue-865-null-schema-2.yaml");
+            "render/issue-865-null-schema-1.yaml", "render/issue-865-null-schema-2.yaml");
     render.render(diff, outputStreamWriter);
     assertThat(outputStream.toString()).isNotBlank();
   }

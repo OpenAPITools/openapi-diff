@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: incompatible
+  POST /pets: compatible
+result: incompatible
+note: "a pet with lives no longer guarantees kind"

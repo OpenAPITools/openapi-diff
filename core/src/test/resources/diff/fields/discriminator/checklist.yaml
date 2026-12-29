@@ -1,0 +1,39 @@
+title: Discriminator Object
+reference: OAS 3.1.0 section 4.8.25
+
+cases:
+  mapping:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - entry-changed: a mapping value points at a different schema
+    - implicit-explicit: explicit mapping equal to the implicit one, must report no change
+    - value-name-form: mapping value written as schema name instead of reference, must report no change
+  propertyName:
+    - added
+    - removed
+    - changed
+  extension:
+    - added
+    - removed
+    - changed
+
+not-applicable:
+  propertyName:
+    - added: propertyName is REQUIRED; a discriminator without it is invalid, so adding it is schema/discriminator/added
+    - removed: propertyName is REQUIRED; removing it is schema/discriminator/removed
+
+skipped:
+  mapping:
+    - added: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - removed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - entry-added: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - entry-removed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - entry-changed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+  propertyName:
+    - changed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+  extension:
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"

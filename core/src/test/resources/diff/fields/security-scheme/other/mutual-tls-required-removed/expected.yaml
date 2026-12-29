@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: compatible
+result: compatible
+note: "a client certificate is no longer required in addition to the API key"

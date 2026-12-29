@@ -1,0 +1,2 @@
+changed: false
+note: "paths: {} and no paths both mean no operations (document with only webhooks)"

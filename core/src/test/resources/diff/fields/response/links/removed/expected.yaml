@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: compatible
+result: compatible
+note: a link is only a hint about what to call next; the API still accepts the same requests

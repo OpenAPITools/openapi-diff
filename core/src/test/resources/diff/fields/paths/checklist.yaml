@@ -1,0 +1,23 @@
+title: Paths Object
+reference: OAS 3.1.0 section 4.8.8
+
+cases:
+  path:
+    - added
+    - removed
+    - renamed: a literal path segment renamed (/pets to /animals)
+    - template-parameter-renamed: "/pets/{petId} becomes /pets/{id}, parameter renamed with it: must report no change"
+    - template-parameter-renamed-and-changed: /pets/{petId} becomes /pets/{id} and the parameter type changes too
+    - trailing-slash-added: /pets becomes /pets/ (a different path template)
+  extension:
+    - added
+    - removed
+    - changed
+  other:
+    - paths-reordered: "two paths swap places in the document: must report no change"
+
+skipped:
+  extension:
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"

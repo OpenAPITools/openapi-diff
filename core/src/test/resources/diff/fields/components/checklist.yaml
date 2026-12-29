@@ -1,0 +1,196 @@
+title: Components Object
+reference: OAS 3.1.0 section 4.8.7
+
+cases:
+  callbacks:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - entry-added-unused: a callbacks entry that nothing uses is added
+    - entry-changed-used: a callbacks entry referenced via $ref changes
+    - entry-removed-unused: a callbacks entry that nothing uses is removed
+  examples:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - entry-added-unused: a examples entry that nothing uses is added
+    - entry-changed-used: a examples entry referenced via $ref changes
+    - entry-removed-unused: a examples entry that nothing uses is removed
+  headers:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - entry-added-unused: a headers entry that nothing uses is added
+    - entry-changed-used: a headers entry referenced via $ref changes
+    - entry-removed-unused: a headers entry that nothing uses is removed
+  links:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - entry-added-unused: a links entry that nothing uses is added
+    - entry-changed-used: a links entry referenced via $ref changes
+    - entry-removed-unused: a links entry that nothing uses is removed
+  parameters:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - entry-added-unused: a parameters entry that nothing uses is added
+    - entry-changed-used: a parameters entry referenced via $ref changes
+    - entry-removed-unused: a parameters entry that nothing uses is removed
+  pathItems:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - entry-changed-unused: an unreferenced path item component loses a parameter
+    - entry-changed-used: a path item component referenced from /pets loses its limit parameter
+    - entry-renamed: "a path item component renamed with its $ref updated: must report no change"
+    - ref-retargeted: /pets changes its $ref from AllPets to SomePets, which has no limit parameter
+    - ref-retargeted-identical: "/pets changes its $ref to another, identical component: must report no change"
+    - shared-entry-changed: a path item component referenced from /pets and /animals loses its limit parameter
+    - used-operation-added: a post operation added to a path item component referenced from /pets
+    - used-operation-removed: a post operation removed from a path item component referenced from /pets
+  requestBodies:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - entry-added-unused: a requestBodies entry that nothing uses is added
+    - entry-changed-used: a requestBodies entry referenced via $ref changes
+    - entry-removed-unused: a requestBodies entry that nothing uses is removed
+  responses:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - entry-added-unused: a responses entry that nothing uses is added
+    - entry-changed-used: a responses entry referenced via $ref changes
+    - entry-removed-unused: a responses entry that nothing uses is removed
+  schemas:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - entry-changed
+    - entry-added-extracted: "an inline schema is moved into a new component and referenced from the same place: no change"
+    - entry-added-unused: a schemas entry that nothing uses is added
+    - entry-changed-unused: an unreferenced schema changes type
+    - entry-removed-inlined: "a schema component is removed and the same schema is written inline at its only use: no change"
+    - entry-removed-unused: a schemas entry that nothing uses is removed
+    - ref-inlined-no-change: "a $ref to a schema replaced by the same schema inline: no change"
+  securitySchemes:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - entry-added-unused: a securitySchemes entry that nothing uses is added
+    - entry-changed-used: a securitySchemes entry referenced via $ref changes
+    - entry-removed-unused: a securitySchemes entry that nothing uses is removed
+  extension:
+    - added
+    - removed
+    - changed
+
+not-applicable:
+  callbacks:
+    - added: the callbacks map appears with its first entry and disappears with its last; see callbacks/entry-added-unused
+    - removed: the callbacks map appears with its first entry and disappears with its last; see callbacks/entry-removed-unused
+    - entry-added: an entry is added or removed either unused or together with its use; see callbacks/entry-added-unused
+    - entry-removed: an entry is added or removed either unused or together with its use; see callbacks/entry-removed-unused
+  examples:
+    - added: the examples map appears with its first entry and disappears with its last; see examples/entry-added-unused
+    - removed: the examples map appears with its first entry and disappears with its last; see examples/entry-removed-unused
+    - entry-added: an entry is added or removed either unused or together with its use; see examples/entry-added-unused
+    - entry-removed: an entry is added or removed either unused or together with its use; see examples/entry-removed-unused
+  headers:
+    - added: the headers map appears with its first entry and disappears with its last; see headers/entry-added-unused
+    - removed: the headers map appears with its first entry and disappears with its last; see headers/entry-removed-unused
+    - entry-added: an entry is added or removed either unused or together with its use; see headers/entry-added-unused
+    - entry-removed: an entry is added or removed either unused or together with its use; see headers/entry-removed-unused
+  links:
+    - added: the links map appears with its first entry and disappears with its last; see links/entry-added-unused
+    - removed: the links map appears with its first entry and disappears with its last; see links/entry-removed-unused
+    - entry-added: an entry is added or removed either unused or together with its use; see links/entry-added-unused
+    - entry-removed: an entry is added or removed either unused or together with its use; see links/entry-removed-unused
+  parameters:
+    - added: the parameters map appears with its first entry and disappears with its last; see parameters/entry-added-unused
+    - removed: the parameters map appears with its first entry and disappears with its last; see parameters/entry-removed-unused
+    - entry-added: an entry is added or removed either unused or together with its use; see parameters/entry-added-unused
+    - entry-removed: an entry is added or removed either unused or together with its use; see parameters/entry-removed-unused
+  requestBodies:
+    - added: the requestBodies map appears with its first entry and disappears with its last; see requestBodies/entry-added-unused
+    - removed: the requestBodies map appears with its first entry and disappears with its last; see requestBodies/entry-removed-unused
+    - entry-added: an entry is added or removed either unused or together with its use; see requestBodies/entry-added-unused
+    - entry-removed: an entry is added or removed either unused or together with its use; see requestBodies/entry-removed-unused
+  responses:
+    - added: the responses map appears with its first entry and disappears with its last; see responses/entry-added-unused
+    - removed: the responses map appears with its first entry and disappears with its last; see responses/entry-removed-unused
+    - entry-added: an entry is added or removed either unused or together with its use; see responses/entry-added-unused
+    - entry-removed: an entry is added or removed either unused or together with its use; see responses/entry-removed-unused
+  schemas:
+    - added: the schemas map appears with its first entry and disappears with its last; see schemas/entry-added-unused
+    - removed: the schemas map appears with its first entry and disappears with its last; see schemas/entry-removed-unused
+    - entry-added: an entry is added or removed either unused or together with its use; see schemas/entry-added-unused
+    - entry-removed: an entry is added or removed either unused or together with its use; see schemas/entry-removed-unused
+  securitySchemes:
+    - added: the securitySchemes map appears with its first entry and disappears with its last; see securitySchemes/entry-added-unused
+    - removed: the securitySchemes map appears with its first entry and disappears with its last; see securitySchemes/entry-removed-unused
+    - entry-added: an entry is added or removed either unused or together with its use; see securitySchemes/entry-added-unused
+    - entry-removed: an entry is added or removed either unused or together with its use; see securitySchemes/entry-removed-unused
+
+skipped:
+  callbacks:
+    - entry-added-unused: "not covered yet: unused components are not compared"
+    - entry-changed-used: "not covered yet: operation callbacks are not compared at all"
+    - entry-removed-unused: "not covered yet: unused components are not compared"
+  examples:
+    - entry-added-unused: "not covered yet: unused components are not compared"
+    - entry-changed-used: "not covered yet: media type examples are compared as raw objects without resolving $ref; the $ref string is unchanged"
+    - entry-removed-unused: "not covered yet: unused components are not compared"
+  headers:
+    - entry-added-unused: "not covered yet: unused components are not compared"
+    - entry-changed-used: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - entry-removed-unused: "not covered yet: unused components are not compared"
+  links:
+    - entry-added-unused: "not covered yet: unused components are not compared"
+    - entry-changed-used: "not covered yet: response links are not compared at all"
+    - entry-removed-unused: "not covered yet: unused components are not compared"
+  parameters:
+    - entry-added-unused: "not covered yet: unused components are not compared"
+    - entry-removed-unused: "not covered yet: unused components are not compared"
+  pathItems:
+    - added: "not covered yet: components/pathItems is not compared"
+    - removed: "not covered yet: components/pathItems is not compared"
+    - entry-added: "not covered yet: components/pathItems is not compared"
+    - entry-removed: "not covered yet: components/pathItems is not compared"
+    - entry-changed-unused: "not covered yet: components/pathItems is not compared"
+    - entry-changed-used: "not covered yet: a path that is a $ref to components/pathItems is not resolved, so /pets has no operations on either side and nothing is reported"
+    - ref-retargeted: "not covered yet: a path that is a $ref to components/pathItems is not resolved, so /pets has no operations on either side and nothing is reported"
+    - shared-entry-changed: "not covered yet: a path that is a $ref to components/pathItems is not resolved, so /pets has no operations on either side and nothing is reported (same for /animals)"
+    - used-operation-added: "not covered yet: a path that is a $ref to components/pathItems is not resolved, so /pets has no operations on either side and nothing is reported"
+    - used-operation-removed: "not covered yet: a path that is a $ref to components/pathItems is not resolved, so /pets has no operations on either side and nothing is reported"
+  requestBodies:
+    - entry-added-unused: "not covered yet: unused components are not compared"
+    - entry-changed-used: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - entry-removed-unused: "not covered yet: unused components are not compared"
+  responses:
+    - entry-added-unused: "not covered yet: unused components are not compared"
+    - entry-changed-used: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - entry-removed-unused: "not covered yet: unused components are not compared"
+  schemas:
+    - entry-changed: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - entry-added-unused: "not covered yet: unused components are not compared"
+    - entry-changed-unused: "not covered yet: unused components are not compared"
+    - entry-removed-unused: "not covered yet: unused components are not compared"
+  securitySchemes:
+    - entry-added-unused: "not covered yet: unused components are not compared"
+    - entry-removed-unused: "not covered yet: unused components are not compared"
+  extension:
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"

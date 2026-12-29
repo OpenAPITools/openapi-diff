@@ -1,0 +1,3 @@
+changed: true
+removed: [TRACE /pets]
+result: incompatible

@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: incompatible
+  POST /pets: incompatible
+result: incompatible
+note: "multiples of 2 and of 3 overlap only partly; no rule covers multipleOf"

@@ -1,0 +1,2 @@
+changed: false
+note: "additionalProperties already evaluates every property, so unevaluatedProperties never applies"

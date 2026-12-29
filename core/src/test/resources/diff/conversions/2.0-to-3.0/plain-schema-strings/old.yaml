@@ -1,0 +1,29 @@
+swagger: "2.0"
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: "#/definitions/Pet"
+definitions:
+  Pet:
+    type: string
+    format: email
+    minLength: 3
+    maxLength: 80
+    pattern: "^[a-z@.]+$"
+    enum:
+      - a@example.com
+      - b@example.com
+    default: a@example.com
+    title: mail
+    description: an e-mail address
+    example: a@example.com

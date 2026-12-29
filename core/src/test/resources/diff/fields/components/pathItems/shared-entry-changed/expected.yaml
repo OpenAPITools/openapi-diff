@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /animals: incompatible
+  GET /pets: incompatible
+result: incompatible

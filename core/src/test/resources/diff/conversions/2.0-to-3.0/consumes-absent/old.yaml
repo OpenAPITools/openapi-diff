@@ -1,0 +1,19 @@
+swagger: "2.0"
+info:
+  title: pets
+  version: "1"
+paths:
+  /pets:
+    post:
+      operationId: createPet
+      parameters:
+        - name: pet
+          in: body
+          schema:
+            type: object
+            properties:
+              name:
+                type: string
+      responses:
+        "204":
+          description: created

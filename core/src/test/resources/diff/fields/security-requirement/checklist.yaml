@@ -1,0 +1,41 @@
+title: Security Requirement Object
+reference: OAS 3.1.0 section 4.8.30 (patterned fields only)
+
+cases:
+  scheme:
+    - added
+    - removed
+    - item-added
+    - item-removed
+    - added-on-root: "global security: a second scheme is required together with the first"
+    - item-added-on-root: "global security: a required scope is added"
+    - item-removed-on-root: "global security: a required scope is removed"
+    - items-reordered-no-change: "scopes listed in another order: no change"
+    - removed-on-root: "global security: one of two schemes required together is dropped"
+  other:
+    - global-empty-requirement-added: "global security: an empty requirement makes authentication optional"
+    - global-empty-requirement-removed: "global security: removing the empty requirement makes authentication mandatory"
+    - global-moved-to-operation-no-change: "global security moved onto the only operation: no change"
+    - global-requirement-added: "global security: an alternative requirement is added"
+    - global-requirement-removed: "global security: an alternative requirement is removed"
+    - operation-empty-list-written-no-change: "absent operation security written as []: no change"
+    - operation-empty-requirement-added: "operation security: an empty requirement makes authentication optional"
+    - operation-empty-requirement-removed: "operation security: removing the empty requirement makes authentication mandatory"
+    - operation-override-empty-added: operation opts out of global security with []
+    - operation-override-same-as-global-no-change: "operation repeats the inherited global security: no change"
+    - operation-requirement-added: "operation security: an alternative requirement is added"
+    - operation-requirement-removed: "operation security: an alternative requirement is removed"
+    - operation-security-added: operation security added, no global security
+    - operation-security-cleared: operation security replaced by an empty list
+    - operation-security-removed: operation security removed, no global security
+    - requirement-order-changed-no-change: "alternatives listed in another order: no change"
+
+skipped:
+  scheme:
+    - removed: "bug: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); the requirement is seen as removed and replaced, but demanding fewer schemes is compatible"
+    - removed-on-root: "bug: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); the requirement is seen as removed and replaced, but demanding fewer schemes is compatible"
+  other:
+    - operation-override-empty-added: "bug: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); opting out of global security makes the operation anonymous, which is compatible"
+    - operation-security-added: "bug: reported compatible; the new requirement counts as an added alternative, but there was no requirement before, so anonymous access is lost"
+    - operation-security-cleared: "bug: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); security: [] makes the operation anonymous, which is compatible"
+    - operation-security-removed: "bug: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); removing all security makes the operation anonymous, which is compatible"

@@ -1,0 +1,49 @@
+title: OAuth Flow Object
+reference: OAS 3.1.0 section 4.8.29
+
+cases:
+  authorizationUrl:
+    - added
+    - removed
+    - changed
+  refreshUrl:
+    - added
+    - removed
+    - changed
+  scopes:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - description-changed: the description of a scope changes
+  tokenUrl:
+    - added
+    - removed
+    - changed
+  extension:
+    - added
+    - removed
+    - changed
+
+not-applicable:
+  authorizationUrl:
+    - added: required for implicit and authorizationCode, not applicable to the other flows
+    - removed: required for implicit and authorizationCode, not applicable to the other flows
+  scopes:
+    - added: required field (it may be empty, but it cannot be absent)
+    - removed: required field (it may be empty, but it cannot be absent)
+  tokenUrl:
+    - added: required for password, clientCredentials and authorizationCode, not applicable to implicit
+    - removed: required for password, clientCredentials and authorizationCode, not applicable to implicit
+
+skipped:
+  refreshUrl:
+    - added: "bug: reported incompatible (SECURITY_SCHEME_OAUTH2_REFRESH_URL_CHANGED); ChangedOAuthFlow does not tell added from changed or removed"
+  scopes:
+    - entry-added: "not covered yet: the scopes map of a flow is not compared (only the scopes an operation requires are)"
+    - entry-removed: "not covered yet: the scopes map of a flow is not compared (only the scopes an operation requires are)"
+    - description-changed: "not covered yet: the scopes map of a flow is not compared (only the scopes an operation requires are)"
+  extension:
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"

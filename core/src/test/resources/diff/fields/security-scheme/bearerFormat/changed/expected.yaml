@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: metadata
+result: metadata
+note: "bearerFormat is a hint, primarily for documentation (OAS 3.1.0 section 4.8.27)"

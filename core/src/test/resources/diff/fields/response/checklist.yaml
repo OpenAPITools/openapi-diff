@@ -1,0 +1,46 @@
+title: Response Object
+reference: OAS 3.1.0 section 4.8.17
+
+cases:
+  content:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - media-type-renamed: application/json replaced by application/xml (same schema)
+  description:
+    - added
+    - removed
+    - changed
+  headers:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+  links:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+  extension:
+    - added
+    - removed
+    - changed
+  ref:
+    - equivalent-inline: "an inline response replaced by a $ref to an identical components response: must report no change"
+
+not-applicable:
+  description:
+    - added: description is REQUIRED, so it cannot be added or removed
+    - removed: description is REQUIRED, so it cannot be added or removed
+
+skipped:
+  links:
+    - added: "not covered yet: ResponseDiff ignores ApiResponse.links"
+    - removed: "not covered yet: ResponseDiff ignores ApiResponse.links"
+    - entry-added: "not covered yet: ResponseDiff ignores ApiResponse.links"
+    - entry-removed: "not covered yet: ResponseDiff ignores ApiResponse.links"
+  extension:
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"

@@ -1,0 +1,38 @@
+title: OAuth Flows Object
+reference: OAS 3.1.0 section 4.8.28
+
+cases:
+  authorizationCode:
+    - added
+    - removed
+  clientCredentials:
+    - added
+    - removed
+  implicit:
+    - added
+    - removed
+  password:
+    - added
+    - removed
+  extension:
+    - added
+    - removed
+    - changed
+
+skipped:
+  authorizationCode:
+    - added: "bug: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+    - removed: "bug: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+  clientCredentials:
+    - added: "bug: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+    - removed: "bug: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+  implicit:
+    - added: "bug: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+    - removed: "bug: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+  password:
+    - added: "bug: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+    - removed: "bug: OAuthFlowsDiff only diffs flows present on both sides; a flow added or removed is ignored"
+  extension:
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"

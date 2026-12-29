@@ -1,0 +1,43 @@
+title: Server Variable Object
+reference: OAS 3.1.0 section 4.8.6
+
+cases:
+  default:
+    - added
+    - removed
+    - changed
+  description:
+    - added
+    - removed
+    - changed
+  enum:
+    - added
+    - removed
+    - item-added
+    - item-removed
+  extension:
+    - added
+    - removed
+    - changed
+
+not-applicable:
+  default:
+    - added: required field
+    - removed: required field
+
+skipped:
+  default:
+    - changed: "not covered yet: servers (and their variables) are not compared"
+  description:
+    - added: "not covered yet: servers (and their variables) are not compared"
+    - removed: "not covered yet: servers (and their variables) are not compared"
+    - changed: "not covered yet: servers (and their variables) are not compared"
+  enum:
+    - added: "not covered yet: servers (and their variables) are not compared"
+    - removed: "not covered yet: servers (and their variables) are not compared"
+    - item-added: "not covered yet: servers (and their variables) are not compared"
+    - item-removed: "not covered yet: servers (and their variables) are not compared"
+  extension:
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"

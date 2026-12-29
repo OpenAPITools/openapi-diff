@@ -1,0 +1,4 @@
+changed: true
+operations:
+  POST /pets: compatible
+result: compatible

@@ -1,0 +1,3 @@
+changed: true
+result: compatible
+note: "the removed definition was not referenced; nothing in the API used it"

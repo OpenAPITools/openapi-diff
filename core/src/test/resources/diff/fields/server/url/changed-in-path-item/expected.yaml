@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: incompatible
+result: incompatible
+note: "path item servers replace the servers of every operation of the path. the server moves; no rule covers servers"

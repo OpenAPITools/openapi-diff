@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: metadata
+  POST /pets: metadata
+result: metadata
+note: "the schema is used by the GET response and the POST request body"

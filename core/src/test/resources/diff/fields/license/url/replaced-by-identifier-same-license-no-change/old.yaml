@@ -1,0 +1,14 @@
+openapi: 3.1.0
+info:
+  title: pets
+  version: "1"
+  license:
+    name: MIT
+    url: https://spdx.org/licenses/MIT.html
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      responses:
+        "200":
+          description: OK

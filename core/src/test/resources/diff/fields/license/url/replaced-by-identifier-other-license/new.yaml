@@ -1,0 +1,14 @@
+openapi: 3.1.0
+info:
+  title: pets
+  version: "1"
+  license:
+    name: pets license
+    identifier: MIT
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      responses:
+        "200":
+          description: OK

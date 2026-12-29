@@ -1,0 +1,99 @@
+title: Operation Object
+reference: OAS 3.1.0 section 4.8.10
+
+cases:
+  callbacks:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+  deprecated:
+    - set
+    - unset
+    - false-explicit: "deprecated: false written explicitly: must report no change"
+  description:
+    - added
+    - removed
+    - changed
+  externalDocs:
+    - added
+    - removed
+  operationId:
+    - added
+    - removed
+    - changed
+  parameters:
+    - added
+    - removed
+    - item-added
+    - item-removed
+    - reordered: "two parameters swap places: must report no change"
+  requestBody:
+    - added
+    - removed
+  responses:
+    - added
+    - removed
+  security:
+    - added
+    - removed
+    - item-added
+    - item-removed
+    - empty-overrides-root: "security: [] added, removing the root-level requirement"
+    - same-as-root: "operation-level security added that equals the root security: must report no change"
+  servers:
+    - added
+    - removed
+    - item-added
+    - item-removed
+    - same-as-root: "operation-level servers added that equal the root servers: must report no change"
+  summary:
+    - added
+    - removed
+    - changed
+  tags:
+    - added
+    - removed
+    - item-added
+    - item-removed
+  extension:
+    - added
+    - removed
+    - changed
+
+not-applicable:
+  responses:
+    - added: responses is REQUIRED; its entries are in the responses folder
+    - removed: same as added
+
+skipped:
+  callbacks:
+    - added: "not covered yet: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - removed: "not covered yet: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - entry-added: "not covered yet: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - entry-removed: "not covered yet: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+  deprecated:
+    - set: "bug: reported compatible; deprecated is documentation only, so metadata (ChangedOperation.isCoreChanged returns COMPATIBLE for a deprecated change)"
+    - unset: "bug: reported compatible; deprecated is documentation only, so metadata (ChangedOperation.isCoreChanged returns COMPATIBLE for a deprecated change)"
+    - false-explicit: "bug: reported as a change on GET /pets: OperationDiff compares deprecated with Objects.equals, so absent (null) differs from false"
+  externalDocs:
+    - added: "not covered yet: OperationDiff ignores Operation.externalDocs"
+    - removed: "not covered yet: OperationDiff ignores Operation.externalDocs"
+  security:
+    - added: "bug: reported compatible; with no root security the operation was open, and now demands an API key, which is incompatible (the tool treats any added requirement as an extra alternative)"
+    - removed: "bug: reported incompatible via SECURITY_REQUIREMENTS_DECREASED; with no root security the operation becomes open, which demands less of the client"
+    - empty-overrides-root: "bug: reported incompatible via SECURITY_REQUIREMENTS_DECREASED; dropping the only requirement means no authentication is needed, which demands less of the client"
+  servers:
+    - added: "not covered yet: OperationDiff ignores Operation.servers"
+    - removed: "not covered yet: OperationDiff ignores Operation.servers"
+    - item-added: "not covered yet: OperationDiff ignores Operation.servers"
+    - item-removed: "not covered yet: OperationDiff ignores Operation.servers"
+  tags:
+    - added: "not covered yet: OperationDiff ignores Operation.tags"
+    - removed: "not covered yet: OperationDiff ignores Operation.tags"
+    - item-added: "not covered yet: OperationDiff ignores Operation.tags"
+    - item-removed: "not covered yet: OperationDiff ignores Operation.tags"
+  extension:
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"

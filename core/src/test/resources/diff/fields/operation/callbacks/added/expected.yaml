@@ -1,0 +1,5 @@
+changed: true
+operations:
+  POST /subscriptions: compatible
+result: compatible
+note: the client sends the callback url, so those who do not send it are not affected

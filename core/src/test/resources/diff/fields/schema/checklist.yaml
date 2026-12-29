@@ -1,0 +1,665 @@
+title: Schema Object
+reference: OAS 3.1.0 section 4.8.24 / JSON Schema 2020-12
+
+cases:
+  additionalProperties:
+    - added
+    - removed
+    - changed
+    - false-set: "additionalProperties: false added (boolean form)"
+    - false-to-schema: additionalProperties false replaced by a schema
+    - false-to-unevaluated-properties: "additionalProperties: false replaced by unevaluatedProperties: false with an allOf (they differ)"
+    - false-unset: "additionalProperties: false removed (boolean form)"
+    - true-explicit: "additionalProperties: true written explicitly, must report no change"
+  allOf:
+    - added
+    - removed
+    - item-added
+    - item-removed
+    - item-changed
+    - item-type-changed: an allOf member changes type
+    - member-discriminator-changed: the discriminator property of a oneOf inside an allOf member changes
+    - member-items-changed: the items type of an array inside an allOf member changes
+    - member-one-of-item-added: an alternative is added to a oneOf inside an allOf member
+    - reordered: allOf members reordered, must report no change
+    - single-wrap: a schema wrapped in a one-member allOf, must report no change
+    - wraps-array: an array schema wrapped in a single-member allOf (issue 920), no change
+  anchor:
+    - added
+    - removed
+    - changed
+    - ref-target-changed: a $ref to an anchor points at a different schema
+    - renamed: an $anchor renamed with its reference updated, must report no change
+  anyOf:
+    - added
+    - removed
+    - item-added
+    - item-removed
+    - item-changed
+    - item-type-changed: an anyOf alternative changes type
+    - reordered: anyOf alternatives reordered, must report no change
+  comment:
+    - added
+    - removed
+    - changed
+  const:
+    - added
+    - removed
+    - changed
+  contains:
+    - added
+    - removed
+    - changed
+  contentEncoding:
+    - added
+    - removed
+    - changed
+  contentMediaType:
+    - added
+    - removed
+    - changed
+    - case-respelling: application/json written as Application/JSON must report no change
+  contentSchema:
+    - added
+    - removed
+    - changed
+  default:
+    - added
+    - removed
+    - changed
+  defs:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - entry-changed
+  dependentRequired:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - item-added: a property added to an existing dependentRequired entry
+  dependentSchemas:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - entry-changed
+  deprecated:
+    - set
+    - unset
+    - false-explicit: "deprecated: false written explicitly must report no change"
+  description:
+    - added
+    - removed
+    - changed
+  discriminator:
+    - added
+    - removed
+  dynamicAnchor:
+    - added
+    - removed
+    - changed
+  dynamicRef:
+    - added
+    - removed
+    - changed
+  else:
+    - added
+    - removed
+    - changed
+  enum:
+    - added
+    - removed
+    - item-added
+    - item-removed
+    - reordered: same enum values in another order must report no change
+  example:
+    - added
+    - removed
+    - changed
+  examples:
+    - added
+    - removed
+    - item-added
+    - item-removed
+  exclusiveMaximum:
+    - added
+    - removed
+    - increased
+    - decreased
+    - integer-respelling: "maximum: 10 on an integer written as exclusiveMaximum: 11 must report no change"
+    - to-maximum: "exclusiveMaximum: 10 replaced by maximum: 10"
+  exclusiveMinimum:
+    - added
+    - removed
+    - increased
+    - decreased
+    - to-minimum: "exclusiveMinimum: 0 replaced by minimum: 0"
+  externalDocs:
+    - added
+    - removed
+  format:
+    - added
+    - removed
+    - changed
+    - narrowed-int64-to-int32: format int64 replaced by int32
+    - widened-int32-to-int64: format int32 replaced by int64
+  id:
+    - added
+    - removed
+    - changed
+    - ref-target-changed: a $ref to an $id points at a different schema
+    - renamed: an $id renamed with its reference updated, must report no change
+  if:
+    - added
+    - removed
+    - changed
+    - alone-added: if added without then or else must report no change
+  items:
+    - added
+    - removed
+    - changed
+    - after-prefix-items-added: items next to prefixItems added (constrains only the elements after the tuple)
+    - after-prefix-items-removed: items next to prefixItems removed
+    - constraint-added: the items schema gains a constraint (maxLength)
+    - false-added: "items: false added after prefixItems (closes the tuple)"
+    - false-removed: "items: false removed after prefixItems (opens the tuple)"
+    - property-added: an object items schema gains a property
+  maxContains:
+    - added
+    - removed
+    - increased
+    - decreased
+  maxItems:
+    - added
+    - removed
+    - increased
+    - decreased
+  maxLength:
+    - added
+    - removed
+    - increased
+    - decreased
+  maxProperties:
+    - added
+    - removed
+    - increased
+    - decreased
+  maximum:
+    - added
+    - removed
+    - increased
+    - decreased
+    - decimal-respelling: "maximum: 10 written as 10.0 on a number must report no change"
+    - redundant-added: "maximum: 20 added next to exclusiveMaximum: 10 must report no change"
+    - to-exclusive-maximum: "maximum: 10 replaced by exclusiveMaximum: 10"
+  minContains:
+    - added
+    - removed
+    - increased
+    - decreased
+    - one-explicit: "minContains: 1 written explicitly, must report no change"
+    - zero-added: "minContains: 0 added (contains always passes)"
+  minItems:
+    - added
+    - removed
+    - increased
+    - decreased
+    - zero-explicit: "minItems: 0 written explicitly, must report no change"
+  minLength:
+    - added
+    - removed
+    - increased
+    - decreased
+    - zero-explicit: "minLength: 0 (the default) written explicitly must report no change"
+  minProperties:
+    - added
+    - removed
+    - increased
+    - decreased
+    - zero-explicit: "minProperties: 0 written explicitly, must report no change"
+  minimum:
+    - added
+    - removed
+    - increased
+    - decreased
+    - decimal-respelling: "minimum: 1 written as 1.0 on a number must report no change"
+    - redundant-added: "minimum: -5 added next to exclusiveMinimum: 0 must report no change"
+    - to-exclusive-minimum: "minimum: 0 replaced by exclusiveMinimum: 0"
+  multipleOf:
+    - added
+    - removed
+    - changed
+    - relaxed: multipleOf 10 replaced by 5 (accepts more values)
+    - tightened: multipleOf 5 replaced by 10 (accepts fewer values)
+  not:
+    - added
+    - removed
+    - changed
+  oneOf:
+    - added
+    - removed
+    - item-added
+    - item-removed
+    - item-changed
+    - item-type-changed: a oneOf alternative changes type
+    - reordered: oneOf alternatives reordered, must report no change
+    - to-any-of: oneOf replaced by anyOf with the same alternatives
+  pattern:
+    - added
+    - removed
+    - changed
+  patternProperties:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - entry-changed
+    - entry-added-closed: "patternProperties entry added next to additionalProperties: false (opens the schema for matching names)"
+    - key-changed: the regular expression of a patternProperties entry changes
+  prefixItems:
+    - added
+    - removed
+    - item-added
+    - item-removed
+    - item-changed
+    - redundant-added: prefixItems equal to items added, must report no change
+    - reordered: tuple positions swapped (prefixItems is ordered, so this is a change)
+  properties:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+    - entry-changed
+    - nested-entry-added: a property of a nested object property is added
+    - nested-entry-changed: a property of a nested object property changes type
+    - reordered: properties reordered, must report no change
+  propertyNames:
+    - added
+    - removed
+    - changed
+    - string-type-added: "propertyNames: {type: string} added, must report no change"
+  readOnly:
+    - set
+    - unset
+    - false-explicit: "readOnly: false written explicitly must report no change"
+    - set-required: readOnly set on a required property
+    - unset-required: readOnly removed from a required property
+  required:
+    - added
+    - removed
+    - item-added
+    - item-removed
+    - reordered: required list reordered, must report no change
+  schema:
+    - added
+    - removed
+    - changed
+    - default-written-no-change: "$schema set to the OAS base dialect, which is the default: no change"
+  then:
+    - added
+    - removed
+    - changed
+    - alone-added: then added without if must report no change
+  title:
+    - added
+    - removed
+    - changed
+  type:
+    - added
+    - removed
+    - changed
+    - item-added: a type added to the type list
+    - item-removed: a type removed from the type list
+    - list-added: a list of two types added where there was no type
+    - list-removed: a list of two types removed, leaving no type
+    - narrowed-number-to-integer: type number replaced by integer
+    - null-added: "\"null\" added to the type list"
+    - null-removed: "\"null\" removed from the type list"
+    - reordered: the same type list in another order must report no change
+    - single-item-list: "type: string written as the list [string] must report no change"
+    - widened-integer-to-number: type integer replaced by number
+  unevaluatedItems:
+    - added
+    - removed
+    - changed
+    - false-redundant: "unevaluatedItems: false next to items, must report no change"
+    - false-set: "unevaluatedItems: false added (boolean form)"
+    - false-unset: "unevaluatedItems: false removed (boolean form)"
+  unevaluatedProperties:
+    - added
+    - removed
+    - changed
+    - false-redundant: "unevaluatedProperties: false next to additionalProperties: false, must report no change"
+    - false-set: "unevaluatedProperties: false added (boolean form)"
+    - false-unset: "unevaluatedProperties: false removed (boolean form)"
+  uniqueItems:
+    - set
+    - unset
+    - false-explicit: "uniqueItems: false written explicitly, must report no change"
+  vocabulary:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+  writeOnly:
+    - set
+    - unset
+    - set-required: writeOnly set on a required property
+    - unset-required: writeOnly removed from a required property
+  xml:
+    - added
+    - removed
+  extension:
+    - added
+    - removed
+    - changed
+  ref:
+    - added
+    - removed
+    - changed
+    - anchor-form: a JSON pointer $ref replaced by the equivalent anchor $ref, must report no change
+    - chain-target-content-changed: the schema behind a $ref to another $ref changes type
+    - inlined: a $ref replaced by an identical inline schema, must report no change
+    - sibling-added: a validation keyword (required) added next to $ref; it applies in 3.1
+    - sibling-redundant: a keyword next to $ref that the target already implies, must report no change
+    - sibling-removed: a validation keyword (required) removed from next to $ref
+    - target-content-changed: the schema behind a $ref changes
+
+not-applicable:
+  dynamicAnchor:
+    - added: see dynamicRef/added; an unreferenced $dynamicAnchor is the same as an unreferenced $anchor (anchor/added)
+    - removed: same as added
+    - changed: same as added
+  dynamicRef:
+    - added: $dynamicRef only means something with a matching $dynamicAnchor in the dynamic scope, which needs embedded resources with $id; no small case is sound and checkable
+    - removed: same as added
+    - changed: same as added
+  vocabulary:
+    - added: only means something in the document that defines a dialect, not in an API description
+    - removed: same as added
+    - entry-added: same as added
+    - entry-removed: same as added
+
+skipped:
+  additionalProperties:
+    - changed: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - false-set: "not covered yet: additionalProperties in boolean form is not compared"
+    - false-to-schema: "bug: reported incompatible on both operations (GET via SCHEMA_TYPE_CHANGED, POST by no rule); the request now accepts more"
+    - false-to-unevaluated-properties: "not covered yet: unevaluatedProperties is not compared (additionalProperties: false removed is not seen either)"
+    - false-unset: "not covered yet: additionalProperties in boolean form is not compared"
+  allOf:
+    - added: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - removed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - item-added: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - item-removed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - item-changed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - item-type-changed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - member-discriminator-changed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - member-items-changed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - member-one-of-item-added: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - single-wrap: "not covered yet: reported as a removed property: allOf is not merged in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+  anchor:
+    - ref-target-changed: "not covered yet: crashes with IllegalArgumentException: Invalid ref: #person; $ref to an $anchor is not supported"
+    - renamed: "not covered yet: crashes with IllegalArgumentException: Invalid ref: #person; $ref to an $anchor is not supported"
+  anyOf:
+    - added: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - removed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - item-added: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - item-removed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - item-changed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - item-type-changed: "not covered yet: anyOf members are not compared"
+  comment:
+    - added: "not covered yet: $comment is not compared"
+    - removed: "not covered yet: $comment is not compared"
+    - changed: "not covered yet: $comment is not compared"
+  const:
+    - added: "not covered yet: const is not compared"
+    - removed: "not covered yet: const is not compared"
+    - changed: "not covered yet: const is not compared"
+  contains:
+    - added: "not covered yet: contains is not compared"
+    - removed: "not covered yet: contains is not compared"
+    - changed: "not covered yet: contains is not compared"
+  contentEncoding:
+    - added: "not covered yet: contentEncoding is not compared"
+    - removed: "not covered yet: contentEncoding is not compared"
+    - changed: "not covered yet: contentEncoding is not compared"
+  contentMediaType:
+    - added: "not covered yet: contentMediaType is not compared"
+    - removed: "not covered yet: contentMediaType is not compared"
+    - changed: "not covered yet: contentMediaType is not compared"
+  contentSchema:
+    - added: "not covered yet: contentSchema is not compared"
+    - removed: "not covered yet: contentSchema is not compared"
+    - changed: "not covered yet: contentSchema is not compared"
+  default:
+    - removed: "bug: reported compatible on both operations; default changes are never classified as breaking and no rule covers them"
+    - changed: "bug: reported compatible on both operations; default changes are never classified as breaking and no rule covers them"
+  defs:
+    - added: "not covered yet: $defs is not compared (an unreferenced definition still changes the document)"
+    - removed: "not covered yet: $defs is not compared (an unreferenced definition still changes the document)"
+    - entry-added: "not covered yet: $defs is not compared (an unreferenced definition still changes the document)"
+    - entry-removed: "not covered yet: $defs is not compared (an unreferenced definition still changes the document)"
+    - entry-changed: "not covered yet: crashes with IllegalArgumentException: ref '#/components/schemas/Pet/$defs/Nickname' doesn't exist; $ref into $defs is not resolved"
+  dependentRequired:
+    - added: "not covered yet: dependentRequired is not compared"
+    - removed: "not covered yet: dependentRequired is not compared"
+    - entry-added: "not covered yet: dependentRequired is not compared"
+    - entry-removed: "not covered yet: dependentRequired is not compared"
+    - item-added: "not covered yet: dependentRequired is not compared"
+  dependentSchemas:
+    - added: "not covered yet: dependentSchemas is not compared"
+    - removed: "not covered yet: dependentSchemas is not compared"
+    - entry-added: "not covered yet: dependentSchemas is not compared"
+    - entry-removed: "not covered yet: dependentSchemas is not compared"
+    - entry-changed: "not covered yet: dependentSchemas is not compared"
+  deprecated:
+    - set: "bug: reported compatible on both operations instead of metadata"
+    - unset: "bug: reported compatible on both operations instead of metadata"
+    - false-explicit: "bug: reported as a change on both operations: SchemaDiffResult compares deprecated with Objects.equals, so absent (null) differs from false"
+  description:
+    - added: "bug: reported compatible on both operations instead of metadata (schema description)"
+    - removed: "bug: reported compatible; a description is documentation only (metadata)"
+    - changed: "bug: reported compatible on both operations instead of metadata (schema description)"
+  discriminator:
+    - added: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - removed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+  else:
+    - added: "not covered yet: if, then and else are not compared"
+    - removed: "not covered yet: if, then and else are not compared"
+    - changed: "not covered yet: else is not compared"
+  enum:
+    - added: "bug: direction inverted; ChangedEnum treats a new enum as values added, so GET is incompatible (RESPONSE_ENUM_INCREASED) and POST compatible"
+    - removed: "bug: direction inverted; ChangedEnum treats a dropped enum as values removed, so POST is incompatible (REQUEST_ENUM_DECREASED) and GET compatible"
+  example:
+    - added: "bug: reported compatible on both operations instead of metadata"
+    - removed: "bug: reported compatible on both operations instead of metadata"
+    - changed: "bug: reported compatible on both operations instead of metadata"
+  examples:
+    - added: "bug: reported compatible on both operations instead of metadata"
+    - removed: "bug: reported compatible on both operations instead of metadata"
+    - item-added: "bug: reported compatible on both operations instead of metadata"
+    - item-removed: "bug: reported compatible on both operations instead of metadata"
+  exclusiveMaximum:
+    - added: "not covered yet: numeric exclusiveMaximum/exclusiveMinimum (Schema.exclusiveMaximumValue/exclusiveMinimumValue) are not compared"
+    - removed: "not covered yet: numeric exclusiveMaximum/exclusiveMinimum (Schema.exclusiveMaximumValue/exclusiveMinimumValue) are not compared"
+    - increased: "not covered yet: numeric exclusiveMaximum/exclusiveMinimum (Schema.exclusiveMaximumValue/exclusiveMinimumValue) are not compared"
+    - decreased: "not covered yet: numeric exclusiveMaximum/exclusiveMinimum (Schema.exclusiveMaximumValue/exclusiveMinimumValue) are not compared"
+    - integer-respelling: "not covered yet: reported as a change on both operations: the tool sees maximum removed; numeric exclusiveMaximum/exclusiveMinimum (Schema.exclusiveMaximumValue/exclusiveMinimumValue) are not compared"
+    - to-maximum: "not covered yet: the tool sees only maximum added, so POST is incompatible (REQUEST_NUMERIC_RANGE_DECREASED) and GET compatible; the bound actually widened by one value"
+  exclusiveMinimum:
+    - added: "not covered yet: numeric exclusiveMaximum/exclusiveMinimum (Schema.exclusiveMaximumValue/exclusiveMinimumValue) are not compared"
+    - removed: "not covered yet: numeric exclusiveMaximum/exclusiveMinimum (Schema.exclusiveMaximumValue/exclusiveMinimumValue) are not compared"
+    - increased: "not covered yet: numeric exclusiveMaximum/exclusiveMinimum (Schema.exclusiveMaximumValue/exclusiveMinimumValue) are not compared"
+    - decreased: "not covered yet: numeric exclusiveMaximum/exclusiveMinimum (Schema.exclusiveMaximumValue/exclusiveMinimumValue) are not compared"
+    - to-minimum: "not covered yet: the tool sees only minimum added, so POST is incompatible (REQUEST_NUMERIC_RANGE_DECREASED) and GET compatible; the bound actually widened by one value"
+  externalDocs:
+    - added: "not covered yet: Schema externalDocs is not compared"
+    - removed: "not covered yet: Schema externalDocs is not compared"
+  format:
+    - added: "bug: incompatible on both operations; any format change is treated as a type change regardless of direction"
+    - removed: "bug: incompatible on both operations; any format change is treated as a type change regardless of direction"
+    - narrowed-int64-to-int32: "bug: incompatible on both operations; any format change is treated as a type change regardless of direction"
+    - widened-int32-to-int64: "bug: incompatible on both operations; any format change is treated as a type change regardless of direction"
+  id:
+    - ref-target-changed: "not covered yet: the parser does not resolve $ref to an $id (urn:pets:...); it looks for a component named like the URN and reports both files invalid"
+    - renamed: "not covered yet: the parser does not resolve $ref to an $id (urn:pets:...); it looks for a component named like the URN and reports both files invalid"
+  if:
+    - added: "not covered yet: if, then and else are not compared"
+    - removed: "not covered yet: if, then and else are not compared"
+    - changed: "not covered yet: if, then and else are not compared"
+  items:
+    - added: "not covered yet: items is not compared in 3.1 documents (only an ArraySchema is, and the 3.1 parser does not create one)"
+    - removed: "not covered yet: items is not compared in 3.1 documents (only an ArraySchema is, and the 3.1 parser does not create one)"
+    - changed: "not covered yet: items is not compared in 3.1 documents (only an ArraySchema is, and the 3.1 parser does not create one)"
+    - after-prefix-items-added: "not covered yet: items next to prefixItems is not compared"
+    - after-prefix-items-removed: "not covered yet: items next to prefixItems is not compared"
+    - constraint-added: "not covered yet: items is not compared in 3.1 documents (only an ArraySchema is, and the 3.1 parser does not create one)"
+    - false-added: "not covered yet: items: false is not compared"
+    - false-removed: "not covered yet: items: false is not compared"
+    - property-added: "not covered yet: items is not compared in 3.1 documents (only an ArraySchema is, and the 3.1 parser does not create one)"
+  maxContains:
+    - added: "not covered yet: maxContains is not compared"
+    - removed: "not covered yet: maxContains is not compared"
+    - increased: "not covered yet: maxContains is not compared"
+    - decreased: "not covered yet: maxContains is not compared"
+  maxItems:
+    - added: "bug: reported compatible on both operations; the request now accepts fewer items"
+    - removed: "bug: reported compatible on both operations; the response may now return more items"
+    - increased: "bug: reported compatible on both operations; the response may now return more items"
+    - decreased: "bug: reported incompatible on both operations, by no rule; returning fewer items is compatible for the response"
+  maxProperties:
+    - added: "bug: reported incompatible on both operations via SCHEMA_MAX_PROPERTIES_CHANGED, which ignores the side; the response is compatible"
+    - removed: "bug: reported compatible on both operations; the response may now return more properties"
+    - increased: "bug: reported compatible on both operations; the response may now return more properties"
+    - decreased: "bug: reported incompatible on both operations via SCHEMA_MAX_PROPERTIES_CHANGED, which ignores the side; the response is compatible"
+  maximum:
+    - redundant-added: "not covered yet: reported as a change on both operations: the redundant maximum is seen, the exclusiveMaximum that makes it redundant is not"
+    - to-exclusive-maximum: "not covered yet: the tool sees only maximum removed, so both operations are compatible; the bound actually narrowed"
+  minContains:
+    - added: "not covered yet: minContains is not compared"
+    - removed: "not covered yet: minContains is not compared"
+    - increased: "not covered yet: minContains is not compared"
+    - decreased: "not covered yet: minContains is not compared"
+    - zero-added: "not covered yet: minContains is not compared"
+  minItems:
+    - added: "bug: reported compatible on both operations; the request now rejects an empty array"
+    - removed: "bug: reported compatible on both operations; the response may now return an empty array"
+    - increased: "bug: reported incompatible on both operations, by no rule; returning more items is compatible for the response"
+    - decreased: "bug: reported compatible on both operations; the response may now return fewer items"
+    - zero-explicit: "bug: reports a change on both operations; minItems: 0 is not treated as the default"
+  minLength:
+    - removed: "bug: reported compatible; ChangedMinLength never flags a lower minimum on the response side"
+    - decreased: "bug: reported compatible; ChangedMinLength never flags a lower minimum on the response side"
+    - zero-explicit: "bug: reported as a change on both operations: ChangedMinLength compares with Objects.equals, so absent (null) differs from the default 0"
+  minProperties:
+    - added: "bug: reported incompatible on both operations via SCHEMA_MIN_PROPERTIES_CHANGED, which ignores the side; the response is compatible"
+    - removed: "bug: reported compatible on both operations; the response may now return fewer properties"
+    - increased: "bug: reported incompatible on both operations via SCHEMA_MIN_PROPERTIES_CHANGED, which ignores the side; the response is compatible"
+    - decreased: "bug: reported compatible on both operations; the response may now return fewer properties"
+    - zero-explicit: "bug: reports a change on both operations; minProperties: 0 is not treated as the default"
+  minimum:
+    - redundant-added: "not covered yet: reported as a change on both operations: the redundant minimum is seen, the exclusiveMinimum that makes it redundant is not"
+    - to-exclusive-minimum: "not covered yet: the tool sees only minimum removed, so both operations are compatible; the bound actually narrowed"
+  multipleOf:
+    - added: "bug: incompatible on both operations; ChangedMultipleOf ignores request/response context"
+    - removed: "bug: reported compatible on both operations; ChangedMultipleOf treats removal as compatible even on the response side"
+    - relaxed: "bug: incompatible on both operations; ChangedMultipleOf treats every change except removal as breaking"
+    - tightened: "bug: incompatible on both operations; ChangedMultipleOf ignores request/response context"
+  not:
+    - added: "not covered yet: not is not compared"
+    - removed: "not covered yet: not is not compared"
+    - changed: "not covered yet: not is not compared"
+  oneOf:
+    - added: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - removed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - item-added: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - item-removed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - item-changed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+    - item-type-changed: "not covered yet: oneOf members without a discriminator are not compared"
+    - to-any-of: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
+  pattern:
+    - added: "bug: incompatible on both operations; SCHEMA_PATTERN_CHANGED ignores direction and context"
+    - removed: "bug: incompatible on both operations; SCHEMA_PATTERN_CHANGED ignores direction and context"
+  patternProperties:
+    - added: "not covered yet: patternProperties is not compared"
+    - removed: "not covered yet: patternProperties is not compared"
+    - entry-added: "not covered yet: patternProperties is not compared"
+    - entry-removed: "not covered yet: patternProperties is not compared"
+    - entry-changed: "not covered yet: patternProperties is not compared"
+    - entry-added-closed: "not covered yet: patternProperties is not compared"
+    - key-changed: "not covered yet: patternProperties is not compared"
+  prefixItems:
+    - added: "not covered yet: prefixItems is not compared"
+    - removed: "not covered yet: prefixItems is not compared"
+    - item-added: "not covered yet: prefixItems is not compared"
+    - item-removed: "not covered yet: prefixItems is not compared"
+    - item-changed: "not covered yet: prefixItems is not compared"
+    - reordered: "not covered yet: prefixItems is not compared"
+  properties:
+    - added: "bug: the 3.1 parser drops required names that are not listed under properties, so name looks no longer required"
+    - removed: "bug: the 3.1 parser drops required names that are not listed under properties, so name looks newly required"
+    - entry-changed: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - nested-entry-changed: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+  propertyNames:
+    - added: "not covered yet: propertyNames is not compared"
+    - removed: "not covered yet: propertyNames is not compared"
+    - changed: "not covered yet: propertyNames is not compared"
+  schema:
+    - added: "not covered yet: $schema is not compared"
+    - removed: "not covered yet: $schema is not compared"
+    - changed: "not covered yet: $schema is not compared"
+  then:
+    - added: "not covered yet: if, then and else are not compared"
+    - removed: "not covered yet: if, then and else are not compared"
+    - changed: "not covered yet: then is not compared"
+  title:
+    - added: "bug: changeTitle is computed but ignored by ChangedSchema.calculateCoreChanged"
+    - removed: "bug: changeTitle is computed but ignored by ChangedSchema.calculateCoreChanged"
+    - changed: "bug: changeTitle is computed but ignored by ChangedSchema.calculateCoreChanged"
+  type:
+    - added: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - removed: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - changed: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - item-added: "not covered yet: the 3.1 type list (Schema.types) is not compared; only the 3.0 type field is"
+    - item-removed: "not covered yet: the 3.1 type list (Schema.types) is not compared; only the 3.0 type field is"
+    - list-added: "not covered yet: the 3.1 type list (Schema.types) is not compared; only the 3.0 type field is"
+    - list-removed: "not covered yet: the 3.1 type list (Schema.types) is not compared; only the 3.0 type field is"
+    - narrowed-number-to-integer: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - null-added: "not covered yet: the 3.1 type list (Schema.types) is not compared; only the 3.0 type field is"
+    - null-removed: "not covered yet: the 3.1 type list (Schema.types) is not compared; only the 3.0 type field is"
+    - widened-integer-to-number: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+  unevaluatedItems:
+    - added: "not covered yet: unevaluatedItems is not compared"
+    - removed: "not covered yet: unevaluatedItems is not compared"
+    - changed: "not covered yet: unevaluatedItems is not compared"
+    - false-set: "not covered yet: unevaluatedItems is not compared"
+    - false-unset: "not covered yet: unevaluatedItems is not compared"
+  unevaluatedProperties:
+    - added: "not covered yet: unevaluatedProperties is not compared"
+    - removed: "not covered yet: unevaluatedProperties is not compared"
+    - changed: "not covered yet: unevaluatedProperties is not compared"
+    - false-set: "not covered yet: unevaluatedProperties is not compared"
+    - false-unset: "not covered yet: unevaluatedProperties is not compared"
+  uniqueItems:
+    - set: "bug: reported incompatible on both operations, by no rule; guaranteeing unique items is compatible for the response"
+    - unset: "bug: reported compatible on both operations; the response may now return duplicates"
+  writeOnly:
+    - set: "bug: GET reported incompatible via RESPONSE_WRITEONLY_INCREASED; the property is optional, so no longer returning it removes nothing the client was guaranteed"
+    - unset-required: "bug: GET reported incompatible; a response that now contains one more property is compatible, as for any added property"
+  xml:
+    - added: "not covered yet: the xml object is not compared"
+    - removed: "not covered yet: the xml object is not compared"
+  extension:
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"
+  ref:
+    - added: "bug: reported compatible on both operations; the request now accepts less"
+    - removed: "bug: reported compatible on both operations; the response may now return anything"
+    - anchor-form: "not covered yet: crashes with IllegalArgumentException: Invalid ref: #person; $ref to an $anchor is not supported"
+    - chain-target-content-changed: "bug: a $ref to a schema that is itself a $ref is resolved one level only"
+    - sibling-added: "not covered yet: the parser keeps the keyword next to $ref, but the diff follows the $ref and ignores it (3.0 behaviour); in 3.1 it applies"
+    - sibling-removed: "not covered yet: the parser keeps the keyword next to $ref, but the diff follows the $ref and ignores it (3.0 behaviour); in 3.1 it applies"

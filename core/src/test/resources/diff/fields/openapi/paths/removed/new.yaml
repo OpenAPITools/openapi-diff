@@ -1,0 +1,11 @@
+openapi: 3.1.0
+info:
+  title: pets
+  version: "1"
+components:
+  schemas:
+    Pet:
+      type: object
+      properties:
+        name:
+          type: string

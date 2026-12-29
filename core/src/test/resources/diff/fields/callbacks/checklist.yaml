@@ -1,0 +1,32 @@
+title: Callback Object
+reference: OAS 3.1.0 section 4.8.18
+
+cases:
+  expression:
+    - added
+    - removed
+    - changed: a callback moves to another expression
+    - operation-added: a second operation (put) added to the callback path item
+    - operation-removed: an operation (put) removed from the callback path item
+    - operation-request-body-required-set: the callback operation's request body becomes required
+    - operation-request-body-schema-changed: the request body schema of a callback operation changes type
+  extension:
+    - added
+    - removed
+    - changed
+  ref:
+    - equivalent-inline: "an inline callback replaced by a $ref to an identical components callback: must report no change"
+
+skipped:
+  expression:
+    - added: "not covered yet: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - removed: "not covered yet: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - changed: "not covered yet: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - operation-added: "not covered yet: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - operation-removed: "not covered yet: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - operation-request-body-required-set: "not covered yet: callbacks are not compared (OperationDiff ignores Operation.callbacks)"
+    - operation-request-body-schema-changed: "not covered yet: callbacks are not compared"
+  extension:
+    - added: "won't cover: x- fields are compared by plugins; the parser also rejects them on a callback"
+    - removed: "won't cover: x- fields are compared by plugins; the parser also rejects them on a callback"
+    - changed: "won't cover: x- fields are compared by plugins; the parser also rejects them on a callback"

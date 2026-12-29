@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: incompatible
+result: incompatible
+note: "clients using this flow can no longer obtain a token; no rule covers it"

@@ -1,0 +1,5 @@
+changed: true
+added: [GET /pets/]
+removed: [GET /pets]
+result: incompatible
+note: the spec treats /pets and /pets/ as different path templates

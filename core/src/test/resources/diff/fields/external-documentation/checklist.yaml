@@ -1,0 +1,39 @@
+title: External Documentation Object
+reference: OAS 3.1.0 section 4.8.11
+
+cases:
+  description:
+    - added
+    - removed
+    - changed
+  url:
+    - added
+    - removed
+    - changed
+    - changed-on-root: url changed on the document-level externalDocs
+    - changed-on-schema: url changed on the externalDocs of a schema used in a request and a response
+    - changed-on-tag: url changed on a tag's externalDocs
+  extension:
+    - added
+    - removed
+    - changed
+
+not-applicable:
+  url:
+    - added: url is REQUIRED
+    - removed: url is REQUIRED
+
+skipped:
+  description:
+    - added: "not covered yet: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
+    - removed: "not covered yet: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
+    - changed: "not covered yet: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
+  url:
+    - changed: "not covered yet: External Documentation Objects are not compared (OperationDiff ignores Operation.externalDocs)"
+    - changed-on-root: "not covered yet: External Documentation Objects are not compared (the document-level externalDocs is ignored)"
+    - changed-on-schema: "not covered yet: External Documentation Objects are not compared (SchemaDiff ignores Schema.externalDocs)"
+    - changed-on-tag: "not covered yet: External Documentation Objects are not compared (root tags are not compared)"
+  extension:
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"

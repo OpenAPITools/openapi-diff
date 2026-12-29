@@ -1,0 +1,2 @@
+changed: false
+note: "an empty servers array means the same as absent servers"

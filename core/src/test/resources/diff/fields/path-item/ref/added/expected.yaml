@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /animals: metadata
+result: metadata
+note: the inline /animals item is replaced by a reference to the different /pets item; only the response description differs between the two path items

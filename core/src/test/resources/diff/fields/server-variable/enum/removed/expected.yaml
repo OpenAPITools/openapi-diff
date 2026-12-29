@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: compatible
+result: compatible
+note: "the variable goes from api or test to any value. root servers are the servers of every operation that does not override them"

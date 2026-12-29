@@ -1,0 +1,45 @@
+title: Media Type Object
+reference: OAS 3.1.0 section 4.8.14
+
+cases:
+  encoding:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+  example:
+    - added
+    - removed
+    - changed
+    - keys-reordered: example object written with its keys in another order (same JSON value), no change
+  examples:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+  schema:
+    - added
+    - removed
+    - changed
+    - changed-in-multipart: the schema of a multipart/form-data body changes
+    - ref-inlined: schema given via $ref replaced by the identical inline schema, no change
+  extension:
+    - added
+    - removed
+    - changed
+
+skipped:
+  encoding:
+    - added: "not covered yet: the encoding map of a media type is not compared"
+    - removed: "not covered yet: the encoding map of a media type is not compared"
+    - entry-added: "not covered yet: the encoding map of a media type is not compared"
+    - entry-removed: "not covered yet: the encoding map of a media type is not compared"
+  schema:
+    - added: "bug: GET /pets reported incompatible; adding a schema to a response that had none only narrows what clients receive (compatible)"
+    - removed: "bug: POST /pets reported incompatible; removing the schema from a request body means the API accepts anything (compatible)"
+    - changed: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+    - changed-in-multipart: "not covered yet: type is not compared in 3.1 documents (the parser fills Schema.types; only Schema.type is compared)"
+  extension:
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"

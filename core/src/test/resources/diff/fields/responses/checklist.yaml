@@ -1,0 +1,27 @@
+title: Responses Object
+reference: OAS 3.1.0 section 4.8.16
+
+cases:
+  default:
+    - added
+    - removed
+  status-code:
+    - added
+    - removed
+    - changed: a response moves to another status code
+    - range-added: a 4XX range response added
+    - range-removed: a 4XX range response removed
+    - replaced-by-range: the 200 response becomes 2XX (same content)
+    - unquoted: "status code key 200 written as an unquoted YAML integer: must report no change"
+  extension:
+    - added
+    - removed
+    - changed
+  other:
+    - responses-reordered: "two responses swap places: must report no change"
+
+skipped:
+  extension:
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"

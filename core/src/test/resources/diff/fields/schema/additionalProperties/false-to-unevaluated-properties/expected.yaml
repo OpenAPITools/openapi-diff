@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: incompatible
+  POST /pets: compatible
+result: incompatible
+note: "additionalProperties: false does not see the allOf, so name was forbidden; unevaluatedProperties: false sees it, so name is allowed now"

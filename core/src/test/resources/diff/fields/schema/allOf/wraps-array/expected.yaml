@@ -1,0 +1,2 @@
+changed: false
+note: "an array wrapped in a single-member allOf is the same schema (issue 920)"

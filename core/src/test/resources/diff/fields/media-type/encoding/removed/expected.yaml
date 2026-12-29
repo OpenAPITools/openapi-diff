@@ -1,0 +1,5 @@
+changed: true
+operations:
+  POST /pets: incompatible
+result: incompatible
+note: "encoding applies to request bodies only, so this case is POST only; the photo part loses its image/png content type and falls back to the default"

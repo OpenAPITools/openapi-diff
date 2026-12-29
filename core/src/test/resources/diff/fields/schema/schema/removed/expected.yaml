@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: unknown
+  POST /pets: unknown
+result: unknown
+note: "Pet no longer follows the dialect the document does not describe"

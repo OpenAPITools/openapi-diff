@@ -1,0 +1,3 @@
+changed: true
+result: compatible
+note: webhooks are not under paths, so expected.yaml cannot name the webhook operation. clients sign up for a webhook, so those who do not are not affected

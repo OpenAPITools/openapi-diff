@@ -1,0 +1,32 @@
+openapi: 3.0.3
+info:
+  title: pets
+  version: "1"
+security:
+  - apiKey: []
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      security:
+        - apiKey: []
+          basic: []
+        - {}
+      responses:
+        "200":
+          description: OK
+    delete:
+      operationId: deletePets
+      security: []
+      responses:
+        "204":
+          description: deleted
+components:
+  securitySchemes:
+    apiKey:
+      type: apiKey
+      name: X-API-Key
+      in: header
+    basic:
+      type: http
+      scheme: basic

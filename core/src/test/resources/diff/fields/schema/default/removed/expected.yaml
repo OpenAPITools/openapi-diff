@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: incompatible
+  POST /pets: incompatible
+result: incompatible
+note: "clients that omit the property, or read an absent one, lose the promised value"

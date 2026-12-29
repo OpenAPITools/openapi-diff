@@ -1,0 +1,52 @@
+title: XML Object
+reference: OAS 3.1.0 section 4.8.26
+
+cases:
+  attribute:
+    - set
+    - unset
+    - false-explicit: "attribute: false written explicitly, must report no change"
+  name:
+    - added
+    - removed
+    - changed
+  namespace:
+    - added
+    - removed
+    - changed
+  prefix:
+    - added
+    - removed
+    - changed
+  wrapped:
+    - set
+    - unset
+    - false-explicit: "wrapped: false written explicitly, must report no change"
+  extension:
+    - added
+    - removed
+    - changed
+
+skipped:
+  attribute:
+    - set: "not covered yet: the xml object is not compared"
+    - unset: "not covered yet: the xml object is not compared"
+  name:
+    - added: "not covered yet: the xml object is not compared"
+    - removed: "not covered yet: the xml object is not compared"
+    - changed: "not covered yet: the xml object is not compared"
+  namespace:
+    - added: "not covered yet: the xml object is not compared"
+    - removed: "not covered yet: the xml object is not compared"
+    - changed: "not covered yet: the xml object is not compared"
+  prefix:
+    - added: "not covered yet: the xml object is not compared"
+    - removed: "not covered yet: the xml object is not compared"
+    - changed: "not covered yet: the xml object is not compared"
+  wrapped:
+    - set: "not covered yet: the xml object is not compared"
+    - unset: "not covered yet: the xml object is not compared"
+  extension:
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"

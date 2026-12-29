@@ -1,0 +1,6 @@
+changed: true
+operations:
+  GET /pets: compatible
+  POST /pets: incompatible
+result: incompatible
+note: "only the implicit values Cat and Dog remain; the value puppy is no longer accepted"

@@ -1,0 +1,45 @@
+title: License Object
+reference: OAS 3.1.0 section 4.8.4
+
+cases:
+  identifier:
+    - added
+    - removed
+    - changed
+    - replaced-by-url-same-license-no-change: "identifier MIT replaced by url https://spdx.org/licenses/MIT.html: no change"
+  name:
+    - added
+    - removed
+    - changed
+  url:
+    - added
+    - removed
+    - changed
+    - replaced-by-identifier-other-license: a custom license url replaced by identifier MIT
+    - replaced-by-identifier-same-license-no-change: "url https://spdx.org/licenses/MIT.html replaced by identifier MIT: no change"
+  extension:
+    - added
+    - removed
+    - changed
+
+not-applicable:
+  name:
+    - added: required field
+    - removed: required field
+
+skipped:
+  identifier:
+    - added: "not covered yet: the parser rejects old.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"
+    - removed: "not covered yet: the parser rejects new.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"
+    - changed: "not covered yet: the License Object is not compared"
+  name:
+    - changed: "not covered yet: the parser rejects old.yaml and new.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"
+  url:
+    - added: "not covered yet: the parser rejects old.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"
+    - removed: "not covered yet: the parser rejects new.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"
+    - changed: "not covered yet: the Info Object (and its license) is not compared"
+    - replaced-by-identifier-other-license: "not covered yet: the License Object is not compared"
+  extension:
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"

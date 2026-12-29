@@ -1,0 +1,5 @@
+changed: true
+operations:
+  POST /pets: compatible
+result: compatible
+note: an optional request body is added

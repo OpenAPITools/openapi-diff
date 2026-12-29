@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: incompatible
+result: incompatible
+note: the operations move from https://a.example.com to the default server /; no rule covers servers

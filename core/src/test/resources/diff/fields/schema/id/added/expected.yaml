@@ -1,0 +1,2 @@
+changed: false
+note: "Person has no references inside, so its base URI does not matter; nothing references the $id"

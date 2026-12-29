@@ -1,0 +1,3 @@
+changed: true
+result: metadata
+note: "path-item description is not an inherited value, so no operation is reported"

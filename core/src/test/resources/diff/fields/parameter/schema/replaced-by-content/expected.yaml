@@ -1,0 +1,5 @@
+changed: true
+operations:
+  GET /pets: incompatible
+result: incompatible
+note: the string is now serialised as a quoted JSON string instead of plain with style form

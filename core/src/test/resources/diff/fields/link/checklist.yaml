@@ -1,0 +1,69 @@
+title: Link Object
+reference: OAS 3.1.0 section 4.8.20
+
+cases:
+  description:
+    - added
+    - removed
+    - changed
+  operationId:
+    - added
+    - removed
+    - changed
+  operationRef:
+    - added
+    - removed
+    - changed
+    - replaced-by-operation-id: "operationRef replaced by the operationId of the same operation: must report no change"
+  parameters:
+    - added
+    - removed
+    - entry-added
+    - entry-removed
+  requestBody:
+    - added
+    - removed
+    - changed
+  server:
+    - added
+    - removed
+  extension:
+    - added
+    - removed
+    - changed
+  ref:
+    - equivalent-inline: "an inline link replaced by a $ref to an identical components link: must report no change"
+
+not-applicable:
+  operationId:
+    - added: a link needs exactly one of operationRef/operationId, so neither can be added alone; see operationRef/replaced-by-operation-id
+    - removed: a link needs exactly one of operationRef/operationId, so neither can be removed alone; see operationRef/replaced-by-operation-id
+  operationRef:
+    - added: a link needs exactly one of operationRef/operationId, so neither can be added alone; see operationRef/replaced-by-operation-id
+    - removed: a link needs exactly one of operationRef/operationId, so neither can be removed alone; see operationRef/replaced-by-operation-id
+
+skipped:
+  description:
+    - added: "not covered yet: links are not compared (ResponseDiff ignores ApiResponse.links)"
+    - removed: "not covered yet: links are not compared (ResponseDiff ignores ApiResponse.links)"
+    - changed: "not covered yet: links are not compared (ResponseDiff ignores ApiResponse.links)"
+  operationId:
+    - changed: "not covered yet: links are not compared (ResponseDiff ignores ApiResponse.links)"
+  operationRef:
+    - changed: "not covered yet: links are not compared (ResponseDiff ignores ApiResponse.links)"
+  parameters:
+    - added: "not covered yet: links are not compared (ResponseDiff ignores ApiResponse.links)"
+    - removed: "not covered yet: links are not compared (ResponseDiff ignores ApiResponse.links)"
+    - entry-added: "not covered yet: links are not compared (ResponseDiff ignores ApiResponse.links)"
+    - entry-removed: "not covered yet: links are not compared (ResponseDiff ignores ApiResponse.links)"
+  requestBody:
+    - added: "not covered yet: links are not compared (ResponseDiff ignores ApiResponse.links)"
+    - removed: "not covered yet: links are not compared (ResponseDiff ignores ApiResponse.links)"
+    - changed: "not covered yet: links are not compared (ResponseDiff ignores ApiResponse.links)"
+  server:
+    - added: "not covered yet: links are not compared (ResponseDiff ignores ApiResponse.links)"
+    - removed: "not covered yet: links are not compared (ResponseDiff ignores ApiResponse.links)"
+  extension:
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"

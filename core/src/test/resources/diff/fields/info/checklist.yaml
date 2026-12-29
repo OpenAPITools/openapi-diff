@@ -1,0 +1,70 @@
+title: Info Object
+reference: OAS 3.1.0 section 4.8.2
+
+cases:
+  contact:
+    - added
+    - removed
+  description:
+    - added
+    - removed
+    - changed
+  license:
+    - added
+    - removed
+  summary:
+    - added
+    - removed
+    - changed
+  termsOfService:
+    - added
+    - removed
+    - changed
+  title:
+    - added
+    - removed
+    - changed
+  version:
+    - added
+    - removed
+    - changed
+  extension:
+    - added
+    - removed
+    - changed
+
+not-applicable:
+  title:
+    - added: title is REQUIRED, so it cannot be added or removed
+    - removed: title is REQUIRED, so it cannot be added or removed
+  version:
+    - added: required field
+    - removed: required field
+
+skipped:
+  contact:
+    - added: "not covered yet: the Info Object is not compared"
+    - removed: "not covered yet: the Info Object is not compared"
+  description:
+    - added: "not covered yet: the Info Object is not compared"
+    - removed: "not covered yet: the Info Object is not compared"
+    - changed: "not covered yet: the Info Object is not compared"
+  license:
+    - added: "not covered yet: the parser rejects new.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"
+    - removed: "not covered yet: the parser rejects old.yaml (attribute info.license.identifier is missing), although OAS 3.1.0 requires neither identifier nor url; the License Object is not compared either"
+  summary:
+    - added: "not covered yet: the Info Object is not compared"
+    - removed: "not covered yet: the Info Object is not compared"
+    - changed: "not covered yet: the Info Object is not compared"
+  termsOfService:
+    - added: "not covered yet: the Info Object is not compared"
+    - removed: "not covered yet: the Info Object is not compared"
+    - changed: "not covered yet: the Info Object is not compared"
+  title:
+    - changed: "not covered yet: the Info Object is not compared"
+  version:
+    - changed: "not covered yet: the Info Object is not compared"
+  extension:
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"

@@ -1,0 +1,87 @@
+title: Path Item Object
+reference: OAS 3.1.0 section 4.8.9
+
+cases:
+  delete:
+    - added
+    - removed
+  description:
+    - added
+    - removed
+    - changed
+  get:
+    - added
+    - removed
+  head:
+    - added
+    - removed
+  options:
+    - added
+    - removed
+  parameters:
+    - added
+    - removed
+    - item-added
+    - item-removed
+    - apply-to-every-operation: a path-level parameter added on a path with two operations
+    - item-schema-changed: the schema of a path-level parameter changes type
+    - moved-to-operation: "a path-level parameter moved into its only operation: must report no change"
+    - overridden-by-operation: "a path-level parameter added that the operation overrides (same name and location): must report no change"
+  patch:
+    - added
+    - removed
+  post:
+    - added
+    - removed
+  put:
+    - added
+    - removed
+  servers:
+    - added
+    - removed
+    - item-added
+    - item-removed
+    - same-as-root: "path-level servers added that equal the root servers: must report no change"
+  summary:
+    - added
+    - removed
+    - changed
+  trace:
+    - added
+    - removed
+  extension:
+    - added
+    - removed
+    - changed
+  ref:
+    - added
+    - removed
+    - changed
+    - equivalent-inline: "an inline path item replaced by a $ref to an identical one: must report no change"
+
+skipped:
+  description:
+    - added: "not covered yet: PathDiff compares only operations and extensions"
+    - removed: "not covered yet: PathDiff compares only operations and extensions"
+    - changed: "not covered yet: PathDiff compares only operations and extensions"
+  parameters:
+    - added: "not covered yet: in 3.1 documents path-level parameters are not applied to the operations"
+    - removed: "not covered yet: in 3.1 documents path-level parameters are not applied to the operations"
+    - item-added: "not covered yet: in 3.1 documents path-level parameters are not applied to the operations"
+    - item-removed: "not covered yet: in 3.1 documents path-level parameters are not applied to the operations"
+    - apply-to-every-operation: "not covered yet: in 3.1 documents path-level parameters are not applied to the operations"
+    - item-schema-changed: "not covered yet: in 3.1 documents path-level parameters are not applied to the operations"
+    - moved-to-operation: "not covered yet: reported as a changed parameter: in 3.1 documents path-level parameters are not applied to the operations"
+  servers:
+    - added: "not covered yet: PathDiff ignores PathItem.servers, and they are not pushed down to the operations"
+    - removed: "not covered yet: PathDiff ignores PathItem.servers, and they are not pushed down to the operations"
+    - item-added: "not covered yet: PathDiff ignores PathItem.servers, and they are not pushed down to the operations"
+    - item-removed: "not covered yet: PathDiff ignores PathItem.servers, and they are not pushed down to the operations"
+  summary:
+    - added: "not covered yet: PathDiff compares only operations and extensions"
+    - removed: "not covered yet: PathDiff compares only operations and extensions"
+    - changed: "not covered yet: PathDiff compares only operations and extensions"
+  extension:
+    - added: "won't cover: x- fields are compared by plugins"
+    - removed: "won't cover: x- fields are compared by plugins"
+    - changed: "won't cover: x- fields are compared by plugins"
