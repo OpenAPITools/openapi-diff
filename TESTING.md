@@ -1,26 +1,46 @@
 # Testing
 
-This file explains how the behaviour of the diff is tested, how the pieces fit together, and what
-to do when you add or change something. A short summary is in the Testing section of `README.md`.
+## The whole picture
 
-## The idea in five sentences
+The behaviour of the diff is tested with **cases**. A case is an old document, a new document that
+differs by one edit, and the answer a correct tool must give. The official JSON Schema of OpenAPI 3.1
+decides which cases must exist:
 
-1. Behaviour is tested with **cases**: an old document, a new document that differs by one edit,
-   and the result a correct tool must report.
-2. The cases follow the OpenAPI specification, not the code: every object, every field of it, and
-   every standard kind of edit to that field has a case.
-3. The folders are named after the objects and fields of the official OpenAPI 3.1 schema. The build
-   compares the two, so a forgotten object, field or case fails the build.
-4. A case says what is **right**. When the tool disagrees, the case is listed as a **known
-   failure**; the list of known failures is the list of gaps in the tool.
-5. To test new behaviour you add a case, not a JUnit class. The JUnit tests that asserted on diff
-   results have been removed.
+```
+1. JSON Schema         objects, fields and their types
+       ↓
+2. checklist.yaml      must list every field with its standard cases
+       ↓
+3. folders             every listed case must exist
+       ↓
+4. running the cases   each one must pass, or be a known failure
+```
+
+The same steps for one field, `required` of a Parameter:
+
+1. the schema says it is a boolean;
+2. a boolean can be set or unset, so `parameter/checklist.yaml` must list `set` and `unset`;
+3. the folders `parameter/required/set` and `parameter/required/unset` must exist;
+4. the tool compares the two documents in each, and its answer must match `expected.yaml`.
+
+The build fails when any step does not follow from the one before, so a forgotten object, field or
+case cannot go unnoticed. There are two exceptions, and both need a written reason:
+
+- **not applicable**: the case makes no sense for this field, so it has no folder;
+- **known failure**: the case says what is right, and the tool gets it wrong today. The list of known
+  failures is the list of gaps in the tool.
+
+Two things do not come from the schema. **Extra cases** are added by hand when someone thinks an edit
+is worth testing. **Conversion cases** check that the same API written in two versions of OpenAPI is
+reported as unchanged.
+
+To test new behaviour you add a case, not a JUnit class. The rest of this file has the details.
 
 ## Running
 
 ```bash
 ./mvnw -pl core -Dtest='Diff*' test                                # everything, writes the report
-./mvnw -pl core -Dtest=DiffTest -Ddiff=fields/schema/ test     # only cases whose path contains this text
+./mvnw -pl core -Dtest=DiffTest -Ddiff=fields/schema/ test         # only cases whose path contains this text
 ```
 
 Each case prints one line while it runs:
@@ -37,27 +57,6 @@ A full run writes `core/target/diff-report.md`: one row per object with the numb
 passes and known failures, followed by every known failure with its note. Known failures are
 split into "not detected" (the change is not seen, is seen in the wrong place, or the tool
 crashes) and "wrong verdict" (seen in the right place, classified differently).
-
-## What is not a case
-
-A few JUnit tests remain for things a case cannot express:
-
-- `LargeSchemaTest`, `RecursiveSchemaTest`, `ReferenceDiffCacheTest`: very large and recursive
-  schemas, and the reference cache;
-- `PathDiffTest`: which path is matched when several have the same shape, and the error when
-  two cannot be told apart;
-- `InvalidDocumentTest`: documents that are not valid, which a case cannot be;
-- `OneOfDiscriminatorAliasTest`: several discriminator values that point at the same schema,
-  including recursive ones, with assertions on which mapping entries are reported;
-- `SecuritySchemeExtensionDiffTest`: an extension compared by a plugin;
-- `OpenApiCompareTest`, `ExternalRefCheckTest`: reading documents and failing early on references
-  that cannot be resolved;
-- `ChangedNumericRangeTest` and other unit tests of single classes;
-- the renderer tests under `output/`, which only check that some output is produced;
-- unit tests of utilities and of the CLI and Maven plugin.
-
-Nothing in the build stops someone adding a JUnit test for diff behaviour; that it should be a
-case is a convention.
 
 ## Where things are
 
@@ -285,30 +284,10 @@ known-failures:                       # cases the tool gets wrong today, and how
   invalid.
 - A conversion has no fields, so its `cases` and `known-failures` are plain lists.
 
-## How the schema governs the cases
+## What the build checks
 
-The official JSON Schema of OpenAPI 3.1 decides what must exist, and the build fails when the cases
-do not follow it:
-
-```
-1. JSON Schema         objects, fields and their types
-       ↓
-2. checklist.yaml      must list every field with its standard cases
-       ↓
-3. folders             every listed case must exist
-       ↓
-4. running the cases   each one must pass, or be a known failure
-```
-
-For example, the schema says that `required` of a Parameter is a boolean. So
-`parameter/checklist.yaml` must list `set` and `unset`, the folders `parameter/required/set` and
-`parameter/required/unset` must exist, and the tool's answer for both must match `expected.yaml`.
-
-`DiffMetaTest` checks steps 1 to 3 and `DiffTest` does step 4. Both run on every build. The only
-exceptions are `not-applicable` (no folder in step 3) and `known-failures` (step 4), and both need a
-reason.
-
-In detail, for steps 1 to 3:
+`DiffMetaTest` checks steps 1 to 3 of [the whole picture](#the-whole-picture), and `DiffTest` does
+step 4. Both run on every build.
 
 | Level | The build fails when |
 |---|---|
@@ -332,6 +311,27 @@ A few more checks keep the files in step:
 - **Conversion checklists are plain lists.** Nothing proves that every spelling is in them.
 - **A case can be wrong.** The build proves that a case exists, not that its documents or its
   expectation are right.
+
+## What is not a case
+
+A few JUnit tests remain for things a case cannot express:
+
+- `LargeSchemaTest`, `RecursiveSchemaTest`, `ReferenceDiffCacheTest`: very large and recursive
+  schemas, and the reference cache;
+- `PathDiffTest`: which path is matched when several have the same shape, and the error when
+  two cannot be told apart;
+- `InvalidDocumentTest`: documents that are not valid, which a case cannot be;
+- `OneOfDiscriminatorAliasTest`: several discriminator values that point at the same schema,
+  including recursive ones, with assertions on which mapping entries are reported;
+- `SecuritySchemeExtensionDiffTest`: an extension compared by a plugin;
+- `OpenApiCompareTest`, `ExternalRefCheckTest`: reading documents and failing early on references
+  that cannot be resolved;
+- `ChangedNumericRangeTest` and other unit tests of single classes;
+- the renderer tests under `output/`, which only check that some output is produced;
+- unit tests of utilities and of the CLI and Maven plugin.
+
+Nothing in the build stops someone adding a JUnit test for diff behaviour; that it should be a
+case is a convention.
 
 ## Maintaining the suite
 
