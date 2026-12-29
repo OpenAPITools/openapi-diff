@@ -4,7 +4,7 @@ reference: OAS 3.1.0 section 4.8.30 (patterned fields only)
 
 fields:
   "*":
-    covered-by: fields/security/security-requirement
+    covered-by: fields/security
 
 checks:
   operation-scheme-added: "operation security: a second scheme is required together with the first"

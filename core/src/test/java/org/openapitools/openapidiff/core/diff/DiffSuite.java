@@ -99,25 +99,37 @@ final class DiffSuite {
   /** The version all field cases are written in. */
   static final String VERSION = "3.1";
 
-  /** One object per area, one edit per case: {@code fields/<group>/<area>/<case>}. */
+  /**
+   * One object per area, one edit per case. The folders are nested like an OpenAPI document: {@code
+   * fields/info/contact/<case>}.
+   */
   static final String FIELDS = "fields";
 
   /** Folder for conversion cases: {@code conversions/<old>-to-<new>/<case>}. */
   static final String CONVERSIONS = "conversions";
 
-  /** The parts of a document that change areas are grouped by. */
-  static final List<String> GROUPS =
-      Collections.unmodifiableList(
-          Arrays.asList(
-              "content", "document", "endpoints", "request", "response", "schema", "security"));
-
   static List<Area> areas() {
     List<Path> dirs = new ArrayList<>();
-    for (Path group : directories(root().resolve(FIELDS))) {
-      dirs.addAll(directories(group));
-    }
+    directories(root().resolve(FIELDS)).forEach(dir -> collectAreas(dir, dirs));
     dirs.addAll(directories(root().resolve(CONVERSIONS)));
     return dirs.stream().map(DiffSuite::loadArea).collect(Collectors.toList());
+  }
+
+  /** Adds {@code dir} if it is an area, and every area below it. */
+  private static void collectAreas(Path dir, List<Path> areas) {
+    List<Path> children = directories(dir);
+    // a folder without a checklist may only group areas, as components/schemas does
+    if (Files.isRegularFile(dir.resolve(CHECKLIST_FILE))
+        || children.isEmpty()
+        || children.stream().anyMatch(DiffSuite::isCase)) {
+      areas.add(dir);
+    }
+    children.stream().filter(child -> !isCase(child)).forEach(child -> collectAreas(child, areas));
+  }
+
+  /** A case folder holds only files, and no checklist; any other folder is an area or a group. */
+  private static boolean isCase(Path dir) {
+    return directories(dir).isEmpty() && !Files.isRegularFile(dir.resolve(CHECKLIST_FILE));
   }
 
   /** The first line a document of the given version must start with. */
@@ -155,7 +167,9 @@ final class DiffSuite {
           KNOWN_FAILURES_FILE + " belongs in " + CHECKLIST_FILE + " as known-failures");
     }
     for (Path caseDir : directories(dir)) {
-      area.cases.put(caseDir.getFileName().toString(), loadCase(area, caseDir));
+      if (isCase(caseDir)) {
+        area.cases.put(caseDir.getFileName().toString(), loadCase(area, caseDir));
+      }
     }
     return area;
   }
@@ -403,7 +417,7 @@ final class DiffSuite {
     final Set<String> standardRows = new TreeSet<>();
     /** A conversion area holds one API in two versions; every case expects no change. */
     final boolean conversion;
-    /** A field area covers one specification object and sits in a group. */
+    /** A field area covers one specification object. */
     final boolean fields;
     /** What the first line of every old.yaml in this area starts with. */
     final String oldFirstLine;

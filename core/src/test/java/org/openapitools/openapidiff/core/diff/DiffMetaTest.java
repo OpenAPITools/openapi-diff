@@ -37,18 +37,6 @@ class DiffMetaTest {
   }
 
   @Test
-  void everyFieldAreaSitsInAKnownGroup() {
-    List<String> stray = new ArrayList<>();
-    for (Area area : DiffSuite.areas()) {
-      String group = area.dir.getParent().getFileName().toString();
-      if (area.fields && !DiffSuite.GROUPS.contains(group)) {
-        stray.add(area.name);
-      }
-    }
-    assertThat(stray).as("areas outside " + DiffSuite.GROUPS).isEmpty();
-  }
-
-  @Test
   void everyAreaLoadsCleanly() {
     List<String> problems = new ArrayList<>();
     for (Area area : DiffSuite.areas()) {
@@ -153,6 +141,42 @@ class DiffMetaTest {
       uncovered.removeAll(area.covers);
     }
     uncovered.forEach(object -> problems.add("no area covers " + object));
+    assertThat(problems).isEmpty();
+  }
+
+  /** Folders that cannot be named after a field: the name is free, or there is no single place. */
+  private static final List<String> NOT_NAMED_AFTER_A_FIELD =
+      Arrays.asList(
+          "fields/openapi",
+          "fields/reference",
+          "fields/paths/path-item",
+          "fields/paths/path-item/operation",
+          "fields/components/securitySchemes/flows/flow");
+
+  /** The Schema Object is split by kind of keyword, so its folder has areas but no checklist. */
+  private static final String SCHEMAS = "fields/components/schemas";
+
+  /** The folders follow an OpenAPI document: each is named after a field of the object above it. */
+  @Test
+  void everyFieldFolderIsNamedAfterItsPlaceInADocument() {
+    Map<String, List<String>> covers = new TreeMap<>();
+    fieldAreas().forEach(area -> covers.put(area.name, area.covers));
+    covers.put(DiffSuite.FIELDS, Collections.singletonList(OasSchema.ROOT));
+    covers.put(SCHEMAS, Collections.singletonList("schema"));
+
+    List<String> problems = new ArrayList<>();
+    for (Area area : fieldAreas()) {
+      String parent = area.name.substring(0, area.name.lastIndexOf('/'));
+      String folder = area.name.substring(parent.length() + 1);
+      if (NOT_NAMED_AFTER_A_FIELD.contains(area.name)
+          || (parent.equals(SCHEMAS) && area.covers.contains("schema"))) {
+        continue;
+      }
+      List<String> objects = covers.getOrDefault(parent, Collections.emptyList());
+      if (objects.stream().noneMatch(object -> SCHEMA.fields(object).containsKey(folder))) {
+        problems.add(area.name + ": '" + folder + "' is not a field of " + objects);
+      }
+    }
     assertThat(problems).isEmpty();
   }
 

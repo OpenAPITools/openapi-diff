@@ -16,8 +16,8 @@ fields:
     standard-checks: [added, removed, changed]
 
 not-applicable:
-  property-name-added: "propertyName is REQUIRED; a discriminator without it is invalid, so adding it is schema-composition/discriminator-added"
-  property-name-removed: "propertyName is REQUIRED; removing it is schema-composition/discriminator-removed"
+  property-name-added: "propertyName is REQUIRED; a discriminator without it is invalid, so adding it is composition/discriminator-added"
+  property-name-removed: "propertyName is REQUIRED; removing it is composition/discriminator-removed"
 
 known-failures:
   extension-added: "not detected: x- fields are only compared by ExtensionDiff plugins loaded via ServiceLoader; with none registered every x- change is ignored"

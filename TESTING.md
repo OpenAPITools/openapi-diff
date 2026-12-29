@@ -21,7 +21,7 @@ to do when you add or change something. A short summary is in the Testing sectio
 
 ```bash
 ./mvnw -pl core -Dtest='Diff*' test                                # everything, writes the report
-./mvnw -pl core -Dtest=DiffTest -Ddiff=fields/schema/ test     # only cases whose path contains this text
+./mvnw -pl core -Dtest=DiffTest -Ddiff=fields/components/schemas/ test     # only cases whose path contains this text
 ```
 
 Each case prints one line while it runs:
@@ -71,32 +71,60 @@ case is a convention.
 ```
 core/src/test/resources/diff/
   fields/                       What does an edit to this field of this object mean?
-    <group>/<area>/             both documents are OpenAPI 3.1
+    ...                         both documents are OpenAPI 3.1; the folders are listed below
   conversions/                  Is this the same API, written in two versions?
     2.0-to-3.0/                 Swagger 2.0 against OpenAPI 3.0.3
     3.0-to-3.1/                 OpenAPI 3.0.3 against OpenAPI 3.1.0
 ```
 
 An **area** is a folder with one `checklist.yaml` and one sub-folder per case. Under `fields/`
-an area is one object of the specification, and areas are grouped by the part of the document
-they belong to:
+an area is one object of the specification, and the areas are nested like an OpenAPI document:
 
-| Group | Areas |
-|---|---|
-| `document` | `openapi`, `info`, `contact`, `license`, `server`, `server-variable`, `tag`, `external-docs`, `components`, `reference` |
-| `endpoints` | `paths`, `path-item`, `operation`, `callback`, `webhooks` |
-| `request` | `parameter`, `request-body`, `encoding` |
-| `response` | `responses`, `response`, `header`, `link` |
-| `content` | `media-type`, `example` |
-| `schema` | `types`, `numbers`, `strings`, `arrays`, `objects`, `composition`, `conditional`, `references`, `discriminator`, `xml` |
-| `security` | `security-scheme`, `oauth-flows`, `oauth-flow`, `security-requirement` |
+```
+fields/
+  openapi/                      the fields of the document root
+  info/
+    contact/
+    license/
+  servers/
+    variables/
+  paths/
+    path-item/                  /pets
+      operation/                get, post, ...
+        responses/              200, 404, default, ...
+  webhooks/
+  components/
+    schemas/                    split by kind of keyword:
+                                types, numbers, strings, arrays, objects, composition,
+                                conditional, references, discriminator, xml
+    responses/
+    parameters/
+    examples/
+    requestBodies/
+      content/                  the Media Type Object
+        encoding/
+    headers/
+    securitySchemes/
+      flows/
+        flow/                   implicit, password, ...
+    links/
+    callbacks/
+  security/
+  tags/
+  externalDocs/
+  reference/                    $ref, which can be in many places
+```
 
 Things to know about this layout:
 
-- The Schema Object is large, so it is split over several areas by kind of keyword.
-- `header` is under `response` because request headers are parameters. `encoding` is under
-  `request` because the specification applies it to request bodies. `media-type` and `example`
-  are under `content` because both sides use them.
+- A folder is named after the field that holds the object. Where the document has a free name or
+  several names, the folder is named after the object: `path-item`, `operation`, `flow`.
+- **An object that can be in many places has one folder.** If `components` has a field for it, it is
+  there. So `components/parameters` has the cases for every parameter, also one written directly in
+  an operation. `content` is under `requestBodies`, but responses, parameters and headers use it too.
+- An area folder can hold cases and other areas side by side: `info/` has the case `title-changed/`
+  and the area `contact/`. The folder with a `checklist.yaml` is the area.
+- The build checks that every folder is in the right place.
 - Field cases are written in OpenAPI 3.1; the name of a conversion folder says which
   two versions it compares. The build checks the first line of every
   `old.yaml` and `new.yaml` against the folder it is in.
@@ -107,7 +135,7 @@ Things to know about this layout:
 A case is a folder with exactly three files.
 
 ```
-fields/request/request-body/required-set/
+fields/components/requestBodies/required-set/
   old.yaml         a complete, valid document
   new.yaml         the same document with exactly one edit
   expected.yaml    what a correct tool reports
@@ -205,7 +233,7 @@ one edit to one field. Everything above describes them.
 A schema can appear in many places: in a body, a parameter, a header, the `items` of an array. Two
 kinds of field case cover this together:
 
-- `fields/schema/` tests what each change means, mostly in a body: `max-length-decreased`,
+- `fields/components/schemas/` tests what each change means, mostly in a body: `max-length-decreased`,
   `enum-item-removed`;
 - every field that holds a schema has a `changed` case, which shows that the tool looks inside
   that field: `schema-changed` of a parameter, `items-changed` of an array. One simple edit is
@@ -271,7 +299,7 @@ known-failures:                       # cases the tool gets wrong today, and wha
 `ref-inlined`. A patterned field cannot start a folder name, so it adds a `case-prefix`.
 `not-applicable` and `known-failures` use these full folder names.
 
-A field that is tested in another area has only `covered-by: fields/<group>/<area>` and no checks.
+A field that is tested in another area has only `covered-by: fields/...` (the path of that area) and no checks.
 
 Conversion areas have no fields. Their checklist is only `title`, `checks` and `known-failures`.
 

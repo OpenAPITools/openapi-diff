@@ -34,7 +34,7 @@ fields:
       added-to-webhooks-only: a document with only webhooks gains paths with GET /pets
       removed-leaving-webhooks-only: paths with GET /pets removed, leaving a document with only webhooks
   webhooks:
-    covered-by: fields/endpoints/webhooks
+    covered-by: fields/webhooks
   "^x-":
     case-prefix: extension
     standard-checks: [added, removed, changed]
