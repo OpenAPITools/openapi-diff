@@ -285,10 +285,30 @@ known-failures:                       # cases the tool gets wrong today, and how
   invalid.
 - A conversion has no fields, so its `cases` and `known-failures` are plain lists.
 
-## How completeness is checked
+## How the schema governs the cases
 
-`DiffMetaTest` runs on every build and compares the folders with the official OpenAPI schema, one
-level at a time.
+The official JSON Schema of OpenAPI 3.1 decides what must exist, and the build fails when the cases
+do not follow it:
+
+```
+1. JSON Schema         objects, fields and their types
+       ↓
+2. checklist.yaml      must list every field with its standard cases
+       ↓
+3. folders             every listed case must exist
+       ↓
+4. running the cases   each one must pass, or be a known failure
+```
+
+For example, the schema says that `required` of a Parameter is a boolean. So
+`parameter/checklist.yaml` must list `set` and `unset`, the folders `parameter/required/set` and
+`parameter/required/unset` must exist, and the tool's answer for both must match `expected.yaml`.
+
+`DiffMetaTest` checks steps 1 to 3 and `DiffTest` does step 4. Both run on every build. The only
+exceptions are `not-applicable` (no folder in step 3) and `known-failures` (step 4), and both need a
+reason.
+
+In detail, for steps 1 to 3:
 
 | Level | The build fails when |
 |---|---|
