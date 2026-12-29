@@ -518,7 +518,7 @@ unless:
 So a missing object, field or check cannot go unnoticed. To test new behaviour you add a case.
 The JUnit tests that used to assert on diff results have been removed.
 
-**Gaps at the moment.**
+**Limits at the moment.**
 
 - *How two 3.0 documents compare is not tested.* The plan is to convert older versions to 3.1
   before comparing. The suite tests the 3.1 comparison and the conversions, but the conversion

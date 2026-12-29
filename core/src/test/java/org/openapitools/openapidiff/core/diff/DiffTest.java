@@ -69,10 +69,11 @@ class DiffTest {
 
   private static void run(Case testCase) {
     String knownFailure = testCase.area.knownFailures.get(testCase.name);
-    List<String> detection = check(testCase);
-    List<String> verdict = detection.isEmpty() ? checkVerdict(testCase) : new ArrayList<>();
-    Outcome outcome = new Outcome(detection, verdict, knownFailure);
-    List<String> failures = outcome.failures;
+    List<String> failures = check(testCase);
+    if (failures.isEmpty()) {
+      failures = checkVerdict(testCase);
+    }
+    Outcome outcome = new Outcome(failures, knownFailure);
     synchronized (OUTCOMES) {
       OUTCOMES.put(testCase.id(), outcome);
     }
@@ -210,20 +211,12 @@ class DiffTest {
 
   /** What happened when a case ran, kept for the report. */
   static final class Outcome {
-    /** Not seen, seen in the wrong place, or a crash. */
-    final List<String> detection;
-    /** Seen in the right place but classified differently. */
-    final List<String> verdict;
-
-    final List<String> failures = new ArrayList<>();
+    final List<String> failures;
     final String knownFailure;
 
-    Outcome(List<String> detection, List<String> verdict, String knownFailure) {
-      this.detection = detection;
-      this.verdict = verdict;
+    Outcome(List<String> failures, String knownFailure) {
+      this.failures = failures;
       this.knownFailure = knownFailure;
-      failures.addAll(detection);
-      failures.addAll(verdict);
     }
 
     boolean passed() {

@@ -20,61 +20,54 @@ final class DiffReport {
 
   static void write(List<Area> areas, Map<String, Outcome> outcomes) throws IOException {
     StringBuilder summary = new StringBuilder();
-    StringBuilder gaps = new StringBuilder();
+    StringBuilder failures = new StringBuilder();
     summary.append("# Case suite report\n\n");
-    summary.append(
-        "| Area | Object | Listed | Not applicable | Cases | Pass | Not detected | Wrong verdict | Failing |\n");
-    summary.append("|---|---|---:|---:|---:|---:|---:|---:|---:|\n");
-    int[] totals = new int[7];
+    summary.append("| Area | Object | Cases | Pass | Known failures | New failures |\n");
+    summary.append("|---|---|---:|---:|---:|---:|\n");
+    int[] totals = new int[4];
     for (Area area : areas) {
       int pass = 0;
       int known = 0;
-      int knownVerdict = 0;
       int failing = 0;
-      StringBuilder areaGaps = new StringBuilder();
+      StringBuilder areaFailures = new StringBuilder();
       for (Case testCase : area.cases.values()) {
         Outcome outcome = outcomes.get(testCase.id());
         if (outcome == null || (outcome.passed() && outcome.knownFailure == null)) {
           pass++;
           continue;
         }
-        if (outcome.passed()) {
-          failing++;
-        } else if (outcome.knownFailure != null && outcome.detection.isEmpty()) {
-          knownVerdict++;
-        } else if (outcome.knownFailure != null) {
+        if (outcome.knownFailure != null && !outcome.passed()) {
           known++;
         } else {
           failing++;
         }
-        areaGaps.append("- `").append(testCase.name).append("`");
+        areaFailures.append("- `").append(testCase.name).append("`");
         if (outcome.passed()) {
-          areaGaps.append(" passes now: remove it from known-failures");
+          areaFailures.append(" passes now: remove it from known-failures");
         } else if (outcome.knownFailure != null) {
-          areaGaps.append(": ").append(outcome.knownFailure);
+          areaFailures.append(": ").append(outcome.knownFailure);
         } else {
-          areaGaps.append(" (not listed as known)");
+          areaFailures.append(" (not listed as known)");
         }
-        areaGaps.append("\n");
-        outcome.failures.forEach(failure -> areaGaps.append("  - ").append(failure).append("\n"));
+        areaFailures.append("\n");
+        outcome.failures.forEach(
+            failure -> areaFailures.append("  - ").append(failure).append("\n"));
       }
-      int[] row = {
-        area.listed.size(), area.skips.size(), area.cases.size(), pass, known, knownVerdict, failing
-      };
+      int[] row = {area.cases.size(), pass, known, failing};
       summary.append("| ").append(area.name).append(" | ").append(area.object);
       for (int i = 0; i < row.length; i++) {
         summary.append(" | ").append(row[i]);
         totals[i] += row[i];
       }
       summary.append(" |\n");
-      if (areaGaps.length() > 0) {
-        gaps.append("\n### ").append(area.name).append("\n\n").append(areaGaps);
+      if (areaFailures.length() > 0) {
+        failures.append("\n### ").append(area.name).append("\n\n").append(areaFailures);
       }
       if (!area.skips.isEmpty()) {
-        gaps.append("\nSkipped rows in ").append(area.name).append(":\n\n");
+        failures.append("\nNot applicable in ").append(area.name).append(":\n\n");
         area.skips.forEach(
             (name, reason) ->
-                gaps.append("- `").append(name).append("`: ").append(reason).append("\n"));
+                failures.append("- `").append(name).append("`: ").append(reason).append("\n"));
       }
     }
     summary.append("| **total** | ");
@@ -82,9 +75,10 @@ final class DiffReport {
       summary.append(" | ").append(total);
     }
     summary.append(" |\n\n");
-    summary.append("Not detected: not seen, seen in the wrong place, or a crash. ");
-    summary.append("Wrong verdict: seen in the right place, classified differently.\n\n## Gaps\n");
-    summary.append(gaps);
+    summary.append(
+        "New failures are not listed in known-failures, or are listed but pass now.\n\n");
+    summary.append("## Known failures\n");
+    summary.append(failures);
 
     Path report = Paths.get("target", "diff-report.md");
     Files.createDirectories(report.getParent());
