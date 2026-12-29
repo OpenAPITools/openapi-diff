@@ -48,7 +48,7 @@ jobs:
         run: ./mvnw -V -B -ntp -ff verify jacoco:report
       - name: Put the diff case report in its folder of the site
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && matrix.java_version == '17' }}
-        run: mkdir -p target/site && cp -r core/target/diff-report target/site/test-suite-coverage
+        run: mkdir -p target/site && cp -r core/target/diff-report target/site/test-cases
       - name: Keep the site for the report job
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && matrix.java_version == '17' }}
         uses: actions/upload-pages-artifact@v5
