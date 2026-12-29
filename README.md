@@ -498,57 +498,23 @@ Then, including your library with the `openapi-diff` module will cause it to be 
 
 # Testing
 
-The tests are meant to govern what the tool does: its behaviour is defined by a set of small
-cases, and the completeness of that set is checked against the official OpenAPI 3.1 JSON Schema
-whenever the tests run.
+What the tool reports is defined by **cases**. A case asks one question: *if this one thing changes in
+an API, what should the tool say?* It has an old document, a new document and the right answer. For
+example, when an optional parameter becomes required, the change is incompatible.
 
-**How behaviour is defined.** A case is a folder with an old document, a new document that
-differs by one edit, and the result a correct tool must report: whether a change is seen, on
-which operations, and whether it is compatible. Expectations state what is right, not what the
-tool does today.
+**[See all cases and their results](https://openapitools.github.io/openapi-diff/test-cases/)**
 
-**What is guaranteed.** The cases are written in OpenAPI 3.1, and a build that runs the tests fails
-unless:
+The official JSON Schema of OpenAPI 3.1 decides which cases must exist, so no object or field can be
+forgotten:
 
-- every object in the official schema is covered;
-- every field of each object is covered, and a case folder is a field from the schema, `ref` (a
-  `$ref` used in place of the object) or `other` (not about one field);
-- every field has the full set of standard cases for its type (for example added, removed and
-  changed for a value), each with a case or a written reason why it does not apply.
-
-So a missing object, field or check cannot go unnoticed. To test new behaviour you add a case.
-The JUnit tests that used to assert on diff results have been removed.
-
-**Limits at the moment.**
-
-- *How two 3.0 documents compare is not tested.* The plan is to convert older versions to 3.1
-  before comparing. The suite tests the 3.1 comparison and the conversions, but the conversion
-  from 3.0 does not exist yet, and today the tool treats 3.0 and 3.1 documents differently.
-- *One list is not checked for completeness:* the cases that compare the same API written in two
-  specification versions.
-- *Cases beyond the standard ones* exist only where someone thought of them.
-- *A case can be wrong.* The build proves that a case exists, not that its documents or its
-  expectation are right, and the cases have not all been reviewed by a person.
-- *Some verdicts rest on conventions that are still open,* for example whether a changed
-  `operationId` is breaking.
-- *Only single edits are covered.* Combined edits are not tested.
-- *Some behaviour is still tested by JUnit tests, not by cases:* recursive and very large schemas,
-  path matching, discriminator values that share a schema, and documents that are not valid.
-  [TESTING.md](TESTING.md) lists them.
-- *Only the default configuration is tested.* Which configuration property controls a verdict is
-  not checked.
-- *Rendering is not covered* by cases. The renderer tests only check that some output is
-  produced.
-- *Nothing in the build stops a new JUnit test for diff behaviour.* That is a convention.
-- *The tool does not pass every case.* Cases it gets wrong are skipped, with a label: not covered
-  yet, bug or won't cover. So a green build means "no new disagreement", not "no disagreement".
-  The report shows the current list.
-
-```bash
-./mvnw -pl core -Dtest='Diff*' test     # run the cases and write the report
+```
+JSON Schema   →   checklist of cases   →   documents and right answer   →   run the tool
 ```
 
-See [TESTING.md](TESTING.md) for what a case is, which cases must exist, and the details.
+A case always states the right answer, even when the tool gets it wrong today. Such a case is skipped
+with a reason, and the page shows it as *not covered yet*, *bug* or *won't cover*.
+
+Found a wrong result? Open an issue, or add a case for it: [TESTING.md](TESTING.md) explains how.
 
 # License
 
