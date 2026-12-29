@@ -203,6 +203,8 @@ Write what is right for clients of the API, with the default configuration.
 | An endpoint, operation or server is removed or moved | `incompatible` |
 | An endpoint, operation, optional input or server is added | `compatible` |
 | A component that no operation uses is added, removed or changed | `compatible` |
+| A webhook or callback is added, or a link is added, removed or changed | `compatible` |
+| A webhook or callback is removed | `incompatible` |
 | Only documentation changes: descriptions, examples, tags, info, `deprecated`, `x-` fields | `metadata` |
 | The document cannot tell | `unknown` |
 

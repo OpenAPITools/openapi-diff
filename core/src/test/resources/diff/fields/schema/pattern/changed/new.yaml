@@ -30,4 +30,4 @@ components:
       properties:
         name:
           type: string
-          pattern: "^[A-Za-z]+$"
+          pattern: "^[0-9]+$"

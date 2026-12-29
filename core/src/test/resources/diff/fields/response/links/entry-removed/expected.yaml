@@ -1,5 +1,5 @@
 changed: true
 operations:
-  GET /pets: incompatible
-result: incompatible
-note: clients following the link lose it; no rule covers links
+  GET /pets: compatible
+result: compatible
+note: a link is only a hint about what to call next; the API still accepts the same requests

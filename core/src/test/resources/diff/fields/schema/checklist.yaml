@@ -583,7 +583,6 @@ skipped:
   pattern:
     - added: "bug: incompatible on both operations; SCHEMA_PATTERN_CHANGED ignores direction and context"
     - removed: "bug: incompatible on both operations; SCHEMA_PATTERN_CHANGED ignores direction and context"
-    - changed: "bug: incompatible on both operations; the new pattern is a strict superset, so the request side is compatible"
   patternProperties:
     - added: "not covered yet: patternProperties is not compared"
     - removed: "not covered yet: patternProperties is not compared"
