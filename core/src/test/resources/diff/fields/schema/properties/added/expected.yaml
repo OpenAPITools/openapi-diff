@@ -3,4 +3,4 @@ operations:
   GET /pets: compatible
   POST /pets: compatible
 result: compatible
-note: "only the optional property tag is declared; adding an optional property is compatible on both sides, as in properties-entry-added"
+note: "only the optional property tag is declared; adding an optional property is compatible on both sides, as in properties/entry-added"
