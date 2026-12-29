@@ -62,7 +62,7 @@ class DiffMetaTest {
   void everyListedCaseHasAFolderOrIsNotApplicable() {
     List<String> missing = new ArrayList<>();
     for (Area area : DiffSuite.areas()) {
-      for (String name : area.listed) {
+      for (String name : area.listed.keySet()) {
         if (!area.cases.containsKey(name) && !area.notApplicable.containsKey(name)) {
           missing.add(area.name + "/" + name);
         }
@@ -76,7 +76,7 @@ class DiffMetaTest {
     List<String> stray = new ArrayList<>();
     for (Area area : DiffSuite.areas()) {
       for (String name : area.cases.keySet()) {
-        if (!area.listed.contains(name)) {
+        if (!area.listed.containsKey(name)) {
           stray.add(area.name + "/" + name + ": not listed under cases");
         }
         if (area.notApplicable.containsKey(name)) {
@@ -85,7 +85,7 @@ class DiffMetaTest {
       }
       area.notApplicable.forEach(
           (name, reason) -> {
-            if (!area.standard.contains(name)) {
+            if (!"".equals(area.listed.get(name))) {
               stray.add(area.name + "/" + name + ": not-applicable is only for standard cases");
             }
             if (reason.isEmpty()) {

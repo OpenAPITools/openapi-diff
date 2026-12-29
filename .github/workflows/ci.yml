@@ -1,6 +1,7 @@
 name: CI
 # Builds and tests every pull request and every push to master or 2.x.
 # On a push, the branch's -SNAPSHOT build is also published once the tests pass.
+# A push to master also puts the diff case report on GitHub Pages.
 on:
   pull_request:
   push:
@@ -45,12 +46,38 @@ jobs:
           restore-keys: ${{ runner.os }}-sonar
       - name: Run tests
         run: ./mvnw -V -B -ntp -ff verify jacoco:report
+      - name: Put the diff case report in its folder of the site
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && matrix.java_version == '17' }}
+        run: mkdir -p target/site && cp -r core/target/diff-report target/site/test-cases
+      - name: Keep the site for the report job
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && matrix.java_version == '17' }}
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: target/site
       - name: Static analysis (Sonar)
         # Fork PRs get no secrets, so they skip this step.
         if: ${{ env.SONAR_TOKEN != '' && matrix.java_version == '17' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./mvnw -B -ntp -ff org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+
+  report:
+    name: Publish diff case report
+    needs: build
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: pages
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages
 
   snapshot:
     name: Publish snapshot

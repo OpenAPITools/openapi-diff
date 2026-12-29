@@ -57,8 +57,17 @@ reported as unchanged.
 ./mvnw -pl core -Dtest=DiffTest -Ddiff=fields/schema/ test    # cases whose path contains this text
 ```
 
-Each case prints `PASS`, `SKIP` or `FAIL`. A green build with many skipped tests is normal. A full run
-writes all skipped cases to `core/target/diff-report.md`.
+Each case prints `PASS`, `SKIP` or `FAIL`. A green build with many skipped tests is normal.
+
+A full run also writes a report to `core/target/diff-report/`: `diff-results.json` with everything
+about the suite, and `index.html`, a page that shows it. Open the page from a web server:
+
+```bash
+python3 -m http.server -d core/target/diff-report
+```
+
+The page for `master` is at https://openapitools.github.io/openapi-diff/test-cases/. Every push
+to `master` updates it.
 
 ## Adding or changing a case
 

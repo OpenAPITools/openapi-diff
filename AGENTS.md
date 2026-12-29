@@ -70,7 +70,7 @@ Git hook:
 # run a single test method (JUnit 5 via Surefire)
 ./mvnw -pl core -Dtest=OpenApiDiffTest#testDiff test
 
-# run the diff case suite (report: core/target/diff-report.md), or a subset of it
+# run the diff case suite (report: core/target/diff-report/), or a subset of it
 ./mvnw -pl core -Dtest='Diff*' test
 ./mvnw -pl core -Dtest=DiffTest -Ddiff=fields/parameter/ test
 ```

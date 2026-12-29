@@ -542,10 +542,10 @@ The JUnit tests that used to assert on diff results have been removed.
 - *Nothing in the build stops a new JUnit test for diff behaviour.* That is a convention.
 - *The tool does not pass every case.* Cases it gets wrong are skipped, with a label: not covered
   yet, bug or won't cover. So a green build means "no new disagreement", not "no disagreement".
-  The current list is in `core/target/diff-report.md` after a run.
+  The report shows the current list.
 
 ```bash
-./mvnw -pl core -Dtest='Diff*' test     # run the cases; report in core/target/diff-report.md
+./mvnw -pl core -Dtest='Diff*' test     # run the cases and write the report
 ```
 
 See [TESTING.md](TESTING.md) for what a case is, which cases must exist, and the details.
