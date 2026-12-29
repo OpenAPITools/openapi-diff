@@ -402,7 +402,7 @@ skipped:
     - single-wrap: "not covered yet: reported as a removed property: allOf is not merged in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
   anchor:
     - ref-target-changed: "not covered yet: crashes with IllegalArgumentException: Invalid ref: #person; $ref to an $anchor is not supported"
-    - renamed: "bug: crashes with IllegalArgumentException: Invalid ref: #person; $ref to an $anchor is not supported"
+    - renamed: "not covered yet: crashes with IllegalArgumentException: Invalid ref: #person; $ref to an $anchor is not supported"
   anyOf:
     - added: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
     - removed: "not covered yet: allOf, anyOf, oneOf and discriminator are not compared in 3.1 documents (only a ComposedSchema is, and the 3.1 parser does not create one)"
@@ -505,7 +505,7 @@ skipped:
     - widened-int32-to-int64: "bug: incompatible on both operations; any format change is treated as a type change regardless of direction"
   id:
     - ref-target-changed: "not covered yet: the parser does not resolve $ref to an $id (urn:pets:...); it looks for a component named like the URN and reports both files invalid"
-    - renamed: "bug: the parser does not resolve $ref to an $id (urn:pets:...); it looks for a component named like the URN and reports both files invalid"
+    - renamed: "not covered yet: the parser does not resolve $ref to an $id (urn:pets:...); it looks for a component named like the URN and reports both files invalid"
   if:
     - added: "not covered yet: if, then and else are not compared"
     - removed: "not covered yet: if, then and else are not compared"
@@ -659,7 +659,7 @@ skipped:
   ref:
     - added: "bug: reported compatible on both operations; the request now accepts less"
     - removed: "bug: reported compatible on both operations; the response may now return anything"
-    - anchor-form: "bug: crashes with IllegalArgumentException: Invalid ref: #person; $ref to an $anchor is not supported"
+    - anchor-form: "not covered yet: crashes with IllegalArgumentException: Invalid ref: #person; $ref to an $anchor is not supported"
     - chain-target-content-changed: "bug: a $ref to a schema that is itself a $ref is resolved one level only"
     - sibling-added: "not covered yet: the parser keeps the keyword next to $ref, but the diff follows the $ref and ignores it (3.0 behaviour); in 3.1 it applies"
     - sibling-removed: "not covered yet: the parser keeps the keyword next to $ref, but the diff follows the $ref and ignores it (3.0 behaviour); in 3.1 it applies"
