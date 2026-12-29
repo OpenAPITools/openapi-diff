@@ -21,7 +21,7 @@ to do when you add or change something. A short summary is in the Testing sectio
 
 ```bash
 ./mvnw -pl core -Dtest='Diff*' test                                # everything, writes the report
-./mvnw -pl core -Dtest=DiffTest -Ddiff=fields/components/schemas/ test     # only cases whose path contains this text
+./mvnw -pl core -Dtest=DiffTest -Ddiff=/content/schema/ test     # only cases whose path contains this text
 ```
 
 Each case prints one line while it runs:
@@ -91,24 +91,24 @@ fields/
   paths/
     path-item/                  /pets
       operation/                get, post, ...
-        responses/              200, 404, default, ...
-  webhooks/
-  components/
-    schemas/                    split by kind of keyword:
+        parameters/
+        requestBody/
+          content/              the Media Type Object
+            schema/             split by kind of keyword:
                                 types, numbers, strings, arrays, objects, composition,
                                 conditional, references, discriminator, xml
-    responses/
-    parameters/
-    examples/
-    requestBodies/
-      content/                  the Media Type Object
-        encoding/
-    headers/
-    securitySchemes/
+            examples/
+            encoding/
+        responses/
+          response/             200, 404, default, ...
+            headers/
+            links/
+        callbacks/
+  webhooks/
+  components/                   entries added, removed, unused, or changed behind a $ref
+    securitySchemes/            can only be defined here
       flows/
         flow/                   implicit, password, ...
-    links/
-    callbacks/
   security/
   tags/
   externalDocs/
@@ -118,13 +118,15 @@ fields/
 Things to know about this layout:
 
 - A folder is named after the field that holds the object. Where the document has a free name or
-  several names, the folder is named after the object: `path-item`, `operation`, `flow`.
-- **An object that can be in many places has one folder.** If `components` has a field for it, it is
-  there. So `components/parameters` has the cases for every parameter, also one written directly in
-  an operation. `content` is under `requestBodies`, but responses, parameters and headers use it too.
+  several names, the folder is named after the object: `path-item`, `operation`, `response`, `flow`.
+- **Objects are where an operation uses them, not under `components`.** `components` and `$ref` are
+  only a way to write a document: the tool compares what the operation ends up with. A case may
+  still use `$ref`, for example to change one schema in a request and a response at once.
+- **An object that can be in many places has one folder.** `schema` and `content` are under
+  `requestBody`, but their cases cover responses too, and `parameters` covers path-level ones.
 - An area folder can hold cases and other areas side by side: `info/` has the case `title-changed/`
   and the area `contact/`. The folder with a `checklist.yaml` is the area.
-- The build checks that every folder is in the right place.
+- The build checks that every folder is named after a field of the object above it.
 - Field cases are written in OpenAPI 3.1; the name of a conversion folder says which
   two versions it compares. The build checks the first line of every
   `old.yaml` and `new.yaml` against the folder it is in.
@@ -135,7 +137,7 @@ Things to know about this layout:
 A case is a folder with exactly three files.
 
 ```
-fields/components/requestBodies/required-set/
+fields/paths/path-item/operation/requestBody/required-set/
   old.yaml         a complete, valid document
   new.yaml         the same document with exactly one edit
   expected.yaml    what a correct tool reports
@@ -233,8 +235,8 @@ one edit to one field. Everything above describes them.
 A schema can appear in many places: in a body, a parameter, a header, the `items` of an array. Two
 kinds of field case cover this together:
 
-- `fields/components/schemas/` tests what each change means, mostly in a body: `max-length-decreased`,
-  `enum-item-removed`;
+- the cases under `content/schema/` test what each change means, mostly in a body:
+  `max-length-decreased`, `enum-item-removed`;
 - every field that holds a schema has a `changed` case, which shows that the tool looks inside
   that field: `schema-changed` of a parameter, `items-changed` of an array. One simple edit is
   enough, usually another `type`.

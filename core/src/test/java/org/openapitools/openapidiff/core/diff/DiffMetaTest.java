@@ -151,10 +151,12 @@ class DiffMetaTest {
           "fields/reference",
           "fields/paths/path-item",
           "fields/paths/path-item/operation",
+          "fields/paths/path-item/operation/responses/response",
           "fields/components/securitySchemes/flows/flow");
 
   /** The Schema Object is split by kind of keyword, so its folder has areas but no checklist. */
-  private static final String SCHEMAS = "fields/components/schemas";
+  private static final String SCHEMAS =
+      "fields/paths/path-item/operation/requestBody/content/schema";
 
   /** The folders follow an OpenAPI document: each is named after a field of the object above it. */
   @Test

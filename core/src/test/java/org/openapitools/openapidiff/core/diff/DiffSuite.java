@@ -118,7 +118,7 @@ final class DiffSuite {
   /** Adds {@code dir} if it is an area, and every area below it. */
   private static void collectAreas(Path dir, List<Path> areas) {
     List<Path> children = directories(dir);
-    // a folder without a checklist may only group areas, as components/schemas does
+    // a folder without a checklist may only group areas, as the schema folder does
     if (Files.isRegularFile(dir.resolve(CHECKLIST_FILE))
         || children.isEmpty()
         || children.stream().anyMatch(DiffSuite::isCase)) {

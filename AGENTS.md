@@ -72,7 +72,7 @@ Git hook:
 
 # run the diff case suite (report: core/target/diff-report.md), or a subset of it
 ./mvnw -pl core -Dtest='Diff*' test
-./mvnw -pl core -Dtest=DiffTest -Ddiff=fields/components/requestBodies/ test
+./mvnw -pl core -Dtest=DiffTest -Ddiff=/operation/parameters/ test
 ```
 
 Notes:
