@@ -232,7 +232,10 @@ documents compare.
 
 - Whether a number is a limit: the schema does not say it, so a person decides.
 - Whether an extra case or a conversion case is missing.
-- Whether a reason or an `expected.yaml` is right.
+- Whether a reason or an `expected.yaml` is right. Some verdicts are still open, for example whether a
+  changed `operationId` is breaking.
+
+Not tested at all: several edits at once, and which configuration property changes a verdict.
 
 ## What stays in JUnit
 
