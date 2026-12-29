@@ -547,7 +547,7 @@ The JUnit tests that used to assert on diff results have been removed.
 ./mvnw -pl core -Dtest='Diff*' test     # run the cases; report in core/target/diff-report.md
 ```
 
-See [TESTING.md](TESTING.md) for the whole picture on one page, then the layout and the file formats.
+See [TESTING.md](TESTING.md) for what a case is, which cases must exist, and the details.
 
 # License
 

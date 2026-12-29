@@ -1,10 +1,26 @@
 # Testing
 
-## The whole picture
+## What a case is
 
-The behaviour of the diff is tested with **cases**. A case is an old document, a new document that
-differs by one edit, and the answer a correct tool must give. The official JSON Schema of OpenAPI 3.1
-decides which cases must exist:
+We test the diff with **cases**. A case asks one question: *if this one thing changes in an API, what
+should the tool say?*
+
+For example: a parameter becomes required.
+
+| | |
+|---|---|
+| **Old document** | `limit` is an optional parameter of `GET /pets` |
+| **New document** | the same, but `limit` is required |
+| **Right answer** | `GET /pets` changed, and the change is incompatible |
+
+A case is a folder with these three things, and its name says what changed: `parameter/required/set`.
+It always states the right answer, even when the tool gets it wrong today.
+
+To test new behaviour you add a case, not a JUnit class.
+
+## Which cases must exist
+
+The official JSON Schema of OpenAPI 3.1 decides that, and the build checks every step:
 
 ```
 1. JSON Schema         objects, fields and their types
@@ -21,20 +37,20 @@ The same steps for one field, `required` of a Parameter:
 1. the schema says it is a boolean;
 2. a boolean can be set or unset, so `parameter/checklist.yaml` must list `set` and `unset`;
 3. the folders `parameter/required/set` and `parameter/required/unset` must exist;
-4. the tool compares the two documents in each, and its answer must match `expected.yaml`.
+4. the tool compares the two documents in each, and must give the right answer.
 
 The build fails when any step does not follow from the one before, so a forgotten object, field or
 case cannot go unnoticed. There are two exceptions, and both need a written reason:
 
 - **not applicable**: the case makes no sense for this field, so it has no folder;
-- **known failure**: the case says what is right, and the tool gets it wrong today. The list of known
-  failures is the list of gaps in the tool.
+- **known failure**: the tool gets the case wrong today. The list of known failures is the list of
+  gaps in the tool.
 
 Two things do not come from the schema. **Extra cases** are added by hand when someone thinks an edit
 is worth testing. **Conversion cases** check that the same API written in two versions of OpenAPI is
 reported as unchanged.
 
-To test new behaviour you add a case, not a JUnit class. The rest of this file has the details.
+The rest of this file has the details.
 
 ## Running
 
@@ -97,7 +113,7 @@ Under `fields/` every level has one meaning, **object / field / case**. So
   it compares. The build checks the first line of every `old.yaml` and `new.yaml`.
 - Nothing else may be in these folders.
 
-## A case
+## The files of a case
 
 A case is a folder with exactly three files.
 
@@ -286,7 +302,7 @@ known-failures:                       # cases the tool gets wrong today, and how
 
 ## What the build checks
 
-`DiffMetaTest` checks steps 1 to 3 of [the whole picture](#the-whole-picture), and `DiffTest` does
+`DiffMetaTest` checks steps 1 to 3 of [the picture above](#which-cases-must-exist), and `DiffTest` does
 step 4. Both run on every build.
 
 | Level | The build fails when |
