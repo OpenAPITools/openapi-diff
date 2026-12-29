@@ -46,11 +46,14 @@ jobs:
           restore-keys: ${{ runner.os }}-sonar
       - name: Run tests
         run: ./mvnw -V -B -ntp -ff verify jacoco:report
-      - name: Keep the diff case report
+      - name: Put the diff case report in its folder of the site
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && matrix.java_version == '17' }}
+        run: mkdir -p target/site && cp -r core/target/diff-report target/site/test-suite-coverage
+      - name: Keep the site for the report job
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && matrix.java_version == '17' }}
         uses: actions/upload-pages-artifact@v5
         with:
-          path: core/target/diff-report
+          path: target/site
       - name: Static analysis (Sonar)
         # Fork PRs get no secrets, so they skip this step.
         if: ${{ env.SONAR_TOKEN != '' && matrix.java_version == '17' }}

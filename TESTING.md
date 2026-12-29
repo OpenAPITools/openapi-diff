@@ -66,7 +66,8 @@ about the suite, and `index.html`, a page that shows it. Open the page from a we
 python3 -m http.server -d core/target/diff-report
 ```
 
-A push to `master` puts the same page on GitHub Pages.
+The page for `master` is at https://openapitools.github.io/openapi-diff/test-suite-coverage/. Every push
+to `master` updates it.
 
 ## Adding or changing a case
 
