@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diff case browser</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sofia+Sans+Condensed:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff,#120d0b);--ink:light-dark(#14100e,#f7efeb);--soft:light-dark(#655a55,#b3a49d);--rule:light-dark(#ddd5d1,#3c2f29);--pale:light-dark(#f5f1ef,#211815);
+ --hot:#ff4a1c;--on-hot:#170a05;
+ --pass:light-dark(#d3efdf,#123c29);--pass-i:light-dark(#0b4a2d,#a9ecc8);
+ --todo:light-dark(#ffe7a8,#4d3903);--todo-i:light-dark(#5b4200,#ffdf8a);
+ --bug:light-dark(#ffd5c9,#5a1d0b);--bug-i:light-dark(#7a1e05,#ffc4b2);}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}
+.g{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header{padding-block:22px 0}
+.top{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,4.4vw,50px)}
+.cov{display:flex;flex-wrap:wrap;gap:14px 26px;color:var(--soft);font-size:15px;line-height:1.25}.cov b{display:block;color:var(--ink);font:800 28px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif}
+#bar{display:flex;gap:3px;margin-top:18px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#bar button{text-align:left;padding:10px 12px;min-height:64px;min-width:92px;line-height:1.15;font-size:15px}
+#bar b{display:block;font:800 27px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif}
+#bar.some button[aria-pressed=false]{opacity:.35}
+.pass{background:var(--pass);color:var(--pass-i)}.bug{background:var(--bug);color:var(--bug-i)}.todo{background:var(--todo);color:var(--todo-i)}.fail{background:var(--ink);color:var(--bg)}.wont{background:var(--rule);color:var(--ink)}#ttl small{display:block;font:400 17px/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--soft)}
+.tools{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-block:12px 0;margin-top:8px}
+#tabs{display:flex;overflow-x:auto;flex:1 1 420px}
+#tabs button{flex:none;padding:0 14px;min-height:46px;font-weight:600}
+#tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}#tabs small{font-weight:400;opacity:.75;margin-left:5px}
+#q{flex:1 1 200px;max-width:340px;font:inherit;min-height:42px;padding:0 12px;border:2px solid var(--rule);background:var(--bg);color:var(--ink);margin-bottom:4px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,40%);gap:28px;align-items:start}
+#map{padding-block:20px 60px}
+.ln{display:grid;grid-template-columns:calc(320px - var(--d)*18px) minmax(0,1fr);gap:4px 12px;margin-left:calc(var(--d)*18px);padding:3px 0 3px 10px;border-left:1px solid var(--rule)}
+.key{font:15px/28px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;padding:0 0 0 18px;text-align:left;align-self:start;position:relative}
+button.key{font-weight:700}.key::before{position:absolute;left:0}button.key::before{content:"▸"}button.key[aria-expanded=true]::before{content:"▾"}button.key:hover{color:light-dark(#c22f06,#ff8a67)}
+.key small{display:inline-block;overflow-wrap:normal;font:14px "Instrument Sans",system-ui,sans-serif;color:var(--soft);margin-left:6px;font-weight:400}.key i{font-style:normal;font-weight:400;color:var(--soft)}
+.o>.key{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--soft)}
+.w{display:block;border:0;margin:0 0 30px;padding:0}.w>.key{padding:0;font:800 22px/1.4 "Sofia Sans Condensed","Arial Narrow",sans-serif;color:var(--ink);display:block;margin-bottom:8px}.w>.key::before{display:none}
+.sum{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);min-height:28px}.mini{display:flex;width:110px;height:12px;flex:none}.mini i{display:block}
+.go{font-size:14px;padding:0 2px;min-height:28px;color:var(--soft);border-bottom:1px solid currentColor;line-height:1.2}.go:hover{color:var(--ink)}
+.intro{margin:0 0 20px;max-width:64ch}
+#gapb{text-align:left;padding:4px 10px;margin:-4px 0;border:2px solid var(--rule);color:var(--soft);line-height:1.25;font-size:15px}#gapb:hover{border-color:var(--ink)}#gapb[aria-pressed=true]{background:var(--bug);color:var(--bug-i);border-color:var(--bug-i)}#gapb[aria-pressed=true] b{color:inherit}
+.gap{color:var(--bug-i);border-color:var(--bug-i)}
+.first{display:inline-flex;gap:4px}.ext{font-size:13px;color:var(--soft);padding:4px 2px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start}
+.chip{font-size:14px;line-height:1.2;padding:6px 9px;min-height:28px;text-align:left}
+.chip{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;overflow-wrap:anywhere}
+#side h2.name{font:700 20px/1.3 ui-monospace,Menlo,Consolas,monospace}.src{font:400 13px ui-monospace,Menlo,Consolas,monospace;color:var(--soft);margin-left:6px}
+.chip:hover{box-shadow:inset 0 0 0 2px currentColor}
+.chip.sel{box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--hot)}
+.na{font-size:14px;line-height:1.2;padding:5px 8px;border:1px dashed var(--rule);color:var(--soft)}
+a{color:inherit}
+#side{position:sticky;top:68px;max-height:calc(100vh - 68px);overflow-y:auto;padding-block:20px 40px;padding-left:24px;border-left:1px solid var(--rule)}
+#side h2{font-size:30px;margin:4px 0 10px;overflow-wrap:anywhere}
+.path{font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.path button{min-width:40px;min-height:40px;border:2px solid var(--rule);font-size:18px;line-height:1}.nav{display:flex;gap:4px;flex:none}
+.tag{display:inline-block;font-weight:600;font-size:15px;padding:4px 10px}
+.where{margin:0 0 12px!important;font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+#side h3{font-size:20px;margin:22px 0 8px}
+#side p{margin:10px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top;overflow-wrap:anywhere}th{font-weight:400;color:var(--soft);font-size:14px}
+pre{margin:0;background:var(--pale);padding:10px 0;overflow-x:auto;font-size:13px;line-height:1.55}
+pre div{padding:0 12px;width:max-content;min-width:100%}pre .p{background:var(--pass);color:var(--pass-i)}pre .m{background:var(--bug);color:var(--bug-i)}pre .k{color:var(--soft)}
+mark{background:var(--hot);color:var(--on-hot);padding:1px 3px}
+.acts{display:flex;gap:20px;margin-bottom:14px}
+.link{border-bottom:2px solid var(--hot);padding:0;font-weight:600;font-size:15px;text-decoration:none}
+td.in{padding-left:18px}#side .ok,#side .no{width:24px;text-align:right;padding-right:0;font-weight:600}.ok{color:var(--pass-i)}.no{color:var(--bug-i)}
+#side .msg{margin-top:4px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.why{margin-top:14px;padding:10px 12px;font-size:15px}.why b,.why span{display:block;overflow-wrap:anywhere}.why b{font-weight:600}.why span{margin-top:2px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px}
+#close{display:none}
+@media(max-width:860px){main{display:block}#side{display:none;position:fixed;inset:0;max-height:none;z-index:20;background:var(--bg);border:0;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 40px}#side.open{display:block}#close{display:inline-block}.ln{grid-template-columns:minmax(0,1fr);--s:9px;margin-left:calc(var(--d)*9px)}#bar{flex-wrap:wrap}#bar button{flex:1 1 92px!important}.tools{position:static}}
+</style>
+</head>
+<body>
+<header class="g">
+  <div class="top"><h1 id="ttl">Loading the cases</h1><div class="cov" id="cov"></div></div>
+  <div id="bar" role="group" aria-label="Filter by result"></div>
+</header>
+<div class="tools g"><div id="tabs" role="tablist"></div><input id="q" type="search" placeholder="Find a field or case" aria-label="Find a field or case"></div>
+<main class="g"><div id="map"></div><aside id="side" aria-live="polite"></aside></main>
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ST={pass:['Pass','the tool gives the right answer'],todo:['Not covered yet','skipped: the tool does not support this; we add it'],bug:['Bug','skipped: the tool supports this, but the answer is wrong; we fix it'],wont:["Won't cover",'skipped: we decided not to support this'],fail:['Failing','wrong but not skipped, or skipped but passes now']};
+let D,T=[],N=[],C=[],st={tab:'fields',gap:false,f:[],q:'',open:[],id:'fields/parameter/required/set'};
+
+const slug=id=>'case-'+id.replace(/[^A-Za-z0-9]+/g,'-');
+const hit=c=>(!st.f.length||st.f.includes(c.s))&&(!st.q||(c.id+' '+c.d+' '+c.n).toLowerCase().includes(st.q.toLowerCase()));
+
+function top(){const n=k=>C.filter(c=>c.s===k).length;
+  $('ttl').innerHTML=`${C.length} cases<small>${n('pass')} pass, ${C.length-n('pass')-n('fail')} skipped${n('fail')?`, ${n('fail')} failing`:''}</small>`;
+  const all=N.filter(n=>n.field&&n.k!=='extension').length,gaps=N.filter(n=>n.gap).length;
+  $('cov').innerHTML=`<div><b>${all-gaps} of ${all}</b>OpenAPI 3.1 fields have a case<br>or a reason not to</div><div><b>${C.filter(c=>c.std).length} + ${C.filter(c=>c.tb==='fields'&&!c.std).length}</b>standard cases<br>+ extra, added by hand</div><button id="gapb" aria-pressed="false"><b>${gaps} missing cases</b>show fields without a case</button>`;
+  $('bar').innerHTML=Object.entries(ST).filter(([k])=>k!=='fail'||n(k)).map(([k,[t,d]])=>`<button class="${k}" data-s="${k}" aria-pressed="false" title="${d}" style="flex:${n(k)} 1 0;min-width:112px"><b>${n(k)}</b>${t}</button>`).join('')}
+function map(){const vis=C.map(hit);
+  $('bar').classList.toggle('some',!!st.f.length);
+  document.querySelectorAll('#bar button').forEach(b=>b.setAttribute('aria-pressed',st.f.includes(b.dataset.s)));
+  $('gapb').setAttribute('aria-pressed',st.gap);const T0=T.find(t=>t.k===st.tab);
+  $('tabs').innerHTML=T.map(t=>`<button role="tab" aria-selected="${t.k===st.tab}" data-t="${t.k}">${esc(t.k)}<small>${C.filter((c,i)=>vis[i]&&c.tb===t.k).length}</small></button>`).join('');
+  const all=!st.f.length&&!st.q&&!st.gap,hasGap=n=>n.gap||(n.ch||[]).some(hasGap),sub=n=>[...n.c,...(n.ch||[]).flatMap(sub)];
+  const chip=i=>`<button class="chip ${C[i].s}${C[i].id===st.id?' sel':''}" data-i="${i}" title="${esc(C[i].id)}: ${ST[C[i].s][0]}">${esc(base(C[i].id))}</button>`;
+  const line=n=>{const own=n.c.filter(i=>vis[i]),deep=n.ch?n.ch.flatMap(sub).filter(i=>vis[i]):[];if(st.gap?!hasGap(n):!all&&!own.length&&!deep.length)return'';
+    const open=n.ch&&(st.gap?n.ch.some(hasGap):all?st.open.includes(n.i):deep.length),mark=n.o?'':':',key=`${esc(n.k)}${mark}${n.t&&n.t!==n.k?`<small>${esc(n.t)}</small>`:''}`;
+    let x=st.gap?'':own.filter(i=>C[i].std||C[i].tb!=='fields').map(chip).join('')+(own.some(i=>!C[i].std&&C[i].tb==='fields')?own.filter(i=>!C[i].std).map((i,j)=>j?chip(i):`<span class="first"><span class="ext">extra</span>${chip(i)}</span>`).join(''):'');if(st.gap&&n.gap)x='<span class="na gap">no case yet</span>';
+    if(all){if(n.na.length)x+=`<span class="na" title="${esc(n.na.map(([k,w])=>k+': '+w).join('\n'))}">${esc(n.na.map(v=>v[0]).join(', '))}: not applicable</span>`;
+      if(n.go!==undefined)x+=`<button class="go" data-go="${n.go}">${esc(n.def)}, shown under ${esc([...up(n.go).slice(-1).map(i=>N[i].k),N[n.go].k].join(' / '))}</button>`;
+      if(n.gap)x+='<span class="na gap">no case yet</span>'}
+    if(n.ch&&!open&&!st.gap){const p=deep.filter(i=>C[i].s==='pass').length;x+=`<span class="sum"><span class="mini">${Object.keys(ST).map(k=>`<i class="${k}" style="flex:${deep.filter(i=>C[i].s===k).length}"></i>`).join('')}</span>${p} of ${deep.length} inside pass</span>`}
+    return`<div class="ln${n.o?' o':''}${n.w?' w':''}" id="n${n.i}" style="--d:${n.d}">${n.ch?`<button class="key" data-n="${n.i}" aria-expanded="${!!open}">${key}</button>`:`<span class="key">${key}</span>`}<div class="chips">${x}</div></div>`+(open?n.ch.map(line).join(''):'')};
+  $('map').innerHTML=`<p class="intro">${esc(T0.n)}</p>`+(st.tab==='fields'?`<div class="acts"><button class="link" data-all="1">Open everything</button><button class="link" data-all="0">Close everything</button></div>`:'')+(T0.tree.map(line).join('')||(st.gap?'<p>No missing cases on this tab.</p>':'<p>No case matches. Clear the search or the result filter.</p>'))}
+const up=(id,l=T.flatMap(t=>t.tree),p=[])=>{for(const n of l){if(n.i===id)return p;const r=n.ch&&up(id,n.ch,[...p,n.i]);if(r)return r}return null};
+const reveal=id=>{for(const i of up(id)||[])if(!st.open.includes(i))st.open.push(i)};
+const base=id=>id.split('/').pop();
+// expected.yaml row by row: [key, its value, the tool's value, is it right]; the tool's value is null when it gave no answer
+function answer(c){const e=c.expected,t=c.tool,list=l=>l?.length?l.join(', '):'[]',ops=o=>Array.isArray(o)?Object.fromEntries(o.map(k=>[k,'changed'])):o||{};
+  const row=(k,x,y)=>[k,String(x),t?String(y):null,x===y],r=[row('changed',e.changed,t?.changed)],want=ops(e.operations),got=ops(t?.operations),names=[...new Set([...Object.keys(want),...Object.keys(got)])].sort();
+  if(names.length)r.push(['operations','',t?'':null,null],...names.map(k=>row('  '+k,want[k]||'–',got[k]||'–')));
+  for(const k of['added','removed'])if(e[k]||t?.[k].length)r.push(row(k,list(e[k]),list(t?.[k])));
+  if(e.result)r.push(row('result',e.result,t?.result));
+  return r}
+// the lines of both documents: [' ', '-' or '+', text]
+function edit(a,b){a=a.trimEnd().split('\n');b=b.trimEnd().split('\n');const L=Array.from({length:a.length+1},()=>new Uint16Array(b.length+1)),r=[];
+  for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  for(let i=0,j=0;i<a.length||j<b.length;)if(i<a.length&&j<b.length&&a[i]===b[j]){r.push([' ',a[i++]]);j++}else if(i<a.length&&(j===b.length||L[i+1][j]>=L[i][j+1]))r.push(['-',a[i++]]);else r.push(['+',b[j++]]);
+  return r}
+function side(open){const c=C.find(c=>c.id===st.id);if(!c)return;const e=c.expected,path=c.id.split('/'),own=c.tb==='conversions'?1:2;
+  const rows=answer(c),tool=!!c.tool;
+  const mark=k=>k===null?'<td></td>':k?'<td class="ok" aria-label="right">✓</td>':'<td class="no" aria-label="wrong">✗</td>';
+  const t=`<table><tr><th></th><th>expected</th>${tool?'<th>tool</th><th></th>':''}</tr>${rows.map(([k,x,y,ok])=>`<tr><td${k[0]===' '?' class="in"':''}>${esc(k.trim())}</td><td>${esc(x)}</td>${tool?`<td>${esc(y)}</td>${mark(ok)}`:''}</tr>`).join('')}</table>`
+    +c.messages.map(m=>`<p class="msg">${esc(m)}</p>`).join('')+(e.note?`<p>${esc(e.note)}</p>`:'');
+  const lines=edit(c.old,c.new),ch=lines.map((l,j)=>l[0]!==' '?j:-1).filter(j=>j>=0),keep=j=>st.full||ch.some(x=>Math.abs(x-j)<=3);let gap=false;
+  const y=lines.map((l,j)=>{if(!keep(j)){if(gap)return'';gap=true;return'<div class="k">  ...</div>'}gap=false;return`<div class="${l[0]==='+'?'p':l[0]==='-'?'m':''}">${esc(l.join(' '))}</div>`}).join('');
+  $('side').innerHTML=`<div class="path"><span>${esc(path.slice(0,-own).join(' / '))}</span><span class="nav"><button id="prev" aria-label="Previous case">←</button><button id="nxt" aria-label="Next case">→</button><button id="close" aria-label="Close">×</button></span></div>
+  <h2 class="name">${esc(path.slice(-own).join(' / '))}</h2>${c.d?`<p>${esc(c.d)}</p>`:''}
+  <div class="why ${c.s}"><b>${c.status==='skipped'?'skipped: '+c.label:c.status}</b>${c.n?`<span>${esc(c.n)}</span>`:''}</div>
+  <h3>Edit</h3><pre>${y}</pre><p><button class="link" id="full">${st.full?'Show only the edit':'Show the whole document'}</button></p>
+  <h3>Answer</h3>${t}
+  <div class="foot"><a class="link" href="https://github.com/OpenAPITools/openapi-diff/tree/master/core/src/test/resources/diff/${encodeURI(c.id)}">Open on GitHub</a></div>`;
+  if(open){$('side').classList.add('open');$('side').scrollTop=0}}
+function pick(id,scroll){st.id=id;const c=C.find(c=>c.id===id);st.full=false;st.tab=c.tb;reveal(c.x);map();side(true);
+  try{history.replaceState(null,'','#'+slug(id))}catch{location.hash=slug(id)}
+  if(scroll)document.querySelector('.chip.sel')?.scrollIntoView({block:'nearest'})}
+function move(d){const l=[...document.querySelectorAll('.chip')].map(b=>C[b.dataset.i].id);if(!l.length)return;const i=l.indexOf(st.id);pick(l[i<0?0:(i+d+l.length)%l.length],true)}
+$('bar').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.s;st.gap=false;st.f=st.f.includes(s)?st.f.filter(x=>x!==s):[...st.f,s];map()};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){st.tab=b.dataset.t;map()}};
+$('q').oninput=e=>{st.q=e.target.value.trim();st.gap=false;map()};
+$('cov').onclick=e=>{if(!e.target.closest('#gapb'))return;st.gap=!st.gap;if(st.gap){st.f=[];st.q='';$('q').value='';st.tab='fields'}map()};
+$('map').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.i)return pick(C[d.i].id);
+  if(d.n){const i=+d.n;st.open=st.open.includes(i)?st.open.filter(x=>x!==i):[...st.open,i]}
+  if(d.all)st.open=d.all==='1'?N.filter(n=>n?.ch).map(n=>n.i):[];
+  if(d.go){const i=+d.go;reveal(i);if(!st.open.includes(i))st.open.push(i)}
+  map();if(d.go)$('n'+d.go).scrollIntoView({block:'center'});if(d.n)document.querySelector(`[data-n="${d.n}"]`)?.focus({preventScroll:true})};
+$('side').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='prev')move(-1);if(b.id==='nxt')move(1);if(b.id==='close')$('side').classList.remove('open');if(b.id==='full'){st.full=!st.full;side()}};
+addEventListener('keydown',e=>{if(e.target.id==='q')return;if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);if(e.key==='Escape')$('side').classList.remove('open')});
+const byHash=()=>C.find(c=>'#'+slug(c.id)===location.hash);
+addEventListener('hashchange',()=>{const c=byHash();if(c&&c.id!==st.id)pick(c.id,true)});
+// An object that is used in several places is shown in full at one of them, and linked from the others. Without a place here it is the first one.
+const HOME={'path-item':'paths/path',operation:'path-item/get',parameter:'operation/parameters','request-body':'operation/requestBody','media-type':'request-body/content',schema:'media-type/schema',example:'media-type/examples',response:'responses/status-code',header:'response/headers',link:'response/links',callbacks:'operation/callbacks','oauth-flow':'oauth-flows/implicit',server:'openapi/servers','external-documentation':'openapi/externalDocs','security-requirement':'openapi/security'};
+const SHAPE={scalar:'value','scalar or array':'value or list',array:'list','array of schemas':'list of schemas',object:'',schema:'schema'};
+function tree(){const placed={},cases={},na={};
+  const node=o=>{const n={i:N.length,k:'',t:'',c:[],na:[],d:0,...o};N.push(n);return n},title=o=>D.areas['fields/'+o]?.title||o;
+  C.forEach((c,i)=>{const key=c.id.slice(0,c.id.lastIndexOf('/'));(cases[key]||=[]).push(i)});
+  for(const[area,a]of Object.entries(D.areas))for(const[name,why]of Object.entries(a['not-applicable'])){const[f,k]=name.split('/');(na[area+'/'+f]||=[]).push([k,why])}
+  const own=(n,key)=>{n.c=cases[key]||[];n.na=na[key]||[];n.c.forEach(i=>C[i].x=n.i);return n};
+  const object=(o,d)=>{const fields=D.objects[o],pre='fields/'+o+'/',more=Object.keys(cases).filter(k=>k.startsWith(pre)&&!(k.slice(pre.length)in fields)).map(k=>k.slice(pre.length));
+    return[...Object.keys(fields),...more].map(f=>{const{type,holds}=fields[f]||{},n=own(node({k:f,t:SHAPE[type]??type??'',d,field:f in fields,o:+(f==='other')}),pre+f);
+      n.gap=n.field&&!n.c.length&&!n.na.length;
+      if(holds&&D.objects[holds]){n.def=title(holds);
+        if(!placed[holds]&&(HOME[holds]||o+'/'+f)===o+'/'+f){placed[holds]=n;n.ch=object(holds,d+1)}else if(holds!==o)n.to=holds}
+      return n})};
+  placed.openapi={};const doc=object('openapi',0);
+  for(const o in D.objects)if(!placed[o]){const n=placed[o]=node({k:o,o:1});n.ch=object(o,1);doc.push(n)}
+  N.forEach(n=>{if(n.to)n.go=placed[n.to].i});
+  T=[{k:'fields',n:'One edit to one field, laid out as an OpenAPI document.',tree:doc},
+    {k:'conversions',n:'One API written in an older and a newer version of OpenAPI. The right answer is always: nothing changed.',tree:Object.keys(D.areas).filter(a=>a.startsWith('conversions/')).map(a=>own(node({k:D.areas[a].title,o:1,w:1}),a))}]}
+async function start(){
+  try{D=await(await fetch('diff-results.json')).json()}
+  catch{$('ttl').textContent='The results could not be loaded';$('map').textContent='This page reads diff-results.json next to it, so open it from a web server, not as a local file.';return}
+  const S={'not covered yet':'todo',bug:'bug',"won't cover":'wont'};
+  C=D.cases.map(c=>({...c,id:c.case,tb:c.case.split('/')[0],d:c.description,n:c.reason||'',std:c.case.startsWith('fields/')&&!c.description,s:c.status==='skipped'?S[c.label]:c.status}));
+  tree();const c=byHash();if(c)st.id=c.id;const now=C.find(c=>c.id===st.id)||C[0];st.id=now.id;st.tab=now.tb;reveal(now.x);
+  top();map();side(!!c);if(c)document.querySelector('.chip.sel')?.scrollIntoView({block:'center'})}
+start();
+}
+</script>
+</body>
+</html>

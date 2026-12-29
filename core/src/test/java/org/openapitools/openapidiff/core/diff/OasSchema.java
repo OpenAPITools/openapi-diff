@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -47,19 +48,21 @@ final class OasSchema {
 
   private static final List<String> KEYWORD_FILES =
       Arrays.asList(
-          "json-schema-core",
+          "json-schema-validation",
           "json-schema-applicator",
           "json-schema-unevaluated",
-          "json-schema-validation",
           "json-schema-format-annotation",
           "json-schema-content",
           "json-schema-meta-data",
-          "oas-3.1-meta");
+          "oas-3.1-meta",
+          "json-schema-core");
 
   /** Object name to the folder names of its fields, each with its shape. */
   private final Map<String, Map<String, String>> fields = new TreeMap<>();
-  /** Object name to its patterned fields, written as the schema writes them. */
-  private final Map<String, Set<String>> patterns = new TreeMap<>();
+  /** Object name to the folder names of its fields, each with the object it holds, if any. */
+  private final Map<String, Map<String, String>> nested = new TreeMap<>();
+  /** Object name to its patterned fields, as the schema writes them, and the object they hold. */
+  private final Map<String, Map<String, String>> patterns = new TreeMap<>();
 
   static OasSchema load() {
     OasSchema schema = new OasSchema();
@@ -89,15 +92,17 @@ final class OasSchema {
       schema.collect(name, meta.path("$defs").path(name), meta);
     }
     // the schema describes this rule in words only
-    schema.patterns.get(SCHEMA_OBJECT).add("^x-");
+    schema.patterns.get(SCHEMA_OBJECT).put("^x-", "");
     schema.patterns.forEach(
-        (object, names) -> names.forEach(pattern -> schema.nameFreeField(object, pattern)));
+        (object, names) ->
+            names.forEach((pattern, holds) -> schema.nameFreeField(object, pattern, holds)));
     return schema;
   }
 
   /** Fields whose name is up to the author have no name in the schema, so we give them one. */
-  private void nameFreeField(String object, String pattern) {
+  private void nameFreeField(String object, String pattern, String holds) {
     Map<String, String> objectFields = fields.get(object);
+    Set<String> named = new TreeSet<>(objectFields.keySet());
     if (pattern.equals("^x-")) {
       objectFields.put("extension", "scalar");
     } else if (object.equals("paths")) {
@@ -112,6 +117,9 @@ final class OasSchema {
       throw new IllegalStateException(
           "Give the free-form field " + pattern + " of " + object + " a folder name");
     }
+    objectFields.keySet().stream()
+        .filter(field -> !named.contains(field))
+        .forEach(field -> nested.get(object).put(field, holds));
   }
 
   Set<String> objects() {
@@ -128,27 +136,37 @@ final class OasSchema {
     return fields.getOrDefault(object, Collections.emptyMap());
   }
 
+  /** The object that a field holds, directly or as the entries of a list or map; or empty. */
+  String nested(String object, String field) {
+    return nested.get(object).getOrDefault(field, "");
+  }
+
   /** Adds the fields of {@code node}, and of every part of the schema that extends it. */
   private void collect(String object, JsonNode node, JsonNode file) {
-    Map<String, String> objectFields = fields.computeIfAbsent(object, name -> new TreeMap<>());
-    Set<String> objectPatterns = patterns.computeIfAbsent(object, name -> new TreeSet<>());
+    Map<String, String> objectFields =
+        fields.computeIfAbsent(object, name -> new LinkedHashMap<>());
+    Map<String, String> objectNested = nested.computeIfAbsent(object, name -> new TreeMap<>());
+    Map<String, String> objectPatterns = patterns.computeIfAbsent(object, name -> new TreeMap<>());
     node.path("properties")
         .fields()
         .forEachRemaining(
-            field ->
-                objectFields.putIfAbsent(
-                    field.getKey().replace("$", ""), shape(field.getValue(), file)));
+            field -> {
+              String name = field.getKey().replace("$", "");
+              objectFields.putIfAbsent(name, shape(field.getValue(), file));
+              objectNested.putIfAbsent(name, holds(field.getValue(), file));
+            });
     node.path("patternProperties")
-        .fieldNames()
+        .fields()
         .forEachRemaining(
-            pattern -> {
+            entry -> {
+              String pattern = entry.getKey();
               // the Components Object repeats its field names as a pattern
               if (objectFields.keySet().stream().noneMatch(name -> name.matches(pattern))) {
-                objectPatterns.add(pattern);
+                objectPatterns.put(pattern, holds(entry.getValue(), file));
               }
             });
     if (node.path("additionalProperties").isObject()) {
-      objectPatterns.add(ANY_NAME);
+      objectPatterns.put(ANY_NAME, holds(node.path("additionalProperties"), file));
     }
     if (node.has("$ref")) {
       collect(object, target(node, file), file);
@@ -190,6 +208,30 @@ final class OasSchema {
       return field.has("additionalProperties") || field.has("patternProperties") ? "map" : "object";
     }
     return "scalar";
+  }
+
+  private static String holds(JsonNode field, JsonNode file) {
+    if (field.has("$dynamicRef")) {
+      return SCHEMA_OBJECT;
+    }
+    if (field.has("$ref")) {
+      String ref = field.path("$ref").asText();
+      String name = ref.substring(ref.lastIndexOf('/') + 1).replace(REFERENCE_SUFFIX, "");
+      boolean keyword = file.path("$id").asText().contains("json-schema.org");
+      if (keyword || SHARED_PARTS.contains(name)) {
+        return holds(target(field, file), file);
+      }
+      if (ref.contains("/" + OAUTH_FLOWS + "/")) {
+        return OAUTH_FLOW;
+      }
+      return "external-docs".equals(name) ? "external-documentation" : name;
+    }
+    for (String entries : Arrays.asList("items", "additionalProperties")) {
+      if (field.path(entries).isObject()) {
+        return holds(field.path(entries), file);
+      }
+    }
+    return "";
   }
 
   /** What a {@code $ref} inside the same file points at. */

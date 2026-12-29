@@ -13,6 +13,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -145,7 +146,8 @@ final class DiffSuite {
               if (!isFieldFolder(fields, field)) {
                 area.problems.add("cases: " + field + " is not a field of this object");
               }
-              cases.forEach((name, description) -> area.list(field + "/" + name, description));
+              cases.forEach(
+                  (name, description) -> area.listed.put(field + "/" + name, description));
               checkStandardCases(area, field, fields.get(field), cases);
             });
     fields.keySet().stream()
@@ -211,7 +213,7 @@ final class DiffSuite {
               if (description.isEmpty()) {
                 area.problems.add("cases: " + name + " needs a description");
               }
-              area.list(name, description);
+              area.listed.put(name, description);
             });
     area.skipped.putAll(texts(area, checklist.path("skipped"), "skipped"));
     for (Path caseDir : directories(dir)) {
@@ -246,7 +248,7 @@ final class DiffSuite {
   /** Reads one section: field, then a list of cases. */
   private static Map<String, Map<String, String>> byField(
       Area area, JsonNode checklist, String section) {
-    Map<String, Map<String, String>> result = new TreeMap<>();
+    Map<String, Map<String, String>> result = new LinkedHashMap<>();
     JsonNode node = checklist.path(section);
     if (!node.isMissingNode() && !node.isObject()) {
       area.problems.add(section + " must name the field, then list its cases");
@@ -262,7 +264,7 @@ final class DiffSuite {
 
   /** Reads {@code - case} or {@code - case: text}; the text is empty when there is none. */
   private static Map<String, String> texts(Area area, JsonNode list, String where) {
-    Map<String, String> result = new TreeMap<>();
+    Map<String, String> result = new LinkedHashMap<>();
     if (list.isMissingNode()) {
       return result;
     }
@@ -332,6 +334,7 @@ final class DiffSuite {
     if (!expected.path("changed").isBoolean()) {
       testCase.problems.add(EXPECTED_FILE + ": 'changed' (true or false) is required");
     }
+    testCase.expected = expected;
     testCase.changed = expected.path("changed").asBoolean();
     loadOperations(testCase, expected.path("operations"));
     loadVerdict(testCase, expected);
@@ -443,12 +446,10 @@ final class DiffSuite {
     final Path dir;
     final String name;
     String object = "";
-    /** Every case the checklist lists. */
-    final Set<String> listed = new TreeSet<>();
-    /** The listed cases without a description. */
-    final Set<String> standard = new TreeSet<>();
+    /** Every case the checklist lists, in that order, with its description. */
+    final Map<String, String> listed = new LinkedHashMap<>();
     /** Case name to the reason no case is needed. */
-    final Map<String, String> notApplicable = new TreeMap<>();
+    final Map<String, String> notApplicable = new LinkedHashMap<>();
     /** Case name to its label and the reason, see {@link DiffSuite#SKIP_LABELS}. */
     final Map<String, String> skipped = new TreeMap<>();
 
@@ -461,13 +462,6 @@ final class DiffSuite {
     final String oldFirstLine;
     /** What the first line of every new.yaml in this area starts with. */
     final String newFirstLine;
-
-    private void list(String name, String description) {
-      listed.add(name);
-      if (description.isEmpty()) {
-        standard.add(name);
-      }
-    }
 
     Area(Path dir) {
       this.dir = dir;
@@ -494,6 +488,9 @@ final class DiffSuite {
     final Path dir;
     /** {@code <field>/<case>}, or only the case for a conversion. */
     final String name;
+
+    /** The content of {@code expected.yaml}. */
+    JsonNode expected;
 
     boolean changed;
     Set<String> operations = new TreeSet<>();

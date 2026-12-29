@@ -1,89 +1,105 @@
 package org.openapitools.openapidiff.core.diff;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.openapitools.openapidiff.core.diff.DiffSuite.Area;
 import org.openapitools.openapidiff.core.diff.DiffSuite.Case;
+import org.openapitools.openapidiff.core.diff.DiffTest.Answer;
 import org.openapitools.openapidiff.core.diff.DiffTest.Outcome;
 
 /**
- * Writes {@code target/diff-report.md}: per area, what is covered and where the tool falls short.
+ * Writes {@code target/diff-report/}: {@code diff-results.json} with everything there is to know
+ * about the suite, and the page that shows it.
  */
 final class DiffReport {
+
+  private static final String PAGE = "index.html";
+  private static final ObjectMapper JSON = new ObjectMapper();
 
   private DiffReport() {}
 
   static void write(List<Area> areas, Map<String, Outcome> outcomes) throws IOException {
-    StringBuilder summary = new StringBuilder();
-    StringBuilder failures = new StringBuilder();
-    summary.append("# Case suite report\n\n");
-    summary.append(
-        "| Area | Object | Cases | Pass | Not covered yet | Bug | Won't cover | Failing |\n");
-    summary.append("|---|---|---:|---:|---:|---:|---:|---:|\n");
-    int[] totals = new int[6];
+    ObjectNode results = JSON.createObjectNode();
+    addObjects(results.putObject("objects"));
+    ObjectNode areaNodes = results.putObject("areas");
+    ArrayNode caseNodes = results.putArray("cases");
     for (Area area : areas) {
-      int pass = 0;
-      int[] skipped = new int[DiffSuite.SKIP_LABELS.size()];
-      int failing = 0;
-      StringBuilder areaFailures = new StringBuilder();
-      for (Case testCase : area.cases.values()) {
-        Outcome outcome = outcomes.get(testCase.id());
-        if (outcome == null || (outcome.passed() && outcome.skipReason == null)) {
-          pass++;
-          continue;
+      ObjectNode areaNode = areaNodes.putObject(area.name).put("title", area.object);
+      areaNode.set("not-applicable", JSON.valueToTree(area.notApplicable));
+      Set<String> names = new LinkedHashSet<>(area.listed.keySet());
+      names.addAll(area.cases.keySet());
+      for (String name : names) {
+        Case testCase = area.cases.get(name);
+        if (testCase != null && outcomes.containsKey(testCase.id())) {
+          addCase(caseNodes.addObject(), testCase, outcomes.get(testCase.id()));
         }
-        if (outcome.skipReason != null && !outcome.passed()) {
-          for (int i = 0; i < skipped.length; i++) {
-            skipped[i] += outcome.skipReason.startsWith(DiffSuite.SKIP_LABELS.get(i)) ? 1 : 0;
-          }
-        } else {
-          failing++;
-        }
-        areaFailures.append("- `").append(testCase.name).append("`");
-        if (outcome.passed()) {
-          areaFailures.append(" passes now: remove it from skipped");
-        } else if (outcome.skipReason != null) {
-          areaFailures.append(": ").append(outcome.skipReason);
-        } else {
-          areaFailures.append(" fails, and is not listed under skipped");
-        }
-        areaFailures.append("\n");
-        outcome.failures.forEach(
-            failure -> areaFailures.append("  - ").append(failure).append("\n"));
-      }
-      int[] row = {area.cases.size(), pass, skipped[0], skipped[1], skipped[2], failing};
-      summary.append("| ").append(area.name).append(" | ").append(area.object);
-      for (int i = 0; i < row.length; i++) {
-        summary.append(" | ").append(row[i]);
-        totals[i] += row[i];
-      }
-      summary.append(" |\n");
-      if (areaFailures.length() > 0) {
-        failures.append("\n### ").append(area.name).append("\n\n").append(areaFailures);
-      }
-      if (!area.notApplicable.isEmpty()) {
-        failures.append("\nNot applicable in ").append(area.name).append(":\n\n");
-        area.notApplicable.forEach(
-            (name, reason) ->
-                failures.append("- `").append(name).append("`: ").append(reason).append("\n"));
       }
     }
-    summary.append("| **total** | ");
-    for (int total : totals) {
-      summary.append(" | ").append(total);
-    }
-    summary.append(" |\n\n");
-    summary.append("Failing: wrong but not listed under skipped, or listed but passes now.\n\n");
-    summary.append("## Skipped\n");
-    summary.append(failures);
 
-    Path report = Paths.get("target", "diff-report.md");
-    Files.createDirectories(report.getParent());
-    Files.write(report, summary.toString().getBytes(StandardCharsets.UTF_8));
+    Path target = Files.createDirectories(Paths.get("target", "diff-report"));
+    JSON.writerWithDefaultPrettyPrinter()
+        .writeValue(target.resolve("diff-results.json").toFile(), results);
+    try (InputStream page = DiffReport.class.getResourceAsStream("/diff-report/" + PAGE)) {
+      Files.copy(page, target.resolve(PAGE), StandardCopyOption.REPLACE_EXISTING);
+    }
+  }
+
+  /** The objects of the specification, their fields, and the object that each field holds. */
+  private static void addObjects(ObjectNode objects) {
+    for (String object : DiffSuite.SCHEMA.objects()) {
+      ObjectNode fields = objects.putObject(object);
+      DiffSuite.SCHEMA
+          .fields(object)
+          .forEach(
+              (field, shape) ->
+                  fields
+                      .putObject(field)
+                      .put("type", shape)
+                      .put("holds", DiffSuite.SCHEMA.nested(object, field)));
+    }
+  }
+
+  private static void addCase(ObjectNode node, Case testCase, Outcome outcome) throws IOException {
+    boolean skipped = outcome.skipReason != null;
+    node.put("case", testCase.id());
+    node.put("status", outcome.passed() == skipped ? "fail" : skipped ? "skipped" : "pass");
+    node.put("description", testCase.area.listed.getOrDefault(testCase.name, ""));
+    if (skipped) {
+      String[] parts = outcome.skipReason.split(": ", 2);
+      node.put("label", parts[0]).put("reason", parts[parts.length - 1]);
+    }
+    node.put("old", read(testCase.oldSpec()));
+    node.put("new", read(testCase.newSpec()));
+    node.set("expected", testCase.expected);
+    if (outcome.answer != null) {
+      addAnswer(node.putObject("tool"), outcome.answer);
+    }
+    node.set("messages", JSON.valueToTree(outcome.messages));
+  }
+
+  private static void addAnswer(ObjectNode node, Answer answer) {
+    node.put("changed", answer.changed);
+    ObjectNode operations = node.putObject("operations");
+    answer.operations.forEach((name, result) -> operations.put(name, result.getValue()));
+    node.set("added", JSON.valueToTree(new ArrayList<>(answer.added)));
+    node.set("removed", JSON.valueToTree(new ArrayList<>(answer.removed)));
+    node.put("result", answer.result.getValue());
+  }
+
+  private static String read(Path file) throws IOException {
+    return Files.exists(file) ? new String(Files.readAllBytes(file), StandardCharsets.UTF_8) : "";
   }
 }

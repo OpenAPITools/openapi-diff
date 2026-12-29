@@ -68,12 +68,9 @@ class DiffTest {
   }
 
   private static void run(Case testCase) {
-    String skipReason = testCase.area.skipped.get(testCase.name);
-    List<String> failures = check(testCase);
-    if (failures.isEmpty()) {
-      failures = checkVerdict(testCase);
-    }
-    Outcome outcome = new Outcome(failures, skipReason);
+    Outcome outcome = check(testCase);
+    String skipReason = outcome.skipReason;
+    List<String> failures = outcome.failures;
     synchronized (OUTCOMES) {
       OUTCOMES.put(testCase.id(), outcome);
     }
@@ -105,62 +102,46 @@ class DiffTest {
     return "  SKIP   " + testCase.id() + "  (" + outcome.skipReason + ")";
   }
 
-  /** Returns every way the case fails; empty when it passes. */
-  private static List<String> check(Case testCase) {
-    List<String> failures = new ArrayList<>(testCase.problems);
-    if (!failures.isEmpty()) {
-      return failures;
-    }
+  private static Outcome check(Case testCase) {
+    Outcome outcome = new Outcome(testCase.area.skipped.get(testCase.name));
     try {
-      failures.addAll(parseMessages(testCase.oldSpec()));
-      failures.addAll(parseMessages(testCase.newSpec()));
-      if (!failures.isEmpty()) {
-        return failures;
+      outcome.failures.addAll(testCase.problems);
+      if (outcome.passed()) {
+        outcome.failures.addAll(parseMessages(testCase.oldSpec()));
+        outcome.failures.addAll(parseMessages(testCase.newSpec()));
       }
-      if (Arrays.equals(
-          Files.readAllBytes(testCase.oldSpec()), Files.readAllBytes(testCase.newSpec()))) {
-        failures.add("old.yaml and new.yaml are identical");
-        return failures;
+      if (outcome.passed()
+          && Arrays.equals(
+              Files.readAllBytes(testCase.oldSpec()), Files.readAllBytes(testCase.newSpec()))) {
+        outcome.failures.add("old.yaml and new.yaml are identical");
       }
-      selfCheck(testCase.oldSpec(), failures);
-      selfCheck(testCase.newSpec(), failures);
-
-      ChangedOpenApi diff = compare(testCase.oldSpec(), testCase.newSpec());
-      expect(failures, "changed", testCase.changed, diff.isDifferent());
-      expect(failures, "operations", testCase.operations, changedOperations(diff));
-      expect(failures, "added", testCase.added, endpoints(diff.getNewEndpoints()));
-      expect(failures, "removed", testCase.removed, endpoints(diff.getMissingEndpoints()));
+      if (outcome.passed()) {
+        selfCheck(testCase.oldSpec(), outcome.failures);
+        selfCheck(testCase.newSpec(), outcome.failures);
+        outcome.answer = new Answer(compare(testCase.oldSpec(), testCase.newSpec()));
+      }
     } catch (Exception | StackOverflowError e) {
-      failures.add("the tool threw " + e);
+      outcome.failures.add("the tool threw " + e);
     }
-    return failures;
+    outcome.messages.addAll(outcome.failures);
+    if (outcome.answer != null) {
+      checkAnswer(testCase, outcome.answer, outcome.failures);
+    }
+    return outcome;
   }
 
   /**
-   * The verdict overall and per operation, with the default configuration. Only checked once
-   * detection is right.
+   * Verdicts, with the default configuration, are only compared once the change itself is right.
    */
-  private static List<String> checkVerdict(Case testCase) {
-    List<String> failures = new ArrayList<>();
-    if (!testCase.hasVerdict()) {
-      return failures;
+  private static void checkAnswer(Case testCase, Answer answer, List<String> failures) {
+    expect(failures, "changed", testCase.changed, answer.changed);
+    expect(failures, "operations", testCase.operations, answer.operations.keySet());
+    expect(failures, "added", testCase.added, answer.added);
+    expect(failures, "removed", testCase.removed, answer.removed);
+    if (failures.isEmpty() && testCase.hasVerdict()) {
+      expect(failures, "result", testCase.result, answer.result);
+      expect(failures, "operation verdicts", testCase.operationResults, answer.operations);
     }
-    try {
-      ChangedOpenApi diff = compare(testCase.oldSpec(), testCase.newSpec());
-      expect(failures, "result", testCase.result, diff.isChanged());
-      Map<String, DiffResult> actual = new TreeMap<>();
-      diff.getChangedOperations().stream()
-          .filter(operation -> operation.isDifferent())
-          .forEach(
-              operation ->
-                  actual.put(
-                      operation.getHttpMethod() + " " + operation.getPathUrl(),
-                      operation.isChanged()));
-      expect(failures, "operation verdicts", testCase.operationResults, actual);
-    } catch (Exception | StackOverflowError e) {
-      failures.add("the tool threw " + e);
-    }
-    return failures;
   }
 
   /** A spec compared with itself must never report a difference. */
@@ -190,13 +171,6 @@ class DiffTest {
     return messages;
   }
 
-  private static Set<String> changedOperations(ChangedOpenApi diff) {
-    return diff.getChangedOperations().stream()
-        .filter(operation -> operation.isDifferent())
-        .map(operation -> operation.getHttpMethod() + " " + operation.getPathUrl())
-        .collect(Collectors.toCollection(TreeSet::new));
-  }
-
   private static Set<String> endpoints(List<Endpoint> endpoints) {
     return endpoints.stream()
         .map(endpoint -> endpoint.getMethod() + " " + endpoint.getPathUrl())
@@ -209,13 +183,41 @@ class DiffTest {
     }
   }
 
+  /** What the tool says about a case, in the terms of {@code expected.yaml}. */
+  static final class Answer {
+    final boolean changed;
+    final Map<String, DiffResult> operations = new TreeMap<>();
+    final Set<String> added;
+    final Set<String> removed;
+    final DiffResult result;
+
+    Answer(ChangedOpenApi diff) {
+      changed = diff.isDifferent();
+      diff.getChangedOperations().stream()
+          .filter(operation -> operation.isDifferent())
+          .forEach(
+              operation ->
+                  operations.put(
+                      operation.getHttpMethod() + " " + operation.getPathUrl(),
+                      operation.isChanged()));
+      added = endpoints(diff.getNewEndpoints());
+      removed = endpoints(diff.getMissingEndpoints());
+      result = diff.isChanged();
+    }
+  }
+
   /** What happened when a case ran, kept for the report. */
   static final class Outcome {
-    final List<String> failures;
+    /** The label and the reason from the checklist; null when the case must pass. */
     final String skipReason;
+    /** Every way the case fails; empty when it passes. */
+    final List<String> failures = new ArrayList<>();
+    /** The failures that are not a wrong answer: a parser message or an exception, for example. */
+    final List<String> messages = new ArrayList<>();
+    /** Null when the tool gave no answer. */
+    Answer answer;
 
-    Outcome(List<String> failures, String skipReason) {
-      this.failures = failures;
+    Outcome(String skipReason) {
       this.skipReason = skipReason;
     }
 
