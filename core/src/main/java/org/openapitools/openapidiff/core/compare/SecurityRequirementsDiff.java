@@ -85,10 +85,12 @@ public class SecurityRequirementsDiff {
     DeferredBuilder<Changed> builder = new DeferredBuilder<>();
 
     left = left == null ? new ArrayList<>() : left;
-    right = right == null ? new ArrayList<>() : getCopy(right);
+    right = right == null ? new ArrayList<>() : right;
 
     ChangedSecurityRequirements changedSecurityRequirements =
         new ChangedSecurityRequirements(left, right, context);
+    // the comparison below empties this copy, the result keeps the full list
+    right = getCopy(right);
 
     for (SecurityRequirement leftSecurity : left) {
       Optional<SecurityRequirement> rightSecOpt = contains(right, leftSecurity);

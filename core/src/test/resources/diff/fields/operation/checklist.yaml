@@ -79,10 +79,6 @@ skipped:
   externalDocs:
     - added: "not covered yet: OperationDiff ignores Operation.externalDocs"
     - removed: "not covered yet: OperationDiff ignores Operation.externalDocs"
-  security:
-    - added: "bug: reported compatible; with no root security the operation was open, and now demands an API key, which is incompatible (the tool treats any added requirement as an extra alternative)"
-    - removed: "bug: reported incompatible via SECURITY_REQUIREMENTS_DECREASED; with no root security the operation becomes open, which demands less of the client"
-    - empty-overrides-root: "bug: reported incompatible via SECURITY_REQUIREMENTS_DECREASED; dropping the only requirement means no authentication is needed, which demands less of the client"
   servers:
     - added: "not covered yet: OperationDiff ignores Operation.servers"
     - removed: "not covered yet: OperationDiff ignores Operation.servers"

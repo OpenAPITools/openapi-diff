@@ -36,12 +36,21 @@ public class ChangedSecurityRequirements implements ComposedChanged {
     if (CollectionUtils.isEmpty(missing) && CollectionUtils.isEmpty(increased)) {
       return DiffResult.NO_CHANGES;
     }
-    if (CollectionUtils.isNotEmpty(missing)) {
+    if (allowsAnonymous(newSecurityRequirements)) {
+      return DiffResult.COMPATIBLE;
+    }
+    // no requirements at all means open access, which the new requirements take away
+    if (CollectionUtils.isNotEmpty(missing) || CollectionUtils.isEmpty(oldSecurityRequirements)) {
       if (SECURITY_REQUIREMENTS_DECREASED.enabled(context)) {
         return DiffResult.INCOMPATIBLE;
       }
     }
     return DiffResult.COMPATIBLE;
+  }
+
+  private static boolean allowsAnonymous(List<SecurityRequirement> requirements) {
+    return CollectionUtils.isEmpty(requirements)
+        || requirements.stream().anyMatch(SecurityRequirement::isEmpty);
   }
 
   public void addMissing(SecurityRequirement securityRequirement) {
