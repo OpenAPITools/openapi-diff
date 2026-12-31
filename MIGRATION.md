@@ -16,6 +16,8 @@ The same two documents can get a different result than with 2.x.
 |---|---|---|---|
 | Request: `minLength` raised or added | compatible | incompatible | set `incompatible.request.min.length.increased` to `false` |
 | Response: `maximum` raised or removed, `minimum` lowered or removed, an exclusive bound made inclusive | compatible | incompatible | set `incompatible.response.numeric.range.increased` to `false` |
+| Security: a requirement added to an operation that had none | compatible | incompatible | set `incompatible.security.requirements.decreased` to `false` |
+| Security: requirements removed, so that no authentication is needed | incompatible | compatible | not possible; the 3.0 result is the correct one |
 | `minimum` or `maximum` written with different decimal places (`10` and `10.0`, `1.5` and `2`) | compared by their digits, so sometimes wrong | compared as numbers | not possible; the 3.0 result is the correct one |
 
 Setting a property:

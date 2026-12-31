@@ -82,9 +82,6 @@ skipped:
     - added: "not covered yet: jsonSchemaDialect is not compared, so no operation is reported"
     - removed: "not covered yet: jsonSchemaDialect is not compared, so no operation is reported"
     - changed: "not covered yet: jsonSchemaDialect is not compared, so no operation is reported"
-  security:
-    - added: "bug: reported compatible; the new requirement counts as an added alternative, but there was no requirement before, so anonymous access is lost"
-    - removed: "bug: reported incompatible (SECURITY_REQUIREMENTS_DECREASED); removing all security makes the operation anonymous, which is compatible"
   servers:
     - added: "not covered yet: root servers are not compared"
     - removed: "not covered yet: root servers are not compared"
