@@ -1,0 +1,56 @@
+openapi: 3.0.0
+info:
+  title: Enum changes
+  version: 1.0.0
+paths:
+  /widgets:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WidgetRequest'
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SomeDTO'
+  /widgets/state:
+    get:
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: string
+                enum: [OPEN]
+components:
+  schemas:
+    WidgetRequest:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [ACTIVE, INACTIVE]
+        details:
+          type: object
+          properties:
+            color:
+              type: string
+              enum: [RED, BLUE]
+        tags:
+          type: array
+          items:
+            type: string
+            enum: [NEW, OLD]
+        removedProperty:
+          type: string
+    SomeDTO:
+      type: object
+      properties:
+        someProperty:
+          type: string
+          enum: [ENUM_VALUE_1, ENUM_VALUE_2]
